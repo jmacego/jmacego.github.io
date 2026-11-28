@@ -35,42 +35,65 @@ export function isPublishedOrDraftInDev<T extends EntryWithVisibility>(entry: T)
   return isPublished(entry);
 }
 
-export function normalizeImagePath(path?: string) {
-  if (!path) {
-    return undefined;
-  }
-  if (path.startsWith("http")) {
-    return path;
-  }
-  return path.startsWith("/") ? path : `/${path}`;
+function publicFile(sitePath: string) {
+  return path.join(process.cwd(), "public", sitePath.replace(/^\//, ""));
 }
 
-export function normalizeThumbnailPath(imagePath?: string) {
-  const normalized = normalizeImagePath(imagePath);
+/** Throws in production builds; warns in dev so drafts still render. */
+function reportMissing(message: string, strict: boolean) {
+  if (strict) {
+    throw new Error(message);
+  }
+  console.warn(`[images] ${message}`);
+}
+
+const stripDims = (base: string) => base.replace(/-\d+x\d+$/, "");
+
+/** Mirrors the CMS thumbBaseCandidates: canonical `photo`, then legacy `photo-1536x1152`. */
+function thumbBases(webBase: string) {
+  const assetBase = stripDims(webBase);
+  return assetBase === webBase ? [assetBase] : [assetBase, webBase];
+}
+
+/** A local image must exist under public/. */
+export function normalizeImagePath(imagePath?: string, strict = import.meta.env.PROD) {
+  if (!imagePath) {
+    return undefined;
+  }
+  if (imagePath.startsWith("http")) {
+    return imagePath;
+  }
+  const normalized = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
+  if (!existsSync(publicFile(normalized))) {
+    reportMissing(`Missing image ${normalized}`, strict);
+  }
+  return normalized;
+}
+
+/** The CMS thumbnail for a local image. */
+export function normalizeThumbnailPath(imagePath?: string, strict = import.meta.env.PROD) {
+  const normalized = normalizeImagePath(imagePath, strict);
   if (!normalized || normalized.startsWith("http")) {
     return normalized;
   }
 
-  const relativePath = normalized.replace(/^\//, "");
-  const absolutePath = path.join(process.cwd(), "public", relativePath);
-  const absoluteDir = path.dirname(absolutePath);
-  const thumbDir = path.join(absoluteDir, "thumbnails");
-
-  if (!existsSync(thumbDir)) {
+  const absolutePath = publicFile(normalized);
+  const thumbDir = path.join(path.dirname(absolutePath), "thumbnails");
+  const bases = thumbBases(path.basename(absolutePath, path.extname(absolutePath)));
+  const [match] = (existsSync(thumbDir) ? readdirSync(thumbDir) : [])
+    .map((name) => ({
+      name,
+      baseRank: bases.indexOf(stripDims(path.basename(name, path.extname(name)))),
+      formatRank: path.extname(name).toLowerCase() === ".webp" ? 0 : 1,
+    }))
+    .filter((thumb) => thumb.baseRank >= 0)
+    .sort((a, b) => a.baseRank - b.baseRank || a.formatRank - b.formatRank || a.name.localeCompare(b.name));
+  if (!match) {
+    reportMissing(`Missing thumbnail for ${normalized}`, strict);
     return normalized;
   }
 
-  const ext = path.extname(absolutePath);
-  const stem = path.basename(absolutePath, ext).replace(/-\d+x\d+$/, "");
-  const matches = readdirSync(thumbDir)
-    .filter((entry) => entry.startsWith(`${stem}-`) && entry.endsWith(ext))
-    .sort();
-
-  if (!matches.length) {
-    return normalized;
-  }
-
-  return `${path.posix.dirname(normalized)}/thumbnails/${matches[0]}`.replace(/\/{2,}/g, "/");
+  return `${path.posix.dirname(normalized)}/thumbnails/${match.name}`.replace(/\/{2,}/g, "/");
 }
 
 export function getExcerpt(markdown: string) {

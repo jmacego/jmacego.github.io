@@ -83,18 +83,12 @@ node --test "$ROOT_DIR/scripts/migrate-image-frontmatter.test.mjs"
 node --test "$ROOT_DIR/scripts/validate-cache-isolation.test.mjs"
 node "$ROOT_DIR/scripts/migrate-image-frontmatter.mjs" --check
 
+log "Test image lookup and public originals guard."
+node --test "$ROOT_DIR/scripts/content-images.test.mjs"
+node --test "$ROOT_DIR/scripts/public-originals-guard.test.mjs"
+
 log "Validate resume career dates."
 node --test "$ROOT_DIR/scripts/resume-career-dates.test.mjs"
-
-log "Check archived originals stay outside public/."
-published_originals="$(find "$ROOT_DIR/public" -type d -name originals -printf "%P\n")"
-if [[ -n "$published_originals" ]]; then
-  printf "Archived originals belong in image-originals/, not under public/:\n%s\n" "$published_originals" >&2
-  exit 1
-fi
-
-log "Validate published post images."
-node "$ROOT_DIR/scripts/validate-published-post-images.mjs"
 
 log "Build site."
 pnpm run build
