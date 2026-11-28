@@ -71,14 +71,14 @@ Set up git hooks (once per clone): `./scripts/setup-githooks.sh`
 - Store images under `public/assets/images/` and organize by topic (e.g., `posts/`, `projects/`).
 - This repo’s standard is the **CMS asset workflow**, not ad hoc local processing.
 - For CMS-managed images:
-  - The CMS owns renditions and metadata under `public/assets/images/`, `public/assets/images/originals/`, `public/assets/images/thumbnails/`, and `public/assets/images/image-assets.json`.
+  - The CMS owns renditions and metadata under `public/assets/images/`, `image-originals/`, `public/assets/images/thumbnails/`, and `public/assets/images/image-assets.json`.
   - Do not manually move uploaded assets between those locations.
   - Do not manually edit `image-assets.json`.
   - Do not manually run `public/assets/images/resizer.sh`.
   - Do not convert, resize, deduplicate, or otherwise alter source files before upload.
   - The only manual preprocessing step allowed by default is renaming the original file before upload.
   - **Dimension suffixes belong in CMS-generated renditions only.** Original filenames must use the canonical stem with no dimension suffix (e.g. `my-image.png`, not `my-image-1536x1024.png`). The CMS appends dimensions when generating web and thumbnail renditions. Post and front matter `src` references should use the CMS-generated path including dimensions (e.g. `/assets/images/my-image-1536x1024.png`); always reference the web rendition, never the originals path.
-- Always reference the CMS-generated web asset in content, never the file under `originals/`.
+- Always reference the CMS-generated web asset in content, never the file under `image-originals/`.
 - If an image task does not clearly fit the CMS flow, stop and verify before touching files.
 - Provide descriptive alt text for every image and aria labels for controls; avoid generic placeholders.
 

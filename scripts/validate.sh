@@ -86,6 +86,13 @@ node "$ROOT_DIR/scripts/migrate-image-frontmatter.mjs" --check
 log "Validate resume career dates."
 node --test "$ROOT_DIR/scripts/resume-career-dates.test.mjs"
 
+log "Check archived originals stay outside public/."
+published_originals="$(find "$ROOT_DIR/public" -type d -name originals -printf "%P\n")"
+if [[ -n "$published_originals" ]]; then
+  printf "Archived originals belong in image-originals/, not under public/:\n%s\n" "$published_originals" >&2
+  exit 1
+fi
+
 log "Validate published post images."
 node "$ROOT_DIR/scripts/validate-published-post-images.mjs"
 
