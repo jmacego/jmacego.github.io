@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const paletteGroups = [
+type PaletteToken = { name: string; hex: string; role: string; sample?: string };
+type PaletteGroup = { title: string; kind: string; description: string; tokens: PaletteToken[] };
+
+const paletteGroups: PaletteGroup[] = [
   {
     title: "Neutrals",
     kind: "surface",

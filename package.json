@@ -11,6 +11,7 @@
     "preview:build": "pnpm build && pnpm preview",
     "preview:watch": "pnpm dev",
     "astro": "astro",
+    "check": "astro check --minimumFailingSeverity hint",
     "test:image-frontmatter": "node --test scripts/migrate-image-frontmatter.test.mjs",
     "test:html-parity": "node scripts/check-html-parity.mjs",
     "test:e2e": "playwright test",
@@ -18,30 +19,25 @@
     "test:e2e:install": "playwright install chromium",
     "validate": "./scripts/validate.sh"
   },
-  "packageManager": "pnpm@10.27.0",
-  "dependencies": {
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "3.7.2",
-    "astro": "^6.4.6",
-    "marked": "^17.0.4"
-  },
-  "pnpm": {
-    "overrides": {
-      "fast-xml-parser": "5.7.0",
-      "fast-xml-builder": "1.2.0",
-      "devalue": "5.8.1",
-      "h3": "1.15.11",
-      "smol-toml": "1.6.1",
-      "picomatch": "4.0.4",
-      "postcss": "8.5.10",
-      "defu": "6.1.7",
-      "vite": "7.3.5",
-      "esbuild": "0.28.1",
-      "js-yaml": "4.2.0"
+  "packageManager": "pnpm@12.22.0+sha512.894940a3d9a57dfa6fd373990fb4e41e09c2f2d76d982ed1d75275d39267f988fb4e2d40900cbe9921c68d97c67aa1a1096d276633db248f7b34927ac9ddb7a4",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.22.3",
+      "onFail": "error"
     }
   },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "marked": "^18.2.1"
+  },
   "devDependencies": {
-    "@playwright/test": "1.60.0",
-    "playwright": "1.60.0"
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.65.1",
+    "playwright": "1.65.1",
+    "typescript": "^6.0.3"
   }
 }

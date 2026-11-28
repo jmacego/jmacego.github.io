@@ -43,7 +43,7 @@ const navLinks = [
 ];
 
 const homeHref = withBase("/");
-const isActive = (target) => {
+const isActive = (target: string) => {
   if (target === homeHref) return pathname === homeHref;
   return pathname.startsWith(target);
 };

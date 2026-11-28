@@ -8,7 +8,7 @@ import {
   formatDate,
 } from "../../utils/content";
 import { withBase } from "../../utils/url";
-import { getCollection, getEntry, render } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const talks = await getCollection("talks", isPublishedOrDraftInDev);

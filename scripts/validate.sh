@@ -83,12 +83,16 @@ node --test "$ROOT_DIR/scripts/migrate-image-frontmatter.test.mjs"
 node --test "$ROOT_DIR/scripts/validate-cache-isolation.test.mjs"
 node "$ROOT_DIR/scripts/migrate-image-frontmatter.mjs" --check
 
-log "Test image lookup and public originals guard."
+log "Test content helpers and public originals guard."
 node --test "$ROOT_DIR/scripts/content-images.test.mjs"
+node --test "$ROOT_DIR/scripts/content-excerpt.test.mjs"
 node --test "$ROOT_DIR/scripts/public-originals-guard.test.mjs"
 
 log "Validate resume career dates."
 node --test "$ROOT_DIR/scripts/resume-career-dates.test.mjs"
+
+log "Type-check."
+pnpm run check
 
 log "Build site."
 pnpm run build

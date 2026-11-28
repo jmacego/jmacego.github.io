@@ -1,4 +1,5 @@
 ---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   getExcerpt,
@@ -11,10 +12,12 @@ import {
 import { withBase } from "../../utils/url";
 import { getCollection } from "astro:content";
 
-export async function getStaticPaths({ paginate }) {
+export const getStaticPaths = (async ({ paginate }) => {
   const posts = (await getCollection("posts", isPublishedOrDraftInDev)).sort(sortByDateDesc);
   return paginate(posts, { pageSize: PAGE_SIZE });
-}
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props;
 ---

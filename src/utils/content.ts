@@ -2,11 +2,6 @@ import { marked } from "marked";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
-marked.setOptions({
-  mangle: false,
-  headerIds: false,
-});
-
 export const PAGE_SIZE = 5;
 
 type EntryWithVisibility = {
@@ -15,7 +10,7 @@ type EntryWithVisibility = {
     date?: Date;
     publishAt?: Date;
   };
-  slug?: string;
+  id?: string;
 };
 
 export function isPublished<T extends EntryWithVisibility>(entry: T) {
@@ -96,16 +91,16 @@ export function normalizeThumbnailPath(imagePath?: string, strict = import.meta.
   return `${path.posix.dirname(normalized)}/thumbnails/${match.name}`.replace(/\/{2,}/g, "/");
 }
 
-export function getExcerpt(markdown: string) {
+export function getExcerpt(markdown = "") {
   const [excerpt] = markdown.split("<!--more-->");
-  return marked.parse(excerpt ?? "");
+  return marked.parse(excerpt ?? "", { async: false });
 }
 
 export function stripHtml(value: string) {
   return value.replace(/<[^>]*>/g, "").trim();
 }
 
-export function getExcerptText(markdown: string) {
+export function getExcerptText(markdown?: string) {
   return stripHtml(getExcerpt(markdown)).slice(0, 180);
 }
 
@@ -113,7 +108,7 @@ export function stripDatePrefix(slug: string) {
   return slug.replace(/^\d{4}-\d{2}-\d{2}-/, "");
 }
 
-export function getEntryDate<T extends { data: { date?: Date }, slug?: string }>(entry: T) {
+export function getEntryDate<T extends { data: { date?: Date }, id?: string }>(entry: T) {
   if (entry.data.date) {
     return new Date(entry.data.date);
   }
@@ -135,7 +130,7 @@ export function getPublishDate<T extends EntryWithVisibility>(entry: T) {
   return getEntryDate(entry);
 }
 
-export function sortByDateDesc<T extends { data: { date?: Date }, slug?: string }>(a: T, b: T) {
+export function sortByDateDesc<T extends { data: { date?: Date }, id?: string }>(a: T, b: T) {
   const aDate = getEntryDate(a);
   const bDate = getEntryDate(b);
   const aTime = aDate ? aDate.getTime() : 0;
@@ -149,7 +144,7 @@ export function sortByDateDesc<T extends { data: { date?: Date }, slug?: string 
  * markdown formatting, and counts the words that would actually be spoken.
  * Returns { words: 0, minutes: 0 } if no script section is found.
  */
-export function getScriptStats(body: string): { words: number; minutes: number } {
+export function getScriptStats(body = ""): { words: number; minutes: number } {
   const m = body.match(/^##\s+Script\s*$/im);
   if (!m) return { words: 0, minutes: 0 };
   const start = m.index! + m[0].length;
