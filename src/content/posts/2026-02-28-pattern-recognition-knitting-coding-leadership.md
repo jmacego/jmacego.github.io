@@ -19,7 +19,7 @@ I used to own a knitting shop. This is perhaps the most unexpected sentence I co
 <!--more-->
 
 <figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/posts/knitting-legend-newspaper.jpeg" alt="The author featured in a newspaper cover story on knitting and photography." />
+  <img src="/assets/images/posts/knitting-legend-newspaper-336x465.jpeg" alt="The author featured in a newspaper cover story on knitting and photography." />
   <figcaption>From a newspaper cover story on my knitting and photography — the image that circulated afterward.</figcaption>
 </figure>
 

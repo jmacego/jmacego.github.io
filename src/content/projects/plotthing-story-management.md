@@ -12,7 +12,7 @@ date: 2026-01-29 12:00 -0800
 
 <!--more-->
 
-![PlotThing plotline view showing book management with chapters and scenes](/assets/images/projects/plotthing-screenshot.png)
+![PlotThing plotline view showing book management with chapters and scenes](/assets/images/projects/plotthing-screenshot-1200x672.png)
 
 ## Key Features
 
