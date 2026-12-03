@@ -8,11 +8,11 @@ image:
 ---
 ### It just stops
 
-Every agent has the same failure mode, and it isn't hallucination. It stops. Or it hits something it isn't sure about, asks a question at 2am, and sits there until I wake up. The most frustrating one is that it describes it's next steps and then writes "I'll work on that now." and then nothing. Nothing is broken. It just isn't taking a turn.
+Every agent has the same failure mode, and it isn't hallucination. It stops. Or it hits something it isn't sure about, asks a question at 2am, and sits there until I wake up. The most frustrating one is that it describes its next steps and then writes "I'll work on that now." and then nothing. Nothing is broken. It just isn't taking a turn.
 
 That's the part people miss about agents. A model doesn't run. It responds. Every turn starts because something prompted it: me typing, a tool returning, a timer going off. If nothing prompts it, nothing happens. So the real question behind "how do I keep an agent working for hours" is a plain one. What guarantees the next turn?
 
-I like to think I've gotten pretty good at solving for this, read on for suggestions, but it still happened to me last week. I have been working on and off on the Apple Appstore release for PlotThing. There's scoped tickets, there's a build plan, it's all there. I didn't use any of the techniques because this one was simple... "Your plan is approved. Implement it overnight. Use 2x Opus agents to ask questions of and a third as a tiebreaker. Stacking branches is approved, opening PRs is not, wait until morning for me to approve them." "Understood, I will load sub agents and begin work." It does that, so I close the laptop. In the morning I open it to find that the first subagent had a question. It raised it to the coordinator, the coordinator spun up two more agents, and then a third. This was a tricky question, the three couldn't agree on the solution. The coordinator put the question to me, opened it 10 minutes after I closed the laptop. It was not only Decision 1 from the plan, it had labeled it D1.
+I like to think I've gotten pretty good at solving for this, read on for suggestions, but it still happened to me last week. I have been working on and off on the Apple App Store release for PlotThing. There are scoped tickets, there's a build plan, it's all there. I didn't use any of the techniques because this one was simple... "Your plan is approved. Implement it overnight. Use 2x Opus agents to ask questions of and a third as a tiebreaker. Stacking branches is approved, opening PRs is not, wait until morning for me to approve them." "Understood, I will load sub agents and begin work." It does that, so I close the laptop. In the morning I open it to find that the first subagent had a question. It raised it to the coordinator, the coordinator spun up two more agents, and then a third. This was a tricky question, the three couldn't agree on the solution. The coordinator put the question to me, opened it 10 minutes after I closed the laptop. It was not only Decision 1 from the plan, it had labeled it D1.
 
 ### Watchdog timers, again
 
@@ -44,18 +44,18 @@ This relies on the agent to set the timer again, but it works in any harness tha
 
 #### Built-in cron
 
-Claude Code has cron built in now, and it works great. You give it a schedule and a prompt, and the prompt shows up on schedule. It's the watchdog without the bookkeeping. There's no timer for the agent to forget to reset. This is my single favourite way to do it and I think is a key feature by being built into Claude Code (and desktop and similar. You can have the agent set arbitrary times, repeats, etc. Out to 7 days. If you need more than 7 days then you add a "Extend the cron" to the message.\
-\
-To get the most out of this it's the same as any other prompting. You want to be very specific, ensure that you are accounting for "What if the agent is working now?" "What if the agent is waiting on an answer?" and more. It's specific to your workflow. I moved most agents to 24/7 VMs and use this constantly now. I've got ones that check slack and e-mail for specific messages or support requests that are always on. I use this to start work at a specific time, such as to use up tokens before a reset. I also use it to *stop* work at a specific time, such as intensive work a few minutes before the reset time so it doesn't eat into the next week's tokens.\
-\
+Claude Code has cron built in now, and it works great. You give it a schedule and a prompt, and the prompt shows up on schedule. It's the watchdog without the bookkeeping. There's no timer for the agent to forget to reset. This is my single favourite way to do it and I think is a key feature by being built into Claude Code (and desktop and similar). You can have the agent set arbitrary times, repeats, etc. Out to 7 days. If you need more than 7 days then you add an "Extend the cron" to the message.
+
+To get the most out of this it's the same as any other prompting. You want to be very specific, ensure that you are accounting for "What if the agent is working now?" "What if the agent is waiting on an answer?" and more. It's specific to your workflow. I moved most agents to 24/7 VMs and use this constantly now. I've got ones that check slack and e-mail for specific messages or support requests that are always on. I use this to start work at a specific time, such as to use up tokens before a reset. I also use it to *stop* work at a specific time, such as intensive work a few minutes before the reset time so it doesn't eat into the next week's tokens.
+
 If you use Claude this is your Swiss army knife. If you use a different harness there are add-ons that can allow for this. I believe Codex allows for inter-session communications so setting up a real system cron that does a codex exec with a prompt to tell another agent to work is something you can do. That message coming in will start a turn.
 
 #### Scheduled tasks and dispatch
 
-Outside a single session, I've used scheduled tasks and dispatch. A scheduled task starts the work on its own clock. Dispatch lets me hand work in from wherever I am. 
+Outside a single session, I've used scheduled tasks and dispatch. A scheduled task starts the work on its own clock. Dispatch lets me hand work in from wherever I am.
 
-Honestly this is mostly where I started. I tried OpenClaw and I found it absurdly clunky and it didn't remotely meet my needs. Couldn't communicate with my other agents, didn't use my tooling, messaging, etc. So when these came out I moved here. These are great for "every morning, check X" jobs. They're weaker for "keep going on what you were doing", because a fresh session doesn't remember the last one unless you give it something to read. That's where a plan or ticket list on disk earns its keep. Before the always-on solutions like Duet and such I built ASSISTANT that worked on 15 minute scheduled tasks. Each was a new session with new context so it was all git-based. Every agent updated jsonl logs, audited a shared TODO.md, drained the MQTT agentbus that a pre- and post-turn hook sent agent status to, checked e-mail, slack, etc.\
-\
+Honestly this is mostly where I started. I tried OpenClaw and I found it absurdly clunky and it didn't remotely meet my needs. Couldn't communicate with my other agents, didn't use my tooling, messaging, etc. So when these came out I moved here. These are great for "every morning, check X" jobs. They're weaker for "keep going on what you were doing", because a fresh session doesn't remember the last one unless you give it something to read. That's where a plan or ticket list on disk earns its keep. Before the always-on solutions like Duet and such I built ASSISTANT that worked on 15 minute scheduled tasks. Each was a new session with new context so it was all git-based. Every agent updated jsonl logs, audited a shared TODO.md, drained the MQTT agentbus that a pre- and post-turn hook sent agent status to, checked e-mail, slack, etc.
+
 The new always-on products are now mostly better than this, but if you are running your own agents or open weight agents, or *insert something not from the frontier* it's a nice fully in-house solution.
 
 #### Agent to agent
@@ -64,9 +64,9 @@ The one I enjoy most right now is the built-in agent-to-agent communication. Ins
 
 It also makes stalls visible. A worker that goes quiet is something the coordinator can notice and nudge.
 
-The coordinator is prompted aggressively to reduce it's on context usage. The less context any agent has the better it adheres to your prompting, so the less likely it is to stop working. On top of that you then have one location to set your watchdogs.\
-\
-I do this with a mix of Agents -&gt; Sub-agents and also Agents -&gt; Other agents. 
+The coordinator is prompted aggressively to reduce its own context usage. The less context any agent has the better it adheres to your prompting, so the less likely it is to stop working. On top of that you then have one location to set your watchdogs.
+
+I do this with a mix of Agents -&gt; Sub-agents and also Agents -&gt; Other agents.
 
 #### Turn events on MQTT
 
@@ -91,7 +91,7 @@ agents/<agent>/turn/end
 
 Not long ago this was all duct tape. Then came OpenClaw, which was basically a dashboard for doing this: watching agents and nudging them along. I found it very clunky. It was trying to be everything to everyone. But unfortunately that everyone wasn't me. I already had established workflows and I've been pushing the bleeding edge of this both in my personal life and side projects and hobbies and also in my role at Disney Studios. I haven't used it in about a year, maybe it's better.
 
-Since then, the basic functionality has been moving into the products themselves. Claude Code has cron. Duet, Dots and others are built-in versions that do some of this for you, so an agent gets woken on a schedule, or by another agent, without you wiring it up. 
+Since then, the basic functionality has been moving into the products themselves. Claude Code has cron. Duet, Dots and others are built-in versions that do some of this for you, so an agent gets woken on a schedule, or by another agent, without you wiring it up.
 
 That's good news, and it changes what's worth learning. The specific technique matters less every few months. The idea underneath it hasn't changed. An agent only works when it gets a turn, and something has to guarantee the turn.
 
@@ -110,7 +110,7 @@ If the answer to all four is no, you're back to a background sleep and an echo. 
 
 A few things that have helped me out.
 
-Definitely move to Claude Code, desktop version is fine. Then consider yourself the manager, and the agent you are talking to is your PM. First plan out the project. *ideally* I'd even put it into tickets, telling it not to over specify them. GitHub's free plan allows tickets on your repo. You'll have to figure out over time how you want them broken down and the formatting of your tickets.
+Definitely move to Claude Code, desktop version is fine. Then consider yourself the manager, and the agent you are talking to is your PM. First plan out the project. *Ideally* I'd even put it into tickets, telling it not to over specify them. GitHub's free plan allows tickets on your repo. You'll have to figure out over time how you want them broken down and the formatting of your tickets.
 
 At each step have it send out the small chunks to sub-agents, telling it to only allow them to work serially. Any time you see that main agent doing work itself, tell it to use sub-agents to limit its context.
 
@@ -122,7 +122,7 @@ https://claude.com/marketplace/plugins/mattpocock-skills or https://claude.com/m
 
 And then it all comes down to prompting. When doing work, Claude isn't your friend, it isn't a chatbot, it's an employee. Give it specific directions on what you want. If you use Pocock skills start with /grill-me. If you are still finding you have a lot of back and forth then start a different agent, or even a chat session, to work out what your plan is into prompts and a spec document. Then in a new coding agent give it that prompt and document.
 
-Don't re-use agents without cleaning them up. /compact your coordinator agent at \~500k, Claude gets *weird* at 750k context. Keep it on task, don't let it expand scope during any phase. You can audit at the end, see if it is what you want. It will often suggest features, changes, fixes, etc as it goes. Have it use a sub-agent to write a ticket for you to approve and prioritise.
+Don't re-use agents without cleaning them up. /compact your coordinator agent at \~500k, Claude gets *weird* at 750k context. Keep it on task, don't let it expand scope during any phase. You can audit at the end, see if it is what you want. It will often suggest features, changes, fixes, etc. as it goes. Have it use a sub-agent to write a ticket for you to approve and prioritise.
 
 Using the coordinator and subagents you can easily get a day or two of the coordinator working before it runs out of useful context.
 
