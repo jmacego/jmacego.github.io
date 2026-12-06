@@ -1,14 +1,23 @@
 ---
 title: What is Anycast?
-date: 2019-07-07
+date: '2019-07-07T00:00:00.000Z'
+published: true
+tags:
+  - anycast
+  - dns
+  - routing
+  - redundancy
+  - network design
+categories:
+  - Learning Series
+  - DNS
+  - Anycast
+  - Redundancy
 image:
   src: /assets/images/posts/learning_series/cloudflare-cdn-network-1536x842.png
   alt: Cloudflare CDN Graphic
   credit: CloudFlare
-  creditUrl: "https://www.cloudflare.com/"
-categories: [Learning Series, DNS, Anycast, Redundancy]
-tags: [anycast, dns, routing, redundancy, network design]
-published: true
+  creditUrl: 'https://www.cloudflare.com/'
 ---
 Do you have multiple servers with the same content or purpose? Do you want every client to always take the best path to the closest one?
 
@@ -18,7 +27,9 @@ Anycast is for you!
 I'm making an effort to not get too opinionated in these articles, but I just have to start by saying that Anycast is awesome and I love it.
 
 ## What Anycast is
-<img src="/assets/images/posts/learning_series/anycast-1536x894.png" alt="Anycast Illustration - 4 routers with the same IP" title="Anycast Illustration" width="75%" style="width:75%;height:auto;display:block">
+<figure class="post-image">
+  <img src="/assets/images/posts/learning_series/anycast-1536x894.png" alt="Anycast Illustration - 4 routers with the same IP" loading="lazy" />
+</figure>
 
 Anycast is, at its heart, very simple. Every server offering the same function simply advertises the same IP address to the network. Regardless of how you attempt to reach it, routing protocols always ensure that the closest, lowest cost server is reached.
 
