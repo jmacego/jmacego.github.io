@@ -1,19 +1,26 @@
 ---
-title: 'First Post!'
-date: 2018-06-16 11:02 -0700
+title: First Post!
+date: '2018-06-16 11:02 -0700'
+published: true
+tags:
+  - site history
+  - personal website
+  - static publishing
+  - web nostalgia
+author: jmacego
 image:
   src: /assets/images/jmac-at-jefferson-airport.jpg
   alt: John and a plane
   credit: John MacDonald
-  creditUrl: "https://www.jmaclabs.com"
-author: jmacego
-tags: [site history, personal website, static publishing, web nostalgia]
-published: true
+  creditUrl: 'https://www.jmaclabs.com'
 ---
 This is definitely a first post.
 
 JMacLabs.com has had a lot of first posts since it was first registered in 1995. Most of the content hasn't followed it between iterations, and today none of the original content is left. The old sites were all static hand-typed html, then migrated to mostly html but with Perl CGI, photo galleries, etc. The first reference I see online is from 2002 and includes a link to the "old site (photos)" which includes stuff like this:  
-![JMac At Jefferson Airport](/assets/images/jmac-at-jefferson-airport.jpg "JMac At Jefferson Airport")
+<figure class="post-image">
+  <img src="/assets/images/jmac-at-jefferson-airport.jpg" alt="JMac At Jefferson Airport" loading="lazy" />
+  <figcaption>JMac At Jefferson Airport</figcaption>
+</figure>
 
 <!--more-->
 
