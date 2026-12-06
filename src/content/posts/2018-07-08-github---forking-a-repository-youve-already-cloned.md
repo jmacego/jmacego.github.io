@@ -1,6 +1,13 @@
 ---
 title: GitHub - Forking a repository you've already cloned
-date: 2018-07-08 18:26 -0700
+date: '2018-07-08 18:26 -0700'
+published: true
+tags:
+  - git
+  - github
+  - forks
+  - pull requests
+  - version control
 author: jmacego
 image:
   src: /assets/images/posts/github-forking-illustration.png
@@ -9,8 +16,6 @@ image:
     GitHub, with a clear upstream-to-fork branching diagram on a large screen
     in a calm modern workspace. Neutral tones with a single blue accent, clean
     shapes, and no text.
-published: true
-tags: [git, github, forks, pull requests, version control]
 ---
 
 I find that most of the time, when I am forking a respository to do a pull request, I've already cloned the respository. I don't do it often enough that I have it memorized, so I go looking for guides... and find that they all are for cloning a new repository, making changes, then doing the pull request. Then I go look up the actual commands that I want and proceed.
@@ -42,17 +47,26 @@ git push --set-upstream origin <branch name>
 ```
 
 Now go to the respository on your and you should see something like this:
-![JMac At Jefferson Airport](/assets/images/github-compare-and-pull-request-1536x236.png "Compare & Pull Request")
+<figure class="post-image">
+  <img src="/assets/images/github-compare-and-pull-request-1536x236.png" alt="GitHub banner offering a Compare &amp; pull request button for a recently pushed branch" loading="lazy" />
+  <figcaption>Compare &amp; Pull Request</figcaption>
+</figure>
 
 Go ahead and `compare & pull request` - if you've followed good Git procedures on your commit message, this next page is all filled out and you can just check for typos and review the diff. If not... you really should have, do so next time, and right now fill out the title and comments.
 
-![JMac At Jefferson Airport](/assets/images/github-open-a-pull-request-1536x1357.png "Open a pull request")
+<figure class="post-image">
+  <img src="/assets/images/github-open-a-pull-request-1536x1357.png" alt="GitHub Open a pull request form comparing the fork branch against the upstream repository" loading="lazy" />
+  <figcaption>Open a pull request</figcaption>
+</figure>
 
 When you're done, click the `create pull request` buttom - and it'll go to the original owner to see if she or he wants to merge it in.
 
 If you've done a good pull it should have no conflicts
 
-![JMac At Jefferson Airport](/assets/images/github-no-conflicts-1536x254.png "No Conflicts!")
+<figure class="post-image">
+  <img src="/assets/images/github-no-conflicts-1536x254.png" alt="GitHub merge check reporting that the branch has no conflicts with the base branch" loading="lazy" />
+  <figcaption>No Conflicts!</figcaption>
+</figure>
 
 And is more likely to get merged in, because the easier you can make it, the more likely people are to do it.
 
