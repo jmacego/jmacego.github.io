@@ -5,8 +5,9 @@ published: true
 image:
   src: /assets/images/keeping-agents-on-task-hero-1536x864.webp
   alt: >-
-    A prompt reading "Are you still working?" with a small timer, above a
-    checklist with two items done and a cursor paused partway through the rest.
+    Two completed tickets with violet checks feed into a terminal window whose
+    cursor sits idle. A small stopwatch waits beside it, and the next ticket
+    sits unstarted off to the right.
 ---
 ### It just stops
 
