@@ -1,14 +1,20 @@
 ---
 title: GPG Symmetric Encryption of Disk Image
-date: 2018-06-29 19:20 -0700
-image:
-  src: assets/images/posts/censorship-limitations-freedom-of-expression-restricted-39584-1536x1024.jpeg
-  alt: Laptop, Book, Phone in Chains
-  credit: Pixabay
-  creditUrl: "https://www.pexels.com/@pixabay"
-author: jmacego
-tags: [gpg, disk encryption, cross-platform, data protection, command line]
+date: '2018-06-29 19:20 -0700'
 published: true
+tags:
+  - gpg
+  - disk encryption
+  - cross-platform
+  - data protection
+  - command line
+author: jmacego
+image:
+  src: >-
+    assets/images/posts/censorship-limitations-freedom-of-expression-restricted-39584-1536x1024.jpeg
+  alt: 'Laptop, Book, Phone in Chains'
+  credit: Pixabay
+  creditUrl: 'https://www.pexels.com/@pixabay'
 ---
 I like to tinker with encryption, not because I have any real use-case for it, but because I find the entire subject enjoyable.
 
@@ -23,7 +29,10 @@ First up: Create the disk image, I chose ExFAT as the filesystem as it is reason
 ## Creating the disk image
 
 Creating the disk image on Mac:
-![MacOSX ExFAT Image Creation](/assets/images/mac-osx-create-exfat-image-1536x987.png "MacOSX ExFAT Image Creation")
+<figure class="post-image">
+  <img src="/assets/images/mac-osx-create-exfat-image-1536x987.png" alt="MacOSX ExFAT Image Creation" loading="lazy" />
+  <figcaption>MacOSX ExFAT Image Creation</figcaption>
+</figure>
 
 Creating the disk image on Linux:
 ```
@@ -44,7 +53,10 @@ On Mac you can double-click the file, or type `open <filename>` or open disk uti
 
 I use GPG Keychain on Mac, which allows me to simply right click the file and then use `Services -> OpenPGP: Encrypt File` and then uncheck any keys in the main section and check the `Encrypt with password` box in the lower left.
 
-![Services -> OpenPGP: Encrypt File](/assets/images/gpg-keychain-encrypt-file-1536x847.png "Services -> OpenPGP: Encrypt File")
+<figure class="post-image">
+  <img src="/assets/images/gpg-keychain-encrypt-file-1536x847.png" alt="Services -&gt; OpenPGP: Encrypt File" loading="lazy" />
+  <figcaption>Services -&gt; OpenPGP: Encrypt File</figcaption>
+</figure>
 
 The commandline option will work under Mac or Linux with GPG installed. I'll do an article on getting GPG installed at some point in the future and try to remember to link it in here.
 
