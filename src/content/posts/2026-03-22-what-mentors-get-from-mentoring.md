@@ -1,9 +1,18 @@
 ---
-title: "What Mentors Get From Mentoring"
-date: 2026-03-18
-description: "Why mentorship keeps experienced leaders sharp: new ideas, generational perspective, customer insight, and a steady defense against rigidity."
-categories: [Leadership, Career]
-tags: [mentorship, leadership development, learning, generational perspective, tech leadership]
+title: What Mentors Get From Mentoring
+date: '2026-03-18T00:00:00.000Z'
+description: >-
+  Why mentorship keeps experienced leaders sharp: new ideas, generational
+  perspective, customer insight, and a steady defense against rigidity.
+tags:
+  - mentorship
+  - leadership development
+  - learning
+  - generational perspective
+  - tech leadership
+categories:
+  - Leadership
+  - Career
 image:
   src: /assets/images/posts/mentorship-post-hero.png
   alt: |
@@ -81,7 +90,7 @@ I've found that mentorship is one of the best ways not to become the person who 
 
 And yes, memes.
 
-<figure>
+<figure class="post-image">
   <img src="/assets/images/posts/mentorship-meme-save-a-pdf.jpg"
        alt="Meme of Michael Scott from The Office with a knowing expression, captioned: Me watching someone who makes twice my salary struggle to save a PDF."
        style="max-width:400px;width:100%;height:auto;display:block" />
