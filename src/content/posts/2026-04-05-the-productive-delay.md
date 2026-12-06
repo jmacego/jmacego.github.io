@@ -1,9 +1,20 @@
 ---
-title: "The Productive Delay"
-date: 2026-04-05
-description: "Mactan airport, a delayed flight, three weeks of terrible wifi, and some thoughts on why airports have always felt like home."
-categories: [Personal, Travel]
-tags: [travel, aviation, airports, philippines, remote work, async]
+title: The Productive Delay
+date: '2026-04-05T00:00:00.000Z'
+published: true
+description: >-
+  Mactan airport, a delayed flight, three weeks of terrible wifi, and some
+  thoughts on why airports have always felt like home.
+tags:
+  - travel
+  - aviation
+  - airports
+  - philippines
+  - remote work
+  - async
+categories:
+  - Personal
+  - Travel
 image:
   src: /assets/images/posts/mactan-lounge-window-1536x1152.webp
   alt: |
@@ -11,7 +22,6 @@ image:
     International Airport, laptop open on the table, feet up on the
     windowsill, a gin and tonic visible, afternoon sun flooding through
     floor-to-ceiling glass onto the tarmac below.
-published: true
 ---
 
 My flight is delayed. I'm in the [Plaza Premium Lounge](https://www.plazapremiumlounge.com/en-uk/find/asia/philippines/cebu/mactan-cebu-international-airport?stype=All) at Mactan-Cebu International Airport, Terminal 2, corner window seat, claimed the moment I walked in. Windrose is blasting in my ears: "Diggy Diggy Hole," if you're curious. There's a gin and tonic on the armrest. Through the floor-to-ceiling glass, an Eva Air A330 in full Sanrio livery sits directly in front of me, pastels and cartoon characters in the equatorial light. The Hello Kitty section is hidden behind a jetway. Beside me, a DHL Air Hong Kong A330, its tail an almost absurd yellow.
@@ -20,7 +30,9 @@ I've been in the Philippines for three weeks, and the wifi has been, without exa
 
 <!--more-->
 
-![The corner window seat at Mactan Airport's Plaza Premium Lounge, laptop, gin and tonic, feet up, afternoon sun on the tarmac](/assets/images/posts/mactan-lounge-window-1536x1152.webp)
+<figure class="post-image">
+  <img src="/assets/images/posts/mactan-lounge-window-1536x1152.webp" alt="The corner window seat at Mactan Airport&#39;s Plaza Premium Lounge, laptop, gin and tonic, feet up, afternoon sun on the tarmac" loading="lazy" />
+</figure>
 
 I'm not complaining. I'm noting it as a fact that shaped the whole trip. Tethered to my phone most of the time. A coffee shop I liked that throttled connections to 2mbps: fine for most things, not fine for anything involving a file. My engineering standups with [Equivalent](https://www.linkedin.com/company/equivalentsvg) are with a mostly east coast US team, which puts them at 10pm local. All-hands, once a month, at 11pm. I joined those with video off, presentations sent ahead for someone else to share, voice only, phone held at a specific angle to maintain signal.
 
@@ -38,7 +50,9 @@ Here at the airport, the wifi is fast. I've spent the last hour checking in, in 
 
 I've loved airports since I was a teenager, moving through Schiphol on the way to or from Tanzania, where my parents ran medical clinics and I grew up traveling to and from East Africa. There's a quality of attention an airport demands that I've always found clarifying. You're between things. The normal rhythms don't apply. Time belongs to you in a way it usually doesn't.
 
-![Selfie in the Plaza Premium Lounge, Mactan-Cebu International Airport, bald man with a full dark beard in a black shirt, in a high-backed grey lounge chair, warm wood paneling and amber leather seating behind him](/assets/images/posts/mactan-lounge-selfie-1536x1152.webp)
+<figure class="post-image">
+  <img src="/assets/images/posts/mactan-lounge-selfie-1536x1152.webp" alt="Selfie in the Plaza Premium Lounge, Mactan-Cebu International Airport, bald man with a full dark beard in a black shirt, in a high-backed grey lounge chair, warm wood paneling and amber leather seating behind him" loading="lazy" />
+</figure>
 
 Flying deepened this. In 2001, Cessna had a program: roughly four thousand dollars for your certificate and a plane at once. I ended up with a 2001 172SP and a freshly minted pilot certificate. I had a brief and memorable time with Avitus Aviation around the same period, part of what was a genuinely absorbed chapter of being in aviation as more than a hobby.
 
