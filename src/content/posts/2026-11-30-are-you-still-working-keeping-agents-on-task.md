@@ -12,6 +12,8 @@ image:
 
 Every agent has the same failure mode, and it isn't hallucination. It stops. Or it hits something it isn't sure about, asks a question at 2am, and sits there until I wake up. The most frustrating one is that it describes its next steps and then writes "I'll work on that now" and then nothing. Nothing is broken. It just isn't taking a turn.
 
+<!--more-->
+
 That's the part people miss about agents. A model doesn't run. It responds. Every turn starts because something prompted it: me typing, a tool returning, a timer going off. If nothing prompts it, nothing happens. So the real question behind "how do I keep an agent working for hours" is a plain one. What guarantees the next turn?
 
 I like to think I've gotten pretty good at solving for this (read on for suggestions), but it still happened to me last week. I have been working on and off on the Apple App Store release for PlotThing. There are scoped tickets, there's a build plan, it's all there. I didn't use any of the techniques because this one was simple. "Your plan is approved. Implement it overnight. Use 2x Opus agents to ask questions of and a third as a tiebreaker. Stacking branches is approved, opening PRs is not, wait until morning for me to approve them." "Understood, I will load subagents and begin work." It does that, so I close the laptop. In the morning I open it to find that the first subagent had a question. It raised it to the coordinator, the coordinator spun up two more agents, and then a third. This was a tricky question: the three couldn't agree on the solution. Ten minutes after I closed a laptop the coordinator put a question to me. It was already answered and recorded as Decision 1 in the plan. It had even labeled it D1 in its question.
