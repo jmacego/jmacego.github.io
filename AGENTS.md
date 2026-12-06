@@ -18,7 +18,7 @@ Single source of truth for agent and Copilot instructions in this repo.
 ## Content Conventions
 - Use YAML front matter in all Markdown files.
 - Keep headings in Title Case and maintain proper hierarchy.
-- Use the excerpt separator `<!--more-->` in posts and projects.
+- Use the excerpt separator `<!--more-->` in posts and projects. Without it the home page renders the whole post. Place it after the opening hook paragraph.
 - Avoid emojis in content.
 - Accessibility is a first-tier requirement. Use descriptive links and provide meaningful alt text for images (no generic labels like "image" or "photo").
 - When in doubt about what an image contains, use AI tooling to identify the subject and write accurate, useful alt/aria descriptions.
@@ -98,6 +98,15 @@ image:
 - `src` (required): absolute site path starting with `/assets/images/...`.
 - `alt` (optional but strongly recommended): falls back to the post title if omitted.
 - `credit` / `creditUrl` (optional): attribution for third-party images.
+- The 400 px cap is intentional; do not change it. On desktop it shows a centered strip of roughly 2.6:1 from a 16:9 image. Keep all meaningful content in the middle half of the height.
+- No text in hero images. The post title renders directly above, so any wording repeats it.
+
+### Generated Illustrations
+- Brand palette (from `src/assets/styles.css`): ink `#15171a`, dark surfaces `#1c1f24` to `#0e0f10`, light ink `#f2f4f7` / `#c7cdd6`, greys `#3a404a` / `#6b7280`, structure violet `#8b5cf6` / `#a78bfa` / `#c9b8ff` (images have used `#7c3aed`), signal lime `#7ed61a` / `#9af23c` / `#b7ff6a`. Type: Space Grotesk, Plus Jakarta Sans. In images, violet carries the key path; lime is the UI signal colour and is optional.
+- Use a dark canvas. Dark mode follows `prefers-color-scheme` and a post can show only one image per figure, so light images glare in dark mode; dark images still read on the light theme.
+- Style: modern keynote diagrams with tasteful spot artwork (devices, tickets, terminals, servers). No cartoon robots, mascots, faces, or stock AI tropes. Keep a post's images consistent as a set.
+- Keep text minimal and check its spelling. Alt text must describe what the image actually shows; update it whenever an image is replaced.
+- Generate at 16:9 (request 1536x864). Upload the unmodified original through the CMS so the CMS sizer creates the renditions.
 
 ### Inline Images (Body Content)
 Three patterns are used inside Markdown body content, in order of preference:
