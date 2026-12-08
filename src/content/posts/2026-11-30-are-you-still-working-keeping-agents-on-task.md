@@ -1,6 +1,6 @@
 ---
 title: Are you still working? Keeping Agents on Task
-date: '2026-11-30'
+date: '2026-12-08'
 published: true
 image:
   src: /assets/images/keeping-agents-on-task-hero-1536x864.webp
@@ -12,8 +12,6 @@ image:
 ### It just stops
 
 Every agent has the same failure mode, and it isn't hallucination. It stops. Or it hits something it isn't sure about, asks a question at 2am, and sits there until I wake up. The most frustrating one is that it describes its next steps and then writes "I'll work on that now" and then nothing. Nothing is broken. It just isn't taking a turn.
-
-<!--more-->
 
 That's the part people miss about agents. A model doesn't run. It responds. Every turn starts because something prompted it: me typing, a tool returning, a timer going off. If nothing prompts it, nothing happens. So the real question behind "how do I keep an agent working for hours" is a plain one. What guarantees the next turn?
 
@@ -43,7 +41,7 @@ sleep 3600; echo "Are you working? Do you need to get another ticket? Reset this
 
 In Claude Code, when a background task finishes, its output goes back to the agent, and the agent gets a turn to deal with it. That's the whole trick. The echo is the prompt.
 
-The wording does real work. "Do you need to get another ticket?" points the agent at the queue, not at the last thing it did. "Reset this background watchdog first" makes it start a fresh timer before anything else, so there's always one running. That's also the weak spot: if it ever skips the reset, the chain breaks and nothing kicks it next hour.
+The wording does real work. "Do you need to get another ticket?" points the agent at the queue, not at the last thing it did. "Reset this background watchdog first" makes it start a fresh timer before anything else, so there's always one running. That's also the weak spot: if it ever skips the reset, the chain breaks and nothing kicks it on the next hour.
 
 This relies on the agent to set the timer again, but it works in any harness that allows background tasks and it's super quick and easy.
 
