@@ -149,7 +149,7 @@ Three patterns are used inside Markdown body content, in order of preference:
 - Do not default to the generic "started technical, moved into management, then became strategic" narrative. John has always operated in leadership, including at smaller companies and in founder/owner contexts, while often remaining relatively hands-on.
 - Frame John as a people-first leader. The point is not that leaders should behave like full-time engineers; it is that leaders should understand the work well enough to speak credibly with engineers, ask better questions, and make sound decisions.
 - When describing John's technical edge, make clear that he maintains it primarily outside of work through personal projects, infrastructure, experimentation, and continued learning. Avoid implying that he is doing day-to-day IC work inside leadership roles unless a specific role actually required it.
-- PowerSurge Technologies: John joined a group of teens already running it, first on contract, then full time, and became CEO when the company incorporated. He did not found or co-found it.
+- PowerSurge Technologies: John joined a group of teens running it before it was incorporated, first on contract, then full time, and became CEO when it incorporated. He counts himself a co-founder; "Co-founded" is correct.
 - John is more technical than many leaders by choice and habit, and that distinction matters. Do not flatten him into either a generic executive or a "technical founder turned manager" stereotype.
 
 ## Instruction Sources
