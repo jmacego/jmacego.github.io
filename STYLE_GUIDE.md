@@ -20,6 +20,17 @@ The voice is:
 
 The site is professional, but not stiff. Personal material is welcome when it sharpens judgment, leadership, resilience, or career perspective. Self-deprecation is good. Oversharing is not.
 
+## Career Framing
+
+- Do not frame John's career as technical, then management, then strategic. He has led
+  throughout, including at small companies and as founder or owner, often hands-on.
+- Frame John as a people-first leader. His technical depth lets him speak credibly with
+  engineers, ask better questions, and decide well; it does not make him a full-time engineer.
+- Attribute his technical edge to personal projects, infrastructure, experimentation, and
+  learning outside work. Do not imply day-to-day IC work in a leadership role unless that role
+  required it.
+- Do not reduce him to a generic executive or a "technical founder turned manager".
+
 ## Default Mode
 
 The default post is an essay, not a tips list.

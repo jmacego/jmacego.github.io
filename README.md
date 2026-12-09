@@ -8,6 +8,7 @@ From the repo root:
 - Run dev server: `pnpm dev`
 - Build once: `pnpm build`
 - Preview build: `pnpm preview`
+- Validate: `./scripts/validate.sh`
 
 ## Validation Hooks
 Set up local git hooks (once per clone): `./scripts/setup-githooks.sh`
@@ -17,7 +18,10 @@ Set up local git hooks (once per clone): `./scripts/setup-githooks.sh`
 ## Content
 - Posts: `src/content/posts/`
 - Projects: `src/content/projects/`
+- Layouts: `src/layouts/`
+- Pages: `src/pages/`
 - Use the excerpt separator `<!--more-->` in posts and projects.
+- Editorial style: `STYLE_GUIDE.md`.
 
 ## Features
 - Permalinks: `/blog/:title` and `/projects/:title`
