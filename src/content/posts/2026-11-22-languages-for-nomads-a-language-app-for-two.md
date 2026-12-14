@@ -78,6 +78,8 @@ It turned out I was wrong: it was not a small adjustment. I had to entirely rewr
 She found it extremely useful alongside her classes. The rote learning in a curriculum built for university students wasn't working for someone over 50, but the app was.
 
 > As I got using the tool every day, it became easier. I started recognizing words when I read them and my comprehension increased rapidly. I was more able to keep up with the work and I started becoming more confident.
+>
+> I really like where we are right now for the first 300 or so words. There is information to read like there was in the first version, but it is enforced with images, spoken example, hints, and the word used in context in a sentence.
 
 Marcia's requests were specific, and most of them came from her classroom.
 
