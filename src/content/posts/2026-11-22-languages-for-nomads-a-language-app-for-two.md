@@ -127,6 +127,8 @@ Getting the iOS app to parity where parity matters was important to me. So were 
 
 Alongside her classes, we reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
 
+We also reworked a lot of how modules progress and which ones are required, and all the current courses are built on that.
+
 By the end of her intensive classes, she was a moderately advanced learner, and it was great to get her real-time feedback.
 
 The feature I love most is not very useful for learning.
