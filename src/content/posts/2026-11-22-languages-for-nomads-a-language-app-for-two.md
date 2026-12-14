@@ -153,7 +153,7 @@ The app mattered much less than finding doctors, getting blood work, and sorting
 
 Standard spaced repetition handles that poorly. We improved ours. Life happens.
 
-We got into Kuala Lumpur on 8 November. It went live on 15 November. We both work best to a deadline.
+We got into Kuala Lumpur on 8 November with a hard, self-imposed deadline to release a week later. It went live on 15 November. We both work best to a deadline.
 
 There is a reason for that beyond temperament. You can *always* find one more feature you want to add. It is an amazing feature. It changes the game and redefines the genre. And it really doesn't need to make it in this version.
 
