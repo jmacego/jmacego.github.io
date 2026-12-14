@@ -35,21 +35,27 @@ This summer we were in Tbilisi, Georgia, and I was feeling like I needed somethi
 
 That app is now [Languages for Nomads](https://languagesfornomads.com), and it is [on the App Store](https://apps.apple.com/us/app/languages-for-nomads/id6811356501). It is a personal app, written for the two of us, that we decided to release.
 
-## An Impossible Deadline
-
 The very first version was Old English and runes, and then Homeric Greek. It lived in an earlier repo, started in early July, and the Greek was aimed squarely at the release of Christopher Nolan's *The Odyssey* on 17 July.
 
 That was an absolutely impossible deadline. A fully AI-written Homeric Greek module from that effort still exists, unreleased. It will come back around.
 
 The early version was pure spaced repetition. I liked the UI. It was also a bit janky.
 
+Spaced repetition is similar to flashcards, but it introduces new concepts at a steady pace and works out, in real time, how much time a learner needs to spend on old concepts to retain them. You could, of course, review every single concept every time you review. But your reviews would get longer and longer and longer. Or you could only introduce new things and put it on the learner to manage their own study strategy. Both of those are likely to fail for most people. So we introduce new concepts steadily and check recall on old ones. If a learner gets it right, the next time they see that concept usually moves further out. From later the same day, to the next day, to eventually months. Just enough so you don't forget it.
+
 ## Marcia Hated It
 
-My wife, Marcia, tried it early. She did not like it.
+Then I added Georgian, and my wife, Marcia, started giving me real feedback.
 
-> I was immediately frustrated that I had to memorize the names of letters and what they sounded like. You were excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well.
+She did not like it.
 
-Then I added Georgian, and Marcia started giving me real feedback. At the start of September she began classes, in person, in Tbilisi, and started using it intensely.
+> I was immediately frustrated that I had to memorize the names of letters and what they sounded like. [John was] excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well.
+
+Some time in August, a bit after Marcia started using the app for Georgian, we decided on the name Languages for Nomads and on what it should be: a travel language app.
+
+## What She Asked For
+
+At the start of September she began classes, in person, in Tbilisi, and started using it intensely. It was great to get real-time feedback from a moderately advanced learner on a course.
 
 Each class was a long block, with pages and pages of homework. Weekends gave her two days between classes, and she felt she could keep up then. The classes separated by a single day felt overwhelming.
 
@@ -59,33 +65,25 @@ She was struggling to remember some vocab in class, and I said: "Fine, you like 
 
 It turned out I was wrong. I did have to entirely rewrite the interface, and it was better for it.
 
-## What She Asked For
-
 Marcia's requests were specific, and most of them came from her classroom.
 
 First, drop the letter names, as her teacher suggested.
 
 Second, focus on vocabulary. After each lesson I fed her new words into the app, and she worked through them in small bites. "The small bites of work with those words started to work," she said. I took photos of her lesson handouts and had Claude Code extract the vocabulary, and only the vocabulary: no translations, no images. The lessons were geared around a university course, so we massaged the words to cover concepts and meanings for our travel.
 
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-current-707x1536.webp" alt="The current review screen: the French word excusez-moi with its English meaning, a Continue button, audio buttons, and an example sentence with its translation." loading="lazy" />
-</figure>
-
 Third, much clearer ideas of what was coming, where she was, and how much she had to do. That became a large part of the rewrite.
+
+The dashboard improved, and with those improvements came a lot of behind-the-scenes algorithm work. The more you can see, the better you understand where you want to go, and her feedback helped me write the app to take a user there.
 
 Fourth, and later, verbs. Conjugations have always plagued her in language learning, so she had me put each conjugated form into the vocab list as its own card.
 
 > By memorizing "you are", "he is" I was no longer trying to work through a chart in my head, but actually searched for and found the appropriate tense because I used it all the time.
 
-## The Pace Problem
+## How It Works
 
 Marcia was pushing hard and fast, far faster than the app was designed for.
 
 Reviews ballooned. If she missed a day, she was scoring 60% the next day on over a hundred vocab words. That is not sustainable.
-
-<figure class="post-image">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-queue-1536x864.webp" alt="Review load chart over four days. The steady daily use line stays flat and low. The missed a day line matches it on days 1 and 2, drops to zero on the skipped day 3, then spikes on day 4 to a backlog far above the steady line." loading="lazy" />
-</figure>
 
 So we built a lot of very custom and finely tuned learning order techniques. It is all spaced repetition underneath, and most of that lives in the framework (FSRS), but we also have to ensure a user isn't getting frustrated. There are tons of hidden distinctions between full credit and multiple levels of partial credit: just enough to push something off that you really did get wrong, without bringing it back instantly, so you can work on other things and feel progression. Partial credit depends on the hints you used, like images or example sentences, and there is typo-fixing code built around your keyboard layout.
 
@@ -95,17 +93,17 @@ We made a decision I am glad we made: we did not bring all of that speed to a re
 
 Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
 
-## From Flashcards to a Travel App
-
-Some time in August, a bit after Marcia started using the app for Georgian, we decided on the name Languages for Nomads and on what it should be: a travel language app. It was great to get real-time feedback from a moderately advanced learner on a course.
-
-We also reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
-
 Languages for Nomads is a web app and a native iOS app. It is mostly built on AWS Lambda, for scaling and low cost whenever no one is using it much. Most of the sites in the JMacLabs and [The Long Way Mac](https://thelongwaymac.com) portfolio run on Astro, so I built it on that as well. Astro gives a lot of flexibility over what runs on the server and what runs on the device.
 
 Getting the iOS app to parity where parity matters was important to me. So were actual on-device features you can only get in a native app, while keeping nearly all of the web app's capability. I think we hit that target pretty well. I do want to make the on-device passkey and biometrics experience smoother, because I rely on that heavily in other apps.
 
-## The Flight to Turkey
+## Building It for Travel
+
+Alongside her classes, we reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
+
+The feature I love most is not very useful for learning.
+
+Every word we teach has a concept page: that meaning, in every language we teach. Open the page for "airport" and you see airport in every course at once. It does almost nothing for a learner. For a traveller, it is amazing. It is one of my favourite features.
 
 People travelling are going to be on planes. The ability to do your reviews while not online was really important to us, mostly because we were getting on a plane to Turkey and needed that feature.
 
@@ -115,55 +113,19 @@ Offline review worked in every single test with airplane mode. Then it hit a bug
 
 "Works offline" and "works when the network is lying to you" turned out to be different requirements. We had tested the first and assumed the second. We fixed it before shipping.
 
-## Six Weeks, and a Surgery
+## Getting to Release
 
-In the last week of Georgia, health issues started. They ran through two weeks in Turkey and almost all of three weeks in Mumbai. There was a surgery.
+In the last week of Georgia, health issues started. They ran through two weeks in Turkey, where development slowed, and almost all of three weeks in Mumbai, where there was a surgery and development almost stopped.
 
-There were three weeks with very little development. Three weeks reduced.
+The app mattered much less than finding doctors, getting blood work, and sorting which prescriptions were urgent and which pharmacy had them. There were two different specialists and a radiologist, and India has a huge panel of pre-surgery blood work. I expect I'll write a whole post on carbon-copy forms in triplicate and making appointments with only US and Singapore SIM cards in a very hands-on country. So the app release got delayed, and we also got a crash course in what it's like for a learner to return to the app without three weeks of lessons and try to resume.
 
-## Kuala Lumpur
+Standard spaced repetition handles that poorly. We improved ours. Life happens.
 
 We got into Kuala Lumpur on 8 November with a hard, self-imposed deadline to release a week later. I almost made it. We both work best to a deadline.
 
 There is a reason for that beyond temperament. You can *always* find one more feature you want to add. It is an amazing feature. It changes the game and redefines the genre. And it really doesn't need to make it in this version.
 
-It was the usual: multiple sleepless nights, and more than one "Oh, that feature was marked done. It's not done." The next post covers the worst of those. Nearly everything made it in anyway.
-
-## The Honest Score
-
-I set out to find a way to make a language stick. Did it work for me?
-
-Ha. No, of course not. I moved on to building the app and stopped using it myself. We unreleased the Old English and runes courses to focus on travel.
-
-<figure class="post-image post-image-inline post-image-left">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
-</figure>
-
-I have got my Georgian alphabet down a bit. And I am proud of a lot of the alphabet work in the app, because that has all been for me. I also like the little tidbits we have on each letter, and the mouth diagrams.
-
-Marcia's score is better than mine. She knows her Georgian letters. She is not using tracing right now, because we are in Malaysia, which uses Latin lettering, but she plans to use it the next time we are in Thailand.
-
-> My world became so much easier navigating Tbilisi when I could read the signs (even roughly.)
-
-## My Favourite Feature
-
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
-</figure>
-
-The feature I love most is not very useful for learning.
-
-Every word we teach has a concept page: that meaning, in every language we teach. Open the page for "airport" and you see airport in every course at once. It does almost nothing for a learner. For a traveller, it is amazing. It is one of my favourite features.
-
-## What Comes Next
-
-Homeric Greek, Old English, and Futhorc are definitely coming, but probably in their own app. That is what [Odyssey for Today](https://www.odysseyfortoday.com) is for. We also think the framework is going to work really well for other concepts and courses, so more is coming.
-
-We do intend, probably, to bring out a classroom-focused product in the future, with different limits and a different syllabus.
-
-The travel courses have a lot more audio to add. That work deserves its own space, and I'll talk about our audio process in future posts.
-
-I have tons more ideas. I also think it is great as it is.
+It was the usual: multiple sleepless nights, and more than one "Oh, that feature was marked done. It's not done." Nearly everything made it in anyway.
 
 ## Try It
 
