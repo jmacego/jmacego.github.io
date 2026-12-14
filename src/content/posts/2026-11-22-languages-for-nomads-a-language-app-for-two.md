@@ -35,6 +35,10 @@ This summer we were in Tbilisi, Georgia, and I was feeling like I needed somethi
 
 That app is now [Languages for Nomads](https://languagesfornomads.com), and it is [on the App Store](https://apps.apple.com/us/app/languages-for-nomads/id6811356501). It is a personal app, written for the two of us, that we decided to release.
 
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, with nothing else on the card." loading="lazy" />
+</figure>
+
 The very first version was Old English and runes, and then Homeric Greek. It lived in an earlier repo, started in early July, and the Greek was aimed squarely at the release of Christopher Nolan's *The Odyssey* on 17 July.
 
 That was an absolutely impossible deadline. A fully AI-written Homeric Greek module from that effort still exists, unreleased. It will come back around.
@@ -65,6 +69,10 @@ She was struggling to remember some vocab in class, and I said: "Fine, you like 
 
 It turned out I was wrong. I did have to entirely rewrite the interface, and it was better for it.
 
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
+</figure>
+
 Marcia's requests were specific, and most of them came from her classroom.
 
 First, drop the letter names, as her teacher suggested.
@@ -83,6 +91,10 @@ Fourth, and later, verbs. Conjugations have always plagued her in language learn
 
 Marcia was pushing hard and fast, far faster than the app was designed for.
 
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-queue-1536x864.webp" alt="Review load chart over four days. The steady daily use line stays flat and low. The missed a day line matches it on days 1 and 2, drops to zero on the skipped day 3, then spikes on day 4 to a backlog far above the steady line." loading="lazy" />
+</figure>
+
 Reviews ballooned. If she missed a day, she was scoring 60% the next day on over a hundred vocab words. That is not sustainable.
 
 So we built a lot of very custom and finely tuned learning order techniques. It is all spaced repetition underneath, and most of that lives in the framework (FSRS), but we also have to ensure a user isn't getting frustrated. There are tons of hidden distinctions between full credit and multiple levels of partial credit: just enough to push something off that you really did get wrong, without bringing it back instantly, so you can work on other things and feel progression. Partial credit depends on the hints you used, like images or example sentences, and there is typo-fixing code built around your keyboard layout.
@@ -93,11 +105,19 @@ We made a decision I am glad we made: we did not bring all of that speed to a re
 
 Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
 
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-architecture-1536x864.webp" alt="Architecture diagram. The web and iOS clients are the same site, and both keep an offline cache of the review queue and an outbox of answers. CloudFront and S3 serve the Astro and React site. API Gateway sends the review queue down and takes answers up, backed by AWS Lambda, DynamoDB and Cognito." loading="lazy" />
+</figure>
+
 Languages for Nomads is a web app and a native iOS app. It is mostly built on AWS Lambda, for scaling and low cost whenever no one is using it much. Most of the sites in the JMacLabs and [The Long Way Mac](https://thelongwaymac.com) portfolio run on Astro, so I built it on that as well. Astro gives a lot of flexibility over what runs on the server and what runs on the device.
 
 Getting the iOS app to parity where parity matters was important to me. So were actual on-device features you can only get in a native app, while keeping nearly all of the web app's capability. I think we hit that target pretty well. I do want to make the on-device passkey and biometrics experience smoother, because I rely on that heavily in other apps.
 
 ## Building It for Travel
+
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
+</figure>
 
 Alongside her classes, we reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
 
