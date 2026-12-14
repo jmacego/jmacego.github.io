@@ -31,6 +31,8 @@ image:
 ---
 I suck, badly, at learning languages. I am also fascinated by them, which is an unfortunate combination for a full-time traveller. I have spent months at a time immersed in other languages and managed "good morning" by the end.
 
+<!--more-->
+
 <figure class="post-image post-image-inline post-image-right">
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, under a Vocabulary, Reading band." loading="lazy" />
 </figure>
