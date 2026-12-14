@@ -31,13 +31,13 @@ image:
 ---
 I suck, badly, at learning languages. I am also fascinated by them, which is an unfortunate combination for a full-time traveller. I have spent months at a time immersed in other languages and managed "good morning" by the end.
 
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, under a Vocabulary, Reading band." loading="lazy" />
+</figure>
+
 This summer we were in Tbilisi, Georgia, and I was feeling like I needed something new. I always enjoy learning new things. So I started building an app to teach myself Old English and Futhorc runes, partly as a challenge: could I find a way to make a language actually stick?
 
 That app is now [Languages for Nomads](https://languagesfornomads.com), and it is [on the App Store](https://apps.apple.com/us/app/languages-for-nomads/id6811356501). It is a personal app, written for the two of us, that we decided to release.
-
-<figure class="post-image post-image-inline post-image-left">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, with nothing else on the card." loading="lazy" />
-</figure>
 
 The very first version was Old English and runes, and then Homeric Greek. It lived in an earlier repo, started in early July, and the Greek was aimed squarely at the release of Christopher Nolan's *The Odyssey* on 17 July.
 
@@ -116,7 +116,7 @@ Getting the iOS app to parity where parity matters was important to me. So were 
 ## Building It for Travel
 
 <figure class="post-image post-image-inline post-image-left">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, with an airport illustration and the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
 </figure>
 
 Alongside her classes, we reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
