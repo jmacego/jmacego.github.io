@@ -23,7 +23,7 @@ categories:
   - Travel
 image:
   src: >-
-    /assets/images/languages-for-nomads-a-language-app-for-two-phrasebook-cover-1536x864.webp
+    /assets/images/languages-for-nomads-a-language-app-for-two-hero-wide-1536x593.webp
   alt: >-
     The capybara mascot, in a hoodie printed with greetings in many languages,
     waves at a smiling woman serving nasi goreng outside a Balinese temple gate,
