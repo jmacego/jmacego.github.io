@@ -73,14 +73,6 @@ Fourth, and later, verbs. Conjugations have always plagued her in language learn
 
 > By memorizing "you are", "he is" I was no longer trying to work through a chart in my head, but actually searched for and found the appropriate tense because I used it all the time.
 
-<figure class="post-image post-image-inline post-image-left">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, with nothing else on the card." loading="lazy" />
-</figure>
-
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-current-707x1536.webp" alt="The current review screen: the French word excusez-moi with its English meaning, a Continue button, audio buttons, and an example sentence with its translation." loading="lazy" />
-</figure>
-
 ## The Pace Problem
 
 Marcia was pushing hard and fast, far faster than the app was designed for.
@@ -97,21 +89,13 @@ It is not gamified. It is still fully grounded in the science, and there is good
 
 We made a decision I am glad we made: we did not bring all of that speed to a regular user.
 
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-pacing-steady-755x1536.webp" alt="Dashboard pacing banner: Steady on, reviews first, lessons after, with 2 reviews due and 5 lessons available." loading="lazy" />
-</figure>
-
-Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get warnings like this one, growing stronger, and eventually it stops offering new lessons. That happens even if you are perfect.
+Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
 
 ## From Flashcards to a Travel App
 
 Some time in August, a bit after Marcia started using the app for Georgian, we decided on the name Languages for Nomads and on what it should be: a travel language app. It was great to get real-time feedback from a moderately advanced learner on a course.
 
 We also reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
-
-<figure class="post-image">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-architecture-1536x864.webp" alt="Architecture diagram. The web and iOS clients are the same site, and both keep an offline cache of the review queue and an outbox of answers. CloudFront and S3 serve the Astro and React site. API Gateway sends the review queue down and takes answers up, backed by AWS Lambda, DynamoDB and Cognito." loading="lazy" />
-</figure>
 
 Languages for Nomads is a web app and a native iOS app. It is mostly built on AWS Lambda, for scaling and low cost whenever no one is using it much. Most of the sites in the JMacLabs and [The Long Way Mac](https://thelongwaymac.com) portfolio run on Astro, so I built it on that as well. Astro gives a lot of flexibility over what runs on the server and what runs on the device.
 
@@ -128,8 +112,6 @@ It did not work.
 </figure>
 
 Offline review worked in every single test with airplane mode. Then it hit a bug where the app would try to refresh when it *thought* it had network connectivity but could not actually reach the server. That is exactly what happens on a plane that broadcasts its inflight wifi network without having it set up for the flight. On the plane, it was a pure white screen.
-
-> **IMAGE REQUEST:** Screenshot of the app's offline state or offline indicator during a review session. | alt: Languages for Nomads review session running without a connection, with an indicator showing the app is offline and progress will sync later.
 
 "Works offline" and "works when the network is lying to you" turned out to be different requirements. We had tested the first and assumed the second. We fixed it before shipping.
 
@@ -153,13 +135,7 @@ I set out to find a way to make a language stick. Did it work for me?
 
 Ha. No, of course not. I moved on to building the app and stopped using it myself. We unreleased the Old English and runes courses to focus on travel.
 
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
-</figure>
-
 I have got my Georgian alphabet down a bit. And I am proud of a lot of the alphabet work in the app, because that has all been for me. I also like the little tidbits we have on each letter, and the mouth diagrams.
-
-> **IMAGE REQUEST:** John's existing mouth-diagram screenshot for letter sounds. | alt: Diagram of a mouth in profile showing tongue and lip position for producing a letter's sound, shown beside the letter in the app.
 
 Marcia's score is better than mine. She knows her Georgian letters. She is not using tracing right now, because we are in Malaysia, which uses Latin lettering, but she plans to use it the next time we are in Thailand.
 
@@ -167,11 +143,11 @@ Marcia's score is better than mine. She knows her Georgian letters. She is not u
 
 ## My Favourite Feature
 
-The feature I love most is not very useful for learning.
-
 <figure class="post-image post-image-inline post-image-right">
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
 </figure>
+
+The feature I love most is not very useful for learning.
 
 Every word we teach has a concept page: that meaning, in every language we teach. Open the page for "airport" and you see airport in every course at once. It does almost nothing for a learner. For a traveller, it is amazing. It is one of my favourite features.
 
