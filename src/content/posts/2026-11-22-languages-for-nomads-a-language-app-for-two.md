@@ -55,7 +55,7 @@ She did not like it.
 
 > I was immediately frustrated that I had to memorize the names of letters and what they sounded like. \[John was\] excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well. I could not remember the letter names for the life of me and I became disenchanted quickly.
 
-Some time in August, a bit after Marcia started using the app for Georgian, we decided on the name Languages for Nomads and on what it should be: a travel language app.
+But the feedback was still very important. For me, as the one developing it, it's very easy to overlook rough edges. Honestly, it's very easy for me to overlook entirely bad design choices that a normal person would never even consider valid! If you are someone from an engineering background, or someone who works or lives or interacts with an engineer... you may know what I mean.
 
 ## What She Asked For
 
@@ -63,7 +63,7 @@ Some time in August, a bit after Marcia started using the app for Georgian, we d
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
 </figure>
 
-At the start of September she began classes, in person, in Tbilisi, and started using it intensely.
+At the start of August she began classes, in person, in Tbilisi, and started using it intensely.
 
 Each class was a long block, with pages and pages of homework. Weekends gave her two days between classes, and she felt she could keep up then. The classes separated by a single day felt overwhelming.
 
