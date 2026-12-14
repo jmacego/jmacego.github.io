@@ -53,7 +53,7 @@ Then I added Georgian, and my wife, Marcia, started giving me real feedback.
 
 She did not like it.
 
-> I was immediately frustrated that I had to memorize the names of letters and what they sounded like. \[John was\] excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well.
+> I was immediately frustrated that I had to memorize the names of letters and what they sounded like. \[John was\] excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well. I could not remember the letter names for the life of me and I became disenchanted quickly.
 
 Some time in August, a bit after Marcia started using the app for Georgian, we decided on the name Languages for Nomads and on what it should be: a travel language app.
 
@@ -76,6 +76,8 @@ She was struggling to remember some vocab in class, and I said: "Fine, you like 
 It turned out I was wrong: it was not a small adjustment. I had to entirely rewrite the interface, and it was better for it.
 
 She found it extremely useful alongside her classes. The rote learning in a curriculum built for university students wasn't working for someone over 50, but the app was.
+
+> As I got using the tool every day, it became easier. I started recognizing words when I read them and my comprehension increased rapidly. I was more able to keep up with the work and I started becoming more confident.
 
 Marcia's requests were specific, and most of them came from her classroom.
 
