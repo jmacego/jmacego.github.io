@@ -135,7 +135,7 @@ I set out to find a way to make a language stick. Did it work for me?
 
 Ha. No, of course not. I moved on to building the app and stopped using it myself. We unreleased the Old English and runes courses to focus on travel.
 
-<figure class="post-image post-image-inline post-image-right">
+<figure class="post-image post-image-inline post-image-left">
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
 </figure>
 
