@@ -26,7 +26,7 @@ Cue → layout mapping:
   GENERIC fallback       → Layout  5  Title Only
 
 The template's layouts already carry the JMacLabs branding: logo placement,
-type system (Plus Jakarta Sans / Space Grotesk), surface and accent colors,
+type system (Plus Jakarta Sans), surface and accent colors,
 slide numbering, and footer chrome. This script does not redraw any of that.
 """
 

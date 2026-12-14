@@ -28,7 +28,7 @@ the current one, or wants to build a per-series / per-campaign banner.
 - Surface: dark image background (the photo provides the depth)
 - Text: `#F2F4F7` primary, `#C7CDD6` meta
 - Eyebrow: `#B7FF6A` (lime), uppercase, 0.22em letter-spacing
-- Headline font: `Space Grotesk`, weight 600, tight tracking
+- Headline font: `Plus Jakarta Sans`, weight 600, tight tracking
 - Body / meta font: `Plus Jakarta Sans`
 - Right-side gradient overlay applied for text contrast
 

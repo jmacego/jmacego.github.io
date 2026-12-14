@@ -9,7 +9,7 @@
 :root {
   color-scheme: light dark;
   --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Commit Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --neutral-50: #f7f8fa;
   --neutral-100: #eef1f5;

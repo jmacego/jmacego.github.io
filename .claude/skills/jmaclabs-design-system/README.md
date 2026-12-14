@@ -81,10 +81,11 @@ Two surfaces:
 
 ### Type
 
-- **Display** — **Space Grotesk** 500/600, tight tracking (`-0.035em`), short lines (`max-width: 14–18ch` on h1/h2), line-height `0.98–1.05`. Used for slide titles, hero H1, H2/H3.
+- **Display** — **Plus Jakarta Sans** 500/600, tight tracking (`-0.035em`), short lines (`max-width: 14–18ch` on h1/h2), line-height `0.98–1.05`. Used for slide titles, hero H1, H2/H3.
 - **Sans body** — **Plus Jakarta Sans** 400/500/600/700. Used for lede, body, labels, buttons. Supports italics via the paired variable italic file.
 - **Mono / code tokens** — **Commit Mono (Nerd Font)** 400/700 + italics. Used for code, keyboard, hex values, metadata labels, and any ALL-CAPS meta line. Nerd Font glyphs available if needed.
-- **Legacy site headings** were previously Playfair Display; now unified to **Space Grotesk** across both the dark deck system *and* the light jmaclabs.com chrome.
+- **Legacy site headings** were previously Playfair Display; now unified to **Plus Jakarta Sans** across both the dark deck system *and* the light jmaclabs.com chrome.
+- **Space Grotesk is not used.** Do not reintroduce it anywhere: site, decks, previews, or generated assets.
 
 Eyebrows and kickers are in sans, 600–700, uppercase, letter-spaced, often colored lime or violet.
 
@@ -174,7 +175,7 @@ The logo is a left-flowing grey circuit trace + right-flowing lime trace + botto
 
 ## CAVEATS / things to confirm
 
-- **Fonts.** Brand font files are loaded locally from `fonts/`: **Plus Jakarta Sans** (variable, upright + italic) for body, **Space Grotesk** (variable) for display, **Commit Mono Nerd Font** (regular/italic/bold/bold-italic) for code. No network / Google Fonts dependency.
+- **Fonts.** Brand font files are loaded locally from `fonts/`: **Plus Jakarta Sans** (variable, upright + italic) for body and display, **Commit Mono Nerd Font** (regular/italic/bold/bold-italic) for code. No network / Google Fonts dependency.
 - **Profile image** (`jmac-profile.jpg`) referenced in the site's OG tags is not included — add it to `assets/` when available.
 - **jmaclabs.com codebase / Figma** were not attached. The `ui_kits/jmaclabs-site/` recreation is inferred from the chrome visible in the one uploaded HTML file (Bootstrap 4, Playfair Display headings, simple nav). If a real codebase or Figma exists, link it and the kit will be re-derived.
 - **Iconography** is a proposed default (Lucide) — no source set was provided.
