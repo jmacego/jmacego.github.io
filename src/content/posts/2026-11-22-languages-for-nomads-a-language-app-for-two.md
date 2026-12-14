@@ -1,7 +1,7 @@
 ---
 title: 'Languages for Nomads: A Language App for Two'
 date: '2026-11-22T00:00:00.000Z'
-published: false
+published: true
 summary: >-
   I suck at learning languages, so I built an app. My wife learned Georgian with
   it. I didn't.
