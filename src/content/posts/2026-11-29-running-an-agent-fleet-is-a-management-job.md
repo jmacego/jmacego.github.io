@@ -368,3 +368,11 @@ We do intend, probably, to bring out a classroom-focused product in the future, 
 The travel courses have a lot more audio to add. That work deserves its own space, and I'll talk about our audio process in future posts.
 
 I have tons more ideas. I also think it is great as it is.
+
+> **EDITOR:** Collected from John's interview answers (docs/lfn-blog-series.md) on 2026-12-14, not yet placed.
+
+Like a lot of other things with my personal projects I had been testing out how Claude Design was evolving. [Equivalent's founder] always pushes us to see how design tools function and compare to each other, the whole C-Suite. So we can know how our tooling fits in and look for new opportunities.
+
+This is why I say it leans toward an enterprise workflow and so it takes those enterprise-style enforcements on repo policy.
+
+We can't voice thousands of lessons, and we want to have story reading with words into our own dictionary that you can then add to learning.
