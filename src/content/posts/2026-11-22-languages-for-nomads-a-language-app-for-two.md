@@ -31,8 +31,8 @@ image:
 ---
 I suck, badly, at learning languages. I am also fascinated by them, which is an unfortunate combination for a full-time traveller. I have spent months at a time immersed in other languages and managed "good morning" by the end.
 
-<figure class="post-image post-image-inline post-image-left">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, under a Vocabulary, Reading band." loading="lazy" />
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, with nothing else on the card." loading="lazy" />
 </figure>
 
 This summer we were in Tbilisi, Georgia, and I was feeling like I needed something new. I always enjoy learning new things. So I started building an app to teach myself Old English and Futhorc runes, partly as a challenge: could I find a way to make a language actually stick?
@@ -53,11 +53,15 @@ Then I added Georgian, and my wife, Marcia, started giving me real feedback.
 
 She did not like it.
 
-> I was immediately frustrated that I had to memorize the names of letters and what they sounded like. [John was] excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well.
+> I was immediately frustrated that I had to memorize the names of letters and what they sounded like. \[John was\] excited, and I felt this had a lot of promise, so I tried reading the cards which were dry and did not hold my attention well.
 
 Some time in August, a bit after Marcia started using the app for Georgian, we decided on the name Languages for Nomads and on what it should be: a travel language app.
 
 ## What She Asked For
+
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
+</figure>
 
 At the start of September she began classes, in person, in Tbilisi, and started using it intensely. It was great to get real-time feedback from a moderately advanced learner on a course.
 
@@ -68,10 +72,6 @@ Each class was a long block, with pages and pages of homework. Weekends gave her
 She was struggling to remember some vocab in class, and I said: "Fine, you like flashcards, I'll just adjust this a bit so it's just flashcards."
 
 It turned out I was wrong. I did have to entirely rewrite the interface, and it was better for it.
-
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
-</figure>
 
 Marcia's requests were specific, and most of them came from her classroom.
 
@@ -91,7 +91,7 @@ Fourth, and later, verbs. Conjugations have always plagued her in language learn
 
 Marcia was pushing hard and fast, far faster than the app was designed for.
 
-<figure class="post-image post-image-inline post-image-left">
+<figure class="post-image post-image-inline post-image-right">
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-queue-1536x864.webp" alt="Review load chart over four days. The steady daily use line stays flat and low. The missed a day line matches it on days 1 and 2, drops to zero on the skipped day 3, then spikes on day 4 to a backlog far above the steady line." loading="lazy" />
 </figure>
 
@@ -105,7 +105,7 @@ We made a decision I am glad we made: we did not bring all of that speed to a re
 
 Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
 
-<figure class="post-image post-image-inline post-image-right">
+<figure class="post-image post-image-inline post-image-left">
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-architecture-1536x864.webp" alt="Architecture diagram. The web and iOS clients are the same site, and both keep an offline cache of the review queue and an outbox of answers. CloudFront and S3 serve the Astro and React site. API Gateway sends the review queue down and takes answers up, backed by AWS Lambda, DynamoDB and Cognito." loading="lazy" />
 </figure>
 
@@ -115,8 +115,8 @@ Getting the iOS app to parity where parity matters was important to me. So were 
 
 ## Building It for Travel
 
-<figure class="post-image post-image-inline post-image-left">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, with an airport illustration and the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
 </figure>
 
 Alongside her classes, we reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
