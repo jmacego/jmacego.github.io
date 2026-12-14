@@ -23,16 +23,12 @@ categories:
   - Travel
 image:
   src: >-
-    /assets/images/languages-for-nomads-a-language-app-for-two-hero-1536x864.webp
+    /assets/images/languages-for-nomads-a-language-app-for-two-phrasebook-cover-1536x864.webp
   alt: >-
-    A blank phone, a fanned stack of flashcards with a violet card on top, a
-    blank boarding pass and a luggage tag on a dark tabletop, under a dotted
-    violet flight arc.
+    The capybara mascot, in a hoodie printed with greetings in many languages,
+    waves at a smiling woman serving nasi goreng outside a Balinese temple gate,
+    with rice terraces and a volcano behind.
 ---
-> **EDITOR:** On the IMAGE REQUEST note above "I suck, badly, at learning languages" (hero photo, "Photo (John will arrange) of Languages for Nomads open on an iPhone"): Existing IMAGE REQUEST is the hero candidate; front matter has no image field yet. Resolve or drop before publish.
-
-> **IMAGE REQUEST:** Photo (John will arrange) of Languages for Nomads open on an iPhone in a real travel setting, ideally with local script visible in the scene, such as a street sign, café menu, or transit board. | alt: An iPhone showing a Languages for Nomads review card, held up in a busy street with signs in the local script visible behind it.
-
 I suck, badly, at learning languages. I am also fascinated by them, which is an unfortunate combination for a full-time traveller. I have spent months at a time immersed in other languages and managed "good morning" by the end.
 
 This summer we were in Tbilisi, Georgia, and I was feeling like I needed something new. I always enjoy learning new things. So I started building an app to teach myself Old English and Futhorc runes, partly as a challenge: could I find a way to make a language actually stick?
@@ -77,9 +73,13 @@ Fourth, and later, verbs. Conjugations have always plagued her in language learn
 
 > By memorizing "you are", "he is" I was no longer trying to work through a chart in my head, but actually searched for and found the appropriate tense because I used it all the time.
 
-> **EDITOR:** On the IMAGE REQUEST note below "That became a large part of the rewrite" ("Original pure-SRS interface (John to look for it; may not exist)"): Prior notes recommend keeping at most 3 screenshot requests (offline, cut-off, concept page). This one may not exist; decide.
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, with nothing else on the card." loading="lazy" />
+</figure>
 
-> **IMAGE REQUEST:** Original pure-SRS interface (John to look for it; may not exist). If found, pair it with the current review screen. | alt: Side-by-side comparison of the early Languages for Nomads review screen, a bare flashcard with no context, and the current screen showing upcoming work, progress, and how much is left for the day.
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-current-707x1536.webp" alt="The current review screen: the French word excusez-moi with its English meaning, a Continue button, audio buttons, and an example sentence with its translation." loading="lazy" />
+</figure>
 
 ## The Pace Problem
 
@@ -97,9 +97,11 @@ It is not gamified. It is still fully grounded in the science, and there is good
 
 We made a decision I am glad we made: we did not bring all of that speed to a regular user.
 
-Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-pacing-steady-755x1536.webp" alt="Dashboard pacing banner: Steady on, reviews first, lessons after, with 2 reviews due and 5 lessons available." loading="lazy" />
+</figure>
 
-> **IMAGE REQUEST:** Screenshot of the slow-down warning or the daily cut-off screen shown to a learner moving too fast. | alt: Languages for Nomads screen telling a learner they have reached today's limit for new material and should come back tomorrow, even with a perfect score.
+Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get warnings like this one, growing stronger, and eventually it stops offering new lessons. That happens even if you are perfect.
 
 ## From Flashcards to a Travel App
 
@@ -151,9 +153,11 @@ I set out to find a way to make a language stick. Did it work for me?
 
 Ha. No, of course not. I moved on to building the app and stopped using it myself. We unreleased the Old English and runes courses to focus on travel.
 
-I have got my Georgian alphabet down a bit. And I am proud of a lot of the alphabet work in the app, because that has all been for me. I also like the little tidbits we have on each letter, and the mouth diagrams.
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
+</figure>
 
-> **IMAGE REQUEST:** Screenshot of a Georgian letter page showing the tracing exercise and the per-letter tidbits. | alt: A Georgian Mkhedruli letter on screen with a stroke-order tracing guide, its pronunciation, and a short note about the letter's history.
+I have got my Georgian alphabet down a bit. And I am proud of a lot of the alphabet work in the app, because that has all been for me. I also like the little tidbits we have on each letter, and the mouth diagrams.
 
 > **IMAGE REQUEST:** John's existing mouth-diagram screenshot for letter sounds. | alt: Diagram of a mouth in profile showing tongue and lip position for producing a letter's sound, shown beside the letter in the app.
 
@@ -165,9 +169,11 @@ Marcia's score is better than mine. She knows her Georgian letters. She is not u
 
 The feature I love most is not very useful for learning.
 
-Every word we teach has a concept page: that meaning, in every language we teach. Open the page for "hello" and you see hello in every course at once. It does almost nothing for a learner. For a traveller, it is amazing. It is one of my favourite features.
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
+</figure>
 
-> **IMAGE REQUEST:** Screenshot of the concept page for "hello" showing the word across every supported language. | alt: The Languages for Nomads concept page for "hello", listing the greeting in each supported language with its script and pronunciation.
+Every word we teach has a concept page: that meaning, in every language we teach. Open the page for "airport" and you see airport in every course at once. It does almost nothing for a learner. For a traveller, it is amazing. It is one of my favourite features.
 
 ## What Comes Next
 
