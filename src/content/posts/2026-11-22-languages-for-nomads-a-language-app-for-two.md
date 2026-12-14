@@ -49,7 +49,7 @@ Spaced repetition is similar to flashcards, but it introduces new concepts at a 
 
 ## Marcia Hated It
 
-Then I added Georgian, and my wife, Marcia, started giving me real feedback.
+In late July I added Georgian, and my wife, Marcia, started giving me real feedback.
 
 She did not like it.
 
