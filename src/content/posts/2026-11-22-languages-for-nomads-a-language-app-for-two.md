@@ -32,7 +32,7 @@ image:
 I suck, badly, at learning languages. I am also fascinated by them, which is an unfortunate combination for a full-time traveller. I have spent months at a time immersed in other languages and managed "good morning" by the end.
 
 <figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, with nothing else on the card." loading="lazy" />
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-review-original-755x1536.webp" alt="The original review screen: the Old English word þū, a Your answer box and a row of special-character keys, under a Vocabulary, Reading band." loading="lazy" />
 </figure>
 
 This summer we were in Tbilisi, Georgia, and I was feeling like I needed something new. I always enjoy learning new things. So I started building an app to teach myself Old English and Futhorc runes, partly as a challenge: could I find a way to make a language actually stick?
@@ -63,15 +63,19 @@ Some time in August, a bit after Marcia started using the app for Georgian, we d
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-georgian-letter-707x1536.webp" alt="The Georgian letter ბ (bani), with a Trace it button, its review history, and a short lesson on its sound and shape." loading="lazy" />
 </figure>
 
-At the start of September she began classes, in person, in Tbilisi, and started using it intensely. It was great to get real-time feedback from a moderately advanced learner on a course.
+At the start of September she began classes, in person, in Tbilisi, and started using it intensely.
 
 Each class was a long block, with pages and pages of homework. Weekends gave her two days between classes, and she felt she could keep up then. The classes separated by a single day felt overwhelming.
 
 "As I was trying to keep up with a new alphabet, three classes a week, and 20+ vocab words every lesson, I realized I was drowning," she told me later. "I knew I needed a better way to learn vocabulary."
 
+Paper flashcards have always been one of her main ways to learn. But when you review everything, the deck keeps growing: she learns the early cards well, and the later ones don't come up often enough.
+
 She was struggling to remember some vocab in class, and I said: "Fine, you like flashcards, I'll just adjust this a bit so it's just flashcards."
 
-It turned out I was wrong. I did have to entirely rewrite the interface, and it was better for it.
+It turned out I was wrong: it was not a small adjustment. I had to entirely rewrite the interface, and it was better for it.
+
+She found it extremely useful alongside her classes. The rote learning in a curriculum built for university students wasn't working for someone over 50, but the app was.
 
 Marcia's requests were specific, and most of them came from her classroom.
 
@@ -103,7 +107,7 @@ It is not gamified. It is still fully grounded in the science, and there is good
 
 We made a decision I am glad we made: we did not bring all of that speed to a regular user.
 
-Only Marcia's account was manually unlocked, with all Georgian cards. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
+Only Marcia's account was manually unlocked, with every Georgian card available at once. In the other courses you can go faster than most spaced repetition apps allow, but you will start to get stronger and stronger warnings, and eventually it stops offering new lessons. That happens even if you are perfect.
 
 <figure class="post-image post-image-inline post-image-left">
   <img src="/assets/images/languages-for-nomads-a-language-app-for-two-architecture-1536x864.webp" alt="Architecture diagram. The web and iOS clients are the same site, and both keep an offline cache of the review queue and an outbox of answers. CloudFront and S3 serve the Astro and React site. API Gateway sends the review queue down and takes answers up, backed by AWS Lambda, DynamoDB and Cognito." loading="lazy" />
@@ -116,10 +120,12 @@ Getting the iOS app to parity where parity matters was important to me. So were 
 ## Building It for Travel
 
 <figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, showing the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
+  <img src="/assets/images/languages-for-nomads-a-language-app-for-two-concept-airport-707x1536.webp" alt="The concept page for &quot;airport&quot;, with an airport illustration and the word in Brazilian Portuguese, Czech and English, each with female and male audio." loading="lazy" />
 </figure>
 
 Alongside her classes, we reworked the modules around travel: a standard travel syllabus of concepts, shared by every course.
+
+By the end of her intensive classes, she was a moderately advanced learner, and it was great to get her real-time feedback.
 
 The feature I love most is not very useful for learning.
 
@@ -135,13 +141,13 @@ Offline review worked in every single test with airplane mode. Then it hit a bug
 
 ## Getting to Release
 
-In the last week of Georgia, health issues started. They ran through two weeks in Turkey, where development slowed, and almost all of three weeks in Mumbai, where there was a surgery and development almost stopped.
+In the last week of Georgia, Marcia started having health issues. They ran through two weeks in Turkey, where development slowed, and almost all of three weeks in Mumbai, where there was a surgery and development almost stopped.
 
 The app mattered much less than finding doctors, getting blood work, and sorting which prescriptions were urgent and which pharmacy had them. There were two different specialists and a radiologist, and India has a huge panel of pre-surgery blood work. I expect I'll write a whole post on carbon-copy forms in triplicate and making appointments with only US and Singapore SIM cards in a very hands-on country. So the app release got delayed, and we also got a crash course in what it's like for a learner to return to the app without three weeks of lessons and try to resume.
 
 Standard spaced repetition handles that poorly. We improved ours. Life happens.
 
-We got into Kuala Lumpur on 8 November with a hard, self-imposed deadline to release a week later. I almost made it. We both work best to a deadline.
+We got into Kuala Lumpur on 8 November with a hard, self-imposed deadline to release a week later. I almost made it: it went live on 15 November. We both work best to a deadline.
 
 There is a reason for that beyond temperament. You can *always* find one more feature you want to add. It is an amazing feature. It changes the game and redefines the genre. And it really doesn't need to make it in this version.
 
@@ -149,7 +155,9 @@ It was the usual: multiple sleepless nights, and more than one "Oh, that feature
 
 ## Try It
 
-Languages for Nomads is free right now. The initial travel phrases will always be free. We plan to add paid tiers for future features on a subscription basis.
+Did it stick for me? Not yet. I got too engrossed in the process of building, which I mostly enjoyed immensely. So having my wife as a user was invaluable. I'll try again; I think it's the right tool for me to learn with.
+
+Languages for Nomads is free right now. It has 13 travel courses, each with its alphabet and about 300 travel concepts: Brazilian Portuguese, Czech, French, Georgian, German, Indonesian, Latin American Spanish, Malay, Polish, Russian, Thai, Turkish and Vietnamese. The initial travel phrases will always be free. We plan to add paid tiers for future features on a subscription basis.
 
 Marcia's one-sentence pitch for it is better than mine:
 
