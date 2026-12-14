@@ -1,14 +1,14 @@
 ---
 title: 'Languages for Nomads: A Language App for Two'
-date: '2026-11-22T00:00:00.000Z'
+date: '2026-12-14T00:00:00.000Z'
 published: true
 summary: >-
   I suck at learning languages, so I built an app. My wife learned Georgian with
   it. I didn't.
 description: >-
   How a personal experiment with Old English and runes became a flashcard tool
-  for my wife's Georgian classes, and then my first App Store release: Languages
-  for Nomads.
+  for my wife's Georgian classes, then a travel language app with 13 courses:
+  Languages for Nomads.
 tags:
   - languages for nomads
   - language learning
