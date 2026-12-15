@@ -1,13 +1,25 @@
 ---
-title: "Nothing Was Where I Expected: Shipping My First App Store Release Alone"
-date: 2026-12-06
-description: "I had shipped App Store releases with teams for years, but never on my own. Releasing Languages for Nomads showed me how much invisible work a team quietly absorbs for its leaders."
-categories: [Leadership, Technology]
-tags: [app store, ios, invisible work, privacy, localisation, product launch, languages for nomads]
+title: 'Nothing Was Where I Expected: Shipping My First App Store Release Alone'
+date: '2026-12-06T00:00:00.000Z'
 published: false
+description: >-
+  I had shipped App Store releases with teams for years, but never on my own.
+  Releasing Languages for Nomads showed me how much invisible work a team
+  quietly absorbs for its leaders.
+tags:
+  - app store
+  - ios
+  - invisible work
+  - privacy
+  - localisation
+  - product launch
+  - languages for nomads
+categories:
+  - Leadership
+  - Technology
 ---
 
-<!-- IMAGE REQUEST: Photo of Marcia's App Store notebook, one open page with highlighter marks and post-it flags, if she agrees. Real photo only; no photo means no image. | alt: An open notebook of handwritten notes on Apple's App Store submission rules, organised into sections with highlighter marks and coloured post-it flags along the page edge. -->
+> **IMAGE REQUEST:** Photo of Marcia's App Store notebook, one open page with highlighter marks and post-it flags, if she agrees. Real photo only; no photo means no image. | alt: An open notebook of handwritten notes on Apple's App Store submission rules, organised into sections with highlighter marks and coloured post-it flags along the page edge.
 
 I have been on teams with software for a long time, including App Store releases. I had never done one myself.
 
@@ -51,7 +63,7 @@ The name originally didn't have the "s". I kept making the typo on the domain na
 
 The capybara came early on. Sunway Putra mall in Kuala Lumpur gave Marcia a capybara keychain after hosting an "exotic" animal zoo for a few days, which included things like an American skunk and a few other animals familiar to us. I have no idea why a Malaysian mall was giving out stuffed South American rodents as keychains, but we felt if it was that international we wanted something similar. You'd be hard pressed, I think, to see any resemblance, and their mascot is a giant inflatable (and furry!) maneki-neko with a bell, but we thought it was fun as a concept.
 
-<!-- TODO(John): Confirm how the capybara appears in LFN (app icon, mascot, or both) and the order of events: "The Capybara was early on" versus the KL keychain arriving in November. Adjust this section to match. -->
+> **TODO(John):** Confirm how the capybara appears in LFN (app icon, mascot, or both) and the order of events: "The Capybara was early on" versus the KL keychain arriving in November. Adjust this section to match.
 
 ## Privacy Labels
 
@@ -69,7 +81,7 @@ In the end, I went with everything I thought there was a possibility of being di
 
 There is one more wrinkle. We did not ship the newsletter opt-in in version one, so there is currently no way to sign up. But it is listed in the privacy disclosures, so that we can potentially ship it mid-cycle, if I can figure out what you are allowed to do in the EU.
 
-<!-- IMAGE REQUEST: Screenshot of the App Privacy section as it displays on the live LFN App Store listing. (Claude proposal; not yet confirmed by John.) | alt: The App Privacy section of the Languages for Nomads App Store page, listing the data categories declared, including coarse location. -->
+> **IMAGE REQUEST:** Screenshot of the App Privacy section as it displays on the live LFN App Store listing. (Claude proposal; not yet confirmed by John.) | alt: The App Privacy section of the Languages for Nomads App Store page, listing the data categories declared, including coarse location.
 
 ## Where the Agents Helped, and Where They Didn't
 
@@ -103,7 +115,7 @@ Despite looking *exactly* the same there, you have to go to another place, click
 
 I shook my fist at the screen.
 
-<!-- IMAGE REQUEST: Two App Store Connect screenshots of the subtitle localisation trap: first the plain-text subtitle field, then the same field as a language dropdown after a second language has been added elsewhere. | alt: Two App Store Connect screens side by side, the first showing the subtitle as plain text with no language option, the second showing the same field after adding a language, now a dropdown listing locales. -->
+> **IMAGE REQUEST:** Two App Store Connect screenshots of the subtitle localisation trap: first the plain-text subtitle field, then the same field as a language dropdown after a second language has been added elsewhere. | alt: Two App Store Connect screens side by side, the first showing the subtitle as plain text with no language option, the second showing the same field after adding a language, now a dropdown listing locales.
 
 ## Store Graphics
 
@@ -111,7 +123,7 @@ Roughly 20 to 30 hours went into search images, a header, and the scripts to tak
 
 There is still no header or search image in the App Store.
 
-<!-- IMAGE REQUEST: A grid of the localised App Store screenshots from the 1.0 App Store asset set. | alt: A grid of Languages for Nomads App Store screenshots, the same screens repeated in several interface languages. -->
+> **IMAGE REQUEST:** A grid of the localised App Store screenshots from the 1.0 App Store asset set. | alt: A grid of Languages for Nomads App Store screenshots, the same screens repeated in several interface languages.
 
 ## One Hour Out
 
@@ -143,17 +155,7 @@ I have spent a long time leading teams that shipped software. I thought I unders
 
 I understood the shape. I did not understand the weight. The developer account took no time at all. The words around the app, the privacy disclosures, the localised tagline, and the graphics took weeks. A team absorbs that work so quietly that its leaders can approve it for years without ever feeling it.
 
-<!-- TODO(John): your own takeaway for leaders, if any. -->
-
-## What's Next
-
-Before 1.1, my goal is an iOS version of [PlotThing](https://plotthing.com), the writing tool I built for myself and still use. I have worked on it on and off. Its markdown-first, human-readable-in-anything formats work really well with iCloud's native file sync.
-
-I *love* PlotThing's cloud backups, account matching, and cross-device and cross-platform capabilities, but they are somewhat expensive to provide to people. A purely on-device version that backs up natively to your existing iCloud account, and recovers when a device is lost, would, I think, fill a niche for a lot of people without any recurring cost to me. So I see it as a completely free offering. People can buy in for all of the other features. But an author just having fun on an iPad could use a really solid professional tool that does a lot of things I desperately wish other, very expensive tools offered.
-
-This time, at least, I will know where things are.
-
-<!-- TODO(John): Decide whether PlotThing iOS closes this post or becomes its own post. If it moves, end on the 1.1 section and the notebook. -->
+> **TODO(John):** your own takeaway for leaders, if any.
 
 ## Further Reading
 
