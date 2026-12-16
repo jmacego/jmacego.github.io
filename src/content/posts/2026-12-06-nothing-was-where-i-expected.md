@@ -21,6 +21,8 @@ categories:
 
 > **IMAGE REQUEST:** Photo of Marcia's App Store notebook, one open page with highlighter marks and post-it flags, if she agrees. Real photo only; no photo means no image. | alt: An open notebook of handwritten notes on Apple's App Store submission rules, organised into sections with highlighter marks and coloured post-it flags along the page edge.
 
+Marcia did ask me recently whether she should throw out the notebook. I said to keep it.
+
 I have been on teams with software for a long time, including App Store releases. I had never done one myself.
 
 [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) changed that. It is a personal app Marcia and I built for the two of us, and in November it became my first solo App Store release.
@@ -37,23 +39,17 @@ This time, all of those were mine.
 
 That included a lot of time spent against fairly obscure, to me, European privacy law. It included naming, copy, screenshots, localisation, privacy disclosures, and the review itself.
 
-## The Easy Parts Were Easy
-
 Some things went better than I expected.
 
 Setting up the developer account, signing, and TestFlight was super easy. It is documented, and AI handled it with ease.
 
 The hard part was everything around the code.
 
-## Weeks of Working Out What Goes Where
-
 The Apple App Store submission process probably makes a lot of sense to someone doing a lot of apps. I know the next release is going to go pretty well.
 
 But it was weeks of trying to sort out what needed to be filled out, what would be displayed where, how to localise, what was required for this, and what privacy option affected that display.
 
 None of it is hidden, exactly. It is scattered. Every page answers its own question well and assumes you already know which question to ask.
-
-## Privacy Labels
 
 The privacy section is actually pretty important.
 
@@ -71,15 +67,13 @@ There is one more wrinkle. We did not ship the newsletter opt-in in version one,
 
 > **IMAGE REQUEST:** Screenshot of the App Privacy section as it displays on the live LFN App Store listing. (Claude proposal; not yet confirmed by John.) | alt: The App Privacy section of the Languages for Nomads App Store page, listing the data categories declared, including coarse location.
 
-## Where the Agents Helped, and Where They Didn't
+## Marcia's Notebook
 
 After days of my own time on it, I had multiple agents in web browsers picking through it with me.
 
 They were almost zero help in identifying what we needed to do to submit. They were quite good at ensuring everything *was* filled out afterwards.
 
 That split is worth noticing. Agents are good at checking work against a list. They are much weaker at building the list when the knowledge is spread across dozens of pages and depends on context that lives in your head.
-
-## Marcia's Notebook
 
 So I finally asked Marcia just to read it all: line by line, page by page, every single sublink.
 
@@ -95,7 +89,7 @@ At the end, she could explain it, and we had a notebook with the information out
 
 That is the kind of work a good team does for its leaders constantly, and that leaders rarely see. Somebody reads all of it. Somebody organises it. Somebody hands you a version you can act on.
 
-## The Subtitle Trap
+## The Last Mile
 
 Even with the notebook, it still took me a day and a half to work out how to do a localised product tagline.
 
@@ -105,27 +99,19 @@ I shook my fist at the screen.
 
 > **IMAGE REQUEST:** Two App Store Connect screenshots of the subtitle localisation trap: first the plain-text subtitle field, then the same field as a language dropdown after a second language has been added elsewhere. | alt: Two App Store Connect screens side by side, the first showing the subtitle as plain text with no language option, the second showing the same field after adding a language, now a dropdown listing locales.
 
-## Store Graphics
-
 Roughly 20 to 30 hours went into search images, a header, and the scripts to take and create the localised screenshots.
 
 There is still no header or search image in the App Store.
 
 > **IMAGE REQUEST:** A grid of the localised App Store screenshots from the 1.0 App Store asset set. | alt: A grid of Languages for Nomads App Store screenshots, the same screens repeated in several interface languages.
 
-## One Hour Out
-
 We had a small mistake in the original English copy, and it had already been localised into every language. So there is a section, in all languages, that is AI-written with zero native-speaker validation. Another model from another vendor checked it, but we were an hour out from our self-imposed deadline.
 
 I don't remember which sentence it is. I hope it's right!
 
-## The Review Itself
-
 We agonised. The review itself took about 90 minutes.
 
 Nearly all of that time, I suspect, went on our screenshots, documentation, and similar. They did hit the privacy page multiple times.
-
-## Fairness to Apple
 
 Honestly, Apple's individual documentation pages are quite good. The problem was never the quality of any one page. It was knowing which pages existed, in what order they mattered, and how a choice in one place changed what showed up in another.
 
@@ -134,10 +120,6 @@ That is also what experience on a team gives you. Somebody has already built the
 ## Version 1.1
 
 1.1 is going to be a much lower-stress release. We will still work out a planned feature list and a series of sprints to get there. But having done everything once in App Store Connect and the developer portal, it is much more familiar. We have a game plan.
-
-Marcia did ask me recently whether she should throw out the notebook. I said to keep it.
-
-## What I Understand Now
 
 I have spent a long time leading teams that shipped software. I thought I understood the shape of a release.
 
