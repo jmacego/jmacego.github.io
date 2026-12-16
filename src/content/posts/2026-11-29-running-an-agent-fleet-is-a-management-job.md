@@ -33,8 +33,6 @@ So two days before release, I had another agent mine the transcripts for all of 
 
 It shipped in 1.0 with all of the *taught* words, and with an untested checker for the gap: every word we use in every language that is not yet in the dictionary.
 
-This is the second of three posts about Languages for Nomads, after the [origin story](/blog/languages-for-nomads-a-language-app-for-two/) and before [my first solo App Store release](/blog/nothing-was-where-i-expected/). This one is about how the app was built, and why the skill it took is mostly management.
-
 ## A Familiar Failure
 
 Anyone who has managed people will recognise that story: the visible part is done, so the task is done, and the rest of the plan exists only in the head of whoever made it.
@@ -185,52 +183,14 @@ I have the advantage of always *trying* to keep my engineering skills sharp, but
 
 The dictionary did not go missing because the agent was incapable. It went missing because nothing in the system required anyone to notice. That is a management problem, and it has a management answer: structure, separation of duties, and checks that do not depend on anyone being persuaded.
 
-The [last post in this series](/blog/nothing-was-where-i-expected/) is about the part of the release where agents helped least.
-
 ## Further Reading
 
 - Erik Schluntz and Barry Zhang, ["Building Effective Agents"](https://www.anthropic.com/engineering/building-effective-agents), Anthropic, 2024. A clear account of when to use workflows versus autonomous agents, and why simpler structures usually win.
 - GitHub Docs, ["About Rulesets"](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets). The mechanics behind required checks, up-to-date branches, and review requirements, including which plans support them.
 - James T. Quinlivan, ["Coup-Proofing: Its Practice and Consequences in the Middle East"](https://doi.org/10.1162/016228899560202), *International Security*, 1999. The classic paper on splitting forces so no one unit can act alone, and on what that costs.
 
-> **EDITOR:** PlotThing iOS, moved here from "Nothing Was Where I Expected" on 2026-12-15 as a future post.
-
-## What's Next
-
-Before 1.1, my goal is an iOS version of [PlotThing](https://plotthing.com), the writing tool I built for myself and still use. I have worked on it on and off. Its markdown-first, human-readable-in-anything formats work really well with iCloud's native file sync.
-
-I *love* PlotThing's cloud backups, account matching, and cross-device and cross-platform capabilities, but they are somewhat expensive to provide to people. A purely on-device version that backs up natively to your existing iCloud account, and recovers when a device is lost, would, I think, fill a niche for a lot of people without any recurring cost to me. So I see it as a completely free offering. People can buy in for all of the other features. But an author just having fun on an iPad could use a really solid professional tool that does a lot of things I desperately wish other, very expensive tools offered.
-
-This time, at least, I will know where things are.
-
-> **TODO(John):** Decide whether PlotThing iOS closes this post or becomes its own post. If it moves, end on the 1.1 section and the notebook.
-
-> **EDITOR:** Collected from "Languages for Nomads: A Language App for Two" (post 1), the "After Release" section, on 2026-12-14.
-
-## After Release
-
-I set out to find a way to make a language stick. Did it work for me?
-
-Ha. No, of course not. I moved on to building the app and stopped using it myself. We unreleased the Old English and runes courses to focus on travel.
-
-I have got my Georgian alphabet down a bit. And I am proud of a lot of the alphabet work in the app, because that has all been for me. I also like the little tidbits we have on each letter, and the mouth diagrams.
-
-Marcia's score is better than mine. She knows her Georgian letters. She is not using tracing right now, because we are in Malaysia, which uses Latin lettering, but she plans to use it the next time we are in Thailand.
-
-> My world became so much easier navigating Tbilisi when I could read the signs (even roughly.)
-
-Homeric Greek, Old English, and Futhorc are definitely coming, but probably in their own app. That is what [Odyssey for Today](https://www.odysseyfortoday.com) is for. We also think the framework is going to work really well for other concepts and courses, so more is coming.
-
-We do intend, probably, to bring out a classroom-focused product in the future, with different limits and a different syllabus.
-
-The travel courses have a lot more audio to add. That work deserves its own space, and I'll talk about our audio process in future posts.
-
-I have tons more ideas. I also think it is great as it is.
-
 > **EDITOR:** Collected from John's interview answers (docs/lfn-blog-series.md) on 2026-12-14, not yet placed.
 
 Like a lot of other things with my personal projects I had been testing out how Claude Design was evolving. [Equivalent's founder] always pushes us to see how design tools function and compare to each other, the whole C-Suite. So we can know how our tooling fits in and look for new opportunities.
 
 This is why I say it leans toward an enterprise workflow and so it takes those enterprise-style enforcements on repo policy.
-
-We can't voice thousands of lessons, and we want to have story reading with words into our own dictionary that you can then add to learning.
