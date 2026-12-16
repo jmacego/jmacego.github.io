@@ -29,8 +29,6 @@ The single most useful thing I can tell you about that experience is this: *noth
 
 <!--more-->
 
-This is the third of three posts. The [first](/blog/languages-for-nomads-a-language-app-for-two/) covers how the app came to be. The [second](/blog/running-an-agent-fleet-is-a-management-job/) covers the agent fleet that built most of it. This one is about the part that no agent, and no amount of prior experience on a team, prepared me for.
-
 ## Every Role Was Mine
 
 On past team releases, someone else did most of this work. A release manager. Someone in marketing. Legal, for the privacy policy.
@@ -54,16 +52,6 @@ The Apple App Store submission process probably makes a lot of sense to someone 
 But it was weeks of trying to sort out what needed to be filled out, what would be displayed where, how to localise, what was required for this, and what privacy option affected that display.
 
 None of it is hidden, exactly. It is scattered. Every page answers its own question well and assumes you already know which question to ask.
-
-## Naming
-
-Naming was its own project. We workshopped names on and off for weeks.
-
-The name originally didn't have the "s". I kept making the typo on the domain name, so I bought the second domain too. Then we workshopped between ourselves and friends before opting for the plural.
-
-The capybara came early on. Sunway Putra mall in Kuala Lumpur gave Marcia a capybara keychain after hosting an "exotic" animal zoo for a few days, which included things like an American skunk and a few other animals familiar to us. I have no idea why a Malaysian mall was giving out stuffed South American rodents as keychains, but we felt if it was that international we wanted something similar. You'd be hard pressed, I think, to see any resemblance, and their mascot is a giant inflatable (and furry!) maneki-neko with a bell, but we thought it was fun as a concept.
-
-> **TODO(John):** Confirm how the capybara appears in LFN (app icon, mascot, or both) and the order of events: "The Capybara was early on" versus the KL keychain arriving in November. Adjust this section to match.
 
 ## Privacy Labels
 
