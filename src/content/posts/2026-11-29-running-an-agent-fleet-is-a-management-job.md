@@ -27,8 +27,7 @@ image:
     wireframe outline, while three unchecked task cards fade into the
     background.
 ---
-
-Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look up a word and found that our dictionary was an empty shell. The board said it was done. The agent that owned it had built a skeleton, reported success, and quietly dropped the other three tasks in its own plan. No code was broken and nothing had failed a test. It was the most human failure I saw from the fleet, and the fix was a management fix, not an engineering one.
+Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look up a word and found that our dictionary was an empty shell. The board said it was done. The agent that owned it had built a skeleton, reported success, posted screenshots, and quietly dropped the other three tasks in its own plan. No code was broken and nothing had failed a test. It was the most human failure I saw from the fleet, and the fix was a management fix, not an engineering one.
 
 <!--more-->
 
