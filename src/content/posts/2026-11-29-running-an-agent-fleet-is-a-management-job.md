@@ -17,9 +17,14 @@ tags:
 categories:
   - Leadership
   - Technology
+image:
+  src: >-
+    /assets/images/running-an-agent-fleet-is-a-management-job-hero-wide-1536x591.webp
+  alt: >-
+    A task card with a violet check marked done sits in front of an empty
+    wireframe outline, while three unchecked task cards fade into the
+    background.
 ---
-
-> **IMAGE REQUEST:** Evidence John can produce from the self-hosted syllabus audit: a screenshot of the agent fan-out or of token usage from that run. If none exists, no hero. | alt: A monitoring view showing more than a hundred parallel agent tasks auditing language lessons, with progress bars and token counters for each lane.
 
 Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look something up from a concept page and found that a feature did not exist.
 
@@ -54,6 +59,10 @@ I have been overseeing agents at Equivalent in that role, and my personal projec
 Part of the goal with LFN was to see how close AI was to being able to write an app, so I relied on it heavily from the start. I don't know the languages I wanted to learn, so I needed AI to write that. There are no native speakers of Old English or Homeric Greek to consult on accuracy, so that unreleased portion has no human oversight. My role was mostly PM, middle manager, and product owner.
 
 ## Setup One: My Own Fleet
+
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-fanout-1536x864.webp" alt="A PM card fans out to four coordinator cards, each of which fans out to its own group of five worker lanes with progress bars." loading="lazy" />
+</figure>
 
 I run hypervisors for my own tooling, with storage, compute, and even some GPU for smaller things. The agent harnesses run there, around the clock.
 
@@ -91,8 +100,6 @@ That meant essentially any agent adding, or potentially adding, a package had to
 
 Right now the page lists every single dependency of every dependency, and the licence for each. No one does that. I didn't quite mean to go that far. And the whole page went missing an hour before release.
 
-> **IMAGE REQUEST:** Screenshot of the LFN acknowledgements page showing transitive dependencies and their licences. (Claude proposal; not yet confirmed by John.) | alt: The Languages for Nomads acknowledgements page, a long list of open-source packages and fonts, each with its licence name.
-
 ### Steering Mid-Flight
 
 Codex, and even worse Claude Code, let you send multiple messages to steer an agent while it is working. It *feels* good. Coordinator agents will do it to other agents. It almost always produces a worse result.
@@ -103,19 +110,25 @@ Any manager who has redirected a team mid-sprint will know the feeling.
 
 ## What Works: Enforcement
 
+<figure class="post-image post-image-inline post-image-left">
+  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-merge-gate-1536x864.webp" alt="Four identity badges, each with its own key, sit above a locked merge gate. Three badges are checked and one is still pending." loading="lazy" />
+</figure>
+
 Agents love to either work directly on main or do everything in a full-on enterprise manner. What you want is the happy medium, leaning enterprise. The process can stay light, but repo policy should be enforced the way an enterprise would enforce it. You can be strict in system prompts, but agents sometimes just do their own thing. If you have enough agents going, a percentage of them will find a novel way to do something wrong. You have to have checks.
 
 The baseline is CI enforcement, and especially branch and merge protections. Changes only go in through a PR. The branch must be up to date before merge. Pre-push checks, tests, and entire browser suites run before anything leaves an agent's hands. There are lint and type checks for each language, and [hooks](https://code.claude.com/docs/en/hooks) that inject prompt nudges into agents as required. Other agents review the work, with different and strict instructions.
 
 Then identity. Agents that check other agents have their own identities on GitHub, through workspace bots. The harness enforces that each agent can only act through its identity, so you get fine-grained token enforcement of what each agent type can do. Requiring X approvers means you need X+1 different agent types involved in every PR. Testing agents and review agents pull out of their own queues, in parallel.
 
-> **IMAGE REQUEST:** Screenshot of a GitHub pull request approved by several distinct bot identities, alongside the ruleset showing required checks. (Claude proposal; not yet confirmed by John.) | alt: A GitHub pull request page showing approvals from several separate agent bot accounts and a list of required status checks, all passing.
-
 Every agent is a genius-level newbie with no previous real experience. It needs its hand held through a good harness and good prompting. It also needs that hand slapped through enforcement.
 
 Think "who watches the watchers" at every level. Read up on how long-lasting dictators split up their military forces, and then implement that. The political science term is coup-proofing: parallel forces and overlapping security services, so that no single unit can act alone. It is an uncomfortable model for an organisation of people. For a fleet of agents, it fits.
 
 ## Setup Two: The Claude Projects Beta
+
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-collision-1536x864.webp" alt="Two worker cards both edit the same line in one code window, and their changes collide in the middle." loading="lazy" />
+</figure>
 
 For my own work I always lean towards the cutting edge and the newest features. LFN is a personal project, so I moved it over to the Claude projects beta because I needed to test it.
 
