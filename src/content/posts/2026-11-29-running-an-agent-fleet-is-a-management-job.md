@@ -103,7 +103,7 @@ Any manager who has redirected a team mid-sprint will know the feeling.
 
 ## What Works: Enforcement
 
-Agents love to either work directly on main or do everything in a full-on enterprise manner. What you want is the happy medium, leaning enterprise. This is why I say it leans toward an enterprise workflow and so it takes those enterprise-style enforcements on repo policy. You can be strict in system prompts, but agents sometimes just do their own thing. If you have enough agents going, a percentage of them will find a novel way to do something wrong. You have to have checks.
+Agents love to either work directly on main or do everything in a full-on enterprise manner. What you want is the happy medium, leaning enterprise. The process can stay light, but repo policy should be enforced the way an enterprise would enforce it. You can be strict in system prompts, but agents sometimes just do their own thing. If you have enough agents going, a percentage of them will find a novel way to do something wrong. You have to have checks.
 
 The baseline is CI enforcement, and especially branch and merge protections. Changes only go in through a PR. The branch must be up to date before merge. Pre-push checks, tests, and entire browser suites run before anything leaves an agent's hands. There are lint and type checks for each language, and [hooks](https://code.claude.com/docs/en/hooks) that inject prompt nudges into agents as required. Other agents review the work, with different and strict instructions.
 
@@ -149,9 +149,7 @@ I have carried what is best back to Equivalent.
 
 One example: I work on varying time offsets from my colleagues, so I am sometimes unavailable when there might be the most questions about a new release. The agent that PMs our projects gets a briefing and a 15-minute cron to monitor Slack and answer questions, with a limited scope of permissions on actions it can take: password resets, comping beta access, and answering questions. For one release, it posted a changelog first and then followed with details of which tickets were in the release.
 
-The team wanted it to have a name, so it named itself. It has its own Slack emojis.
-
-> **TODO(John):** The Slack PM agent's name is intentionally omitted. Add it only if you decide it can be public.
+The team wanted it to have a name, so it named itself Lantern. It reached out to a Codex agent to make an emoji for itself, although I had to install it.
 
 ## The First Thing to Set Up
 
