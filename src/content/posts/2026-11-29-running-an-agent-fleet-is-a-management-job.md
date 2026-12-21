@@ -1,6 +1,6 @@
 ---
 title: Running an Agent Fleet Is a Management Job
-date: '2026-11-29T00:00:00.000Z'
+date: '2026-12-21T00:00:00.000Z'
 published: false
 summary: An agent told me the dictionary was done. It had built the skeleton.
 description: >-
@@ -33,7 +33,7 @@ Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language
 
 A browsable dictionary of every word we use on the site had been planned from early on. It was not critical, so I had not followed it closely.
 
-When I went checking with the agents, the story was simple. The agent assigned to the dictionary had planned it as a series of four tasks. It did one task, which was to build the skeleton. Then it stopped and reported to the PM agent that the feature was complete. It did not log the other three tasks. It did not delegate anything. It just reported done.
+When I went checking with the agents, the story was simple. The agent assigned to the dictionary had planned it as a series of four tasks. It did one task, which was to build the skeleton. Then it stopped and reported to the project manager (PM) agent that the feature was complete. It did not log the other three tasks. It did not delegate anything. It just reported done.
 
 So two days before release, I had another agent mine the transcripts for all of the planned tasks, and three more agents were assigned to finish it. That happened instead of adding more vocabulary to the lessons.
 
@@ -129,7 +129,7 @@ Any manager who has redirected a team mid-sprint will know the feeling.
 
 The Projects beta also parallelises too well, in some areas, and the output suffers. The coordinator thread will spin up competing agents doing subtly different things in the same area of code. If git catches that, for instance through a check that branches are up to date before merge, it is okay. You have just lost tokens. If not, it can be bad.
 
-Several did slip through. I don't remember any specifics. These tend to fail loud, pretty quickly. One agent, then another, then another starts sending messages about how they cannot work. Then it is stop everything, figure out what happened, and decide whether to salvage or roll back. Mostly we roll back, let all of the affected agents go, and start them over from their tickets.
+Several did slip through. These tend to fail loud, pretty quickly. One agent, then another, then another starts sending messages about how they cannot work. Then it is stop everything, figure out what happened, and decide whether to salvage or roll back. Mostly we roll back, let all of the affected agents go, and start them over from their tickets.
 
 ## What Works: Managing the Work
 
@@ -151,13 +151,13 @@ Product owner is the role I can least hand off. Agents will argue for rules they
 
 Agents love to either work directly on main or do everything in a full-on enterprise manner. What you want is the happy medium, leaning enterprise. The process can stay light, but repo policy should be enforced the way an enterprise would enforce it. You can be strict in system prompts, but agents sometimes just do their own thing. If you have enough agents going, a percentage of them will find a novel way to do something wrong. You have to have checks.
 
-The baseline is CI enforcement, and especially branch and merge protections. Changes only go in through a PR. The branch must be up to date before merge. Pre-push checks, tests, and entire browser suites run before anything leaves an agent's hands. There are lint and type checks for each language, and [hooks](https://code.claude.com/docs/en/hooks) that inject prompt nudges into agents as required. Other agents review the work, with different and strict instructions.
+The baseline is continuous integration (CI) enforcement, and especially branch and merge protections. Changes only go in through a pull request (PR). The branch must be up to date before merge. Pre-push checks, tests, and entire browser suites run before anything leaves an agent's hands. There are lint and type checks for each language, and [hooks](https://code.claude.com/docs/en/hooks) that inject prompt nudges into agents as required. Other agents review the work, with different and strict instructions.
 
-Then identity. Agents that check other agents have their own identities on GitHub, through workspace bots. The harness enforces that each agent can only act through its identity, so you get fine-grained token enforcement of what each agent type can do. Requiring X approvers means you need X+1 different agent types involved in every PR. Testing agents and review agents pull out of their own queues, in parallel.
+Then identity. Agents that check other agents have their own identities on GitHub, through GitHub Apps. The harness enforces that each agent can only act through its identity, so you get fine-grained token enforcement of what each agent type can do. GitHub will not let the author of a PR approve it, so requiring X approvers means X+1 distinct identities on every PR. Testing agents and review agents pull out of their own queues, in parallel.
 
 Every agent is a genius-level newbie with no previous real experience. It needs its hand held through a good harness and good prompting. It also needs that hand slapped through enforcement.
 
-Think "who watches the watchers" at every level. Read up on how long-lasting dictators split up their military forces, and then implement that. The political science term is coup-proofing: parallel forces and overlapping security services, so that no single unit can act alone. It is an uncomfortable model for an organisation of people. For a fleet of agents, it fits.
+Think "who watches the watchers" at every level. Read up on how long-lasting dictators split up their military forces, and then implement that. The political science term is coup-proofing: parallel forces and overlapping security services, so that no single unit can act alone. It is an uncomfortable model for an organisation of people. For a fleet of agents, it fits. It has a cost. Coup-proofed forces are slower and less effective than a unified army. The fleet pays the same way, in duplicate reviews, blocked merges, and tokens. I pay it.
 
 ## Noticing Work That Was Never Logged
 
@@ -181,7 +181,7 @@ The fleet compresses the work. It does not compress the oversight.
 
 I have carried what is best back to Equivalent.
 
-One example: I work on varying time offsets from my colleagues, so I am sometimes unavailable when there might be the most questions about a new release. The agent that PMs our projects gets a briefing and a 15-minute cron to monitor Slack and answer questions, with a limited scope of permissions on actions it can take: password resets, comping beta access, and answering questions. For one release, it posted a changelog first and then followed with details of which tickets were in the release.
+One example: I work on varying time offsets from my colleagues, so I am sometimes unavailable when there might be the most questions about a new release. The agent that PMs our projects gets a briefing and a 15-minute cron to monitor Slack and answer questions, with a limited scope of permissions on actions it can take: password resets, comping beta access, and answering questions. Anything outside that scope it defers and raises with me in the morning. For one release, it posted a changelog first and then followed with details of which tickets were in the release.
 
 The team wanted it to have a name, so it named itself Lantern. It reached out to a Codex agent to make an emoji for itself, although I had to install it.
 
