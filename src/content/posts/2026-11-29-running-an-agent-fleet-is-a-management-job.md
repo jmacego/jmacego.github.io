@@ -27,7 +27,7 @@ image:
     background.
 ---
 
-Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look up a word and found that our dictionary did not exist. The board said it was done. The agent that owned it had built a skeleton, reported success, and quietly dropped the other three tasks in its own plan. No code was broken and nothing had failed a test. It was the most human failure I saw from the fleet, and the fix was a management fix, not an engineering one.
+Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look up a word and found that our dictionary was an empty shell. The board said it was done. The agent that owned it had built a skeleton, reported success, and quietly dropped the other three tasks in its own plan. No code was broken and nothing had failed a test. It was the most human failure I saw from the fleet, and the fix was a management fix, not an engineering one.
 
 <!--more-->
 
@@ -131,15 +131,13 @@ Several did slip through. These tend to fail loud, pretty quickly. One agent, th
 
 ## What Works: Managing the Work
 
-Enforcement is the part that is easy to show. It is not most of the job. I relied on agents heavily from the start, so my role was mostly PM, middle manager, and product owner.
+Enforcement is the part that is easy to show. It is not most of the job.
 
 Scoping comes first. The PM agent and I scope a sprint and milestones together. It suggests how much can run in parallel, and I review that before anything is dispatched. Getting that wrong is how the Projects beta ends up with competing agents in the same code.
 
 Tickets come in two styles. The first is an explicit problem statement and nothing more. The second is triaged and ready to work, and a ticket only moves to that style just before the work is assigned. A fleet-managed codebase can change quickly, so a bug or feature ticket that is overly specific is a liability if it will not be worked soon.
 
-I keep the PM separate from the coordinator, purely for context. In the Projects beta the coordinator runs out of context more often, so the PM gets its own thread.
-
-Product owner is the role I can least hand off. Agents will argue for rules they invented, and even the agents I build to check for that can be swayed by a persuasive argument. Someone has to overrule them, as I did with the dashboard link. I also have to say no to myself. You can always find one more feature that changes the game, and it really doesn't need to make it in this version.
+Product owner is the role I can least hand off. Agents will argue for rules they invented. Someone has to overrule them, as I did with the dashboard link. I also have to say no to myself. You can always find one more feature that changes the game, and it really doesn't need to make it in this version.
 
 ## What Works: Enforcement
 
