@@ -119,7 +119,7 @@ Any manager who has redirected a team mid-sprint will know the feeling.
 
 ### Parallelism Past Coherence
 
-<figure class="post-image post-image-inline post-image-right">
+<figure class="post-image post-image-inline post-image-left">
   <img src="/assets/images/running-an-agent-fleet-is-a-management-job-collision-1536x864.webp" alt="Two worker cards both edit the same line in one code window, and their changes collide in the middle." loading="lazy" />
 </figure>
 
@@ -139,7 +139,7 @@ Product owner is the role I can least hand off. Agents will argue for rules they
 
 ## What Works: Enforcement
 
-<figure class="post-image post-image-inline post-image-left">
+<figure class="post-image post-image-inline post-image-right">
   <img src="/assets/images/running-an-agent-fleet-is-a-management-job-merge-gate-1536x864.webp" alt="Four identity badges, each with its own key, sit above a locked merge gate. Three badges are checked and one is still pending." loading="lazy" />
 </figure>
 
