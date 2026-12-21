@@ -37,7 +37,7 @@ When I went checking with the agents, the story was simple. The agent assigned t
 
 So two days before release, I had another agent mine the transcripts for all of the planned tasks, and three more agents were assigned to finish it. That happened instead of adding more vocabulary to the lessons.
 
-It shipped in 1.0 with all of the *taught* words, and with an untested checker for the gap: every word we use in every language that is not yet in the dictionary.
+It shipped in 1.0 with all of the *taught* words, and with a checker for the gap, every word we use in every language that is not yet in the dictionary, that nobody had audited yet. So the dictionary shipped with gaps. Only the concept pages were fully complete. Even a small dictionary across this many languages is a huge amount of work, for humans and agents alike.
 
 ## A Familiar Failure
 
@@ -51,9 +51,7 @@ My work on Languages for Nomads (LFN) does include some absolutely individual co
 
 ## Why I Was Running Agents at All
 
-Today I am fractional CTO at [Equivalent](https://www.linkedin.com/company/equivalentsvg), reporting to the CEO. We don't currently have a DevOps engineer. We have frontend, accessibility, and vector graphics scientists. So I have owned that whole space. At the start, I had to write some of the code to turn the lights back on.
-
-I have been overseeing agents at Equivalent in that role, and my personal projects are R&D for it: learning techniques and proving them. LFN has not been a cheap project to develop, but it supports my real fractional CTO work.
+I spent a year as CTO at [Equivalent](https://www.linkedin.com/company/equivalentsvg) and am now an advisor there. I oversaw agents in that role, and my personal projects are R&D for that kind of work: learning techniques and proving them. LFN has not been a cheap project to develop, but it supports my real work.
 
 Part of the goal with LFN was to see how close AI was to being able to write an app, so I relied on it heavily from the start. I don't know the languages I wanted to learn, so I needed AI to write that. There are no native speakers of Old English or Homeric Greek to consult on accuracy, so that unreleased portion has no human oversight. My role was mostly PM, middle manager, and product owner.
 
@@ -111,7 +109,7 @@ As a former open-source contributor, and maybe a current one, since we plan to s
 
 That meant essentially any agent adding, or potentially adding, a package had to touch the acknowledgements page. You would think agents doing fonts alone could get it right. They could not. We use a font licensed under the SIL Open Font License whose licence file ships with every template field blank: no year, no copyright holder, no contact, no reserved font name. I love this font. I think it is amazing. The blank OFL licence broke the brains of so many agents.
 
-Right now the page lists every single dependency of every dependency, and the licence for each. No one does that. I didn't quite mean to go that far. And the whole page went missing an hour before release.
+Right now the page lists every single dependency of every dependency, and the licence for each. No one does that. I didn't quite mean to go that far. And the whole page went missing an hour before release. An agent cleaning up dependencies we didn't ship deleted the entire page. We reverted, so 1.0.0 shipped acknowledging more than it used, and 1.0.1 had the cleanup.
 
 ### Steering Mid-Flight
 
@@ -171,7 +169,7 @@ I check in with the PM agent at least twice a day, more when a project has to st
 
 ## What the Fleet Did Well
 
-Everything larger in scale, and everything that is effectively a solved problem, the fleet did faster and in many cases more accurately. In certain very technical areas, it did better.
+Everything larger in scale, and everything that is effectively a solved problem, the fleet did faster and in many cases more accurately. For some technical problem solving, it is consistently better than any one engineer, or even a small team.
 
 To build some of what is in this app with people, I would have needed a team of engineers going back and forth with language and memory scientists. That includes ingesting, and writing specs against, hundreds of research papers on language acquisition.
 
