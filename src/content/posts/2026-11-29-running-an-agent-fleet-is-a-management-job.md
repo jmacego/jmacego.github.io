@@ -37,7 +37,7 @@ When I went checking with the agents, the story was simple. The agent assigned t
 
 So two days before release, I had another agent mine the transcripts for all of the planned tasks, and three more agents were assigned to finish it. That happened instead of adding more vocabulary to the lessons.
 
-It shipped in 1.0 with all of the *taught* words, and with a checker for the gap, every word we use in every language that is not yet in the dictionary, that nobody had audited yet. So the dictionary shipped with gaps. Only the concept pages were fully complete. Even a small dictionary across this many languages is a huge amount of work, for humans and agents alike.
+It shipped in 1.0 with every word we teach. A checker lists every word on the site, in every language, that is not yet in the dictionary, and nobody had audited its output before release. So the dictionary shipped with gaps. Only the concept pages were fully complete. Even a small dictionary across this many languages is a huge amount of work, for humans and agents alike.
 
 ## A Familiar Failure
 
@@ -45,9 +45,7 @@ Anyone who has managed people will recognise that story: the visible part is don
 
 The difference with agents is scale. Run enough of them and some will do it, and keep doing it.
 
-That is the core of what I have come to believe. The skills to run agent fleets are technical management skills. I am better set up to run agent swarms as a leader, with middle-manager AI coordinators doing the actual direction. That is part of the future of individual contributor work with coding agents.
-
-My work on Languages for Nomads (LFN) does include some absolutely individual contributor work. But the job that mattered most was not writing code.
+That is the core of what I have come to believe: the skills to run an agent fleet are technical management skills. I am better set up to run one as a leader, with middle-manager AI coordinators doing the actual direction. On Languages for Nomads (LFN), the job that mattered most was not writing code.
 
 ## Why I Was Running Agents at All
 
