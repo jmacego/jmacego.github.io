@@ -191,7 +191,7 @@ The ecosystem. Hands down. Branch protection, required checks, separate identiti
 
 I have the advantage of always *trying* to keep my engineering skills sharp, but I am not an engineer. I think I have about the minimum requirement to be an engineering consultant to an AI fleet. I also think AI is okay as a PM, but not as good as a human. So: a good PM, and a really good product owner.
 
-The dictionary did not go missing because the agent was incapable. It went missing because nothing in the system required anyone to notice. That is a management problem, and it has a management answer: structure, separation of duties, and checks that do not depend on anyone being persuaded.
+The dictionary did not go missing because the agent was incapable. It went missing because nothing in the system required anyone to notice. That is a management problem, and it has a management answer: make failure harder than success, and check the work against the plan, not just the board.
 
 ## Further Reading
 
