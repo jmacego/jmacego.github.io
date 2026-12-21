@@ -60,8 +60,10 @@ Part of the goal with LFN was to see how close AI was to being able to write an 
 ## Setup One: My Own Fleet
 
 <figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-fanout-1536x864.webp" alt="A PM card fans out to four coordinator cards, each of which fans out to its own group of five worker lanes with progress bars." loading="lazy" />
+  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-fanout-1536x864.webp" alt="A coordinator card fans out to four agent cards, each of which runs its own group of five subagents with progress bars." loading="lazy" />
 </figure>
+
+The fleet has three layers. A PM agent plans the work with me, a coordinator agent splits it up and directs it, and worker agents, or subagents, do the tasks and report back.
 
 I run hypervisors for my own tooling, with storage, compute, and even some GPU for smaller things. The agent harnesses run there, around the clock. A harness is the software around a model: its loop, tools, context, and guardrails.
 
