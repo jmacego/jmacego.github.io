@@ -103,11 +103,9 @@ Any manager who has redirected a team mid-sprint will know the feeling.
 
 ## What Works: Enforcement
 
-Agents love to either work directly on main or do everything in a full-on enterprise manner. What you want is the happy medium, leaning enterprise. You can be strict in system prompts, but agents sometimes just do their own thing. If you have enough agents going, a percentage of them will find a novel way to do something wrong. You have to have checks.
+Agents love to either work directly on main or do everything in a full-on enterprise manner. What you want is the happy medium, leaning enterprise. This is why I say it leans toward an enterprise workflow and so it takes those enterprise-style enforcements on repo policy. You can be strict in system prompts, but agents sometimes just do their own thing. If you have enough agents going, a percentage of them will find a novel way to do something wrong. You have to have checks.
 
-The baseline is CI enforcement, and especially branch and merge protections. Changes only go in through a PR. The branch must be up to date before merge. Pre-push checks, tests, and entire browser suites run before anything leaves an agent's hands. There are checks on specific language. Other agents review the work, with different and strict instructions.
-
-> **TODO(John):** On "There are checks on specific language": one-line plain explanation of 'checks on specific language' (programming language or wording?)
+The baseline is CI enforcement, and especially branch and merge protections. Changes only go in through a PR. The branch must be up to date before merge. Pre-push checks, tests, and entire browser suites run before anything leaves an agent's hands. There are lint and type checks for each language, and [hooks](https://code.claude.com/docs/en/hooks) that inject prompt nudges into agents as required. Other agents review the work, with different and strict instructions.
 
 Then identity. Agents that check other agents have their own identities on GitHub, through workspace bots. The harness enforces that each agent can only act through its identity, so you get fine-grained token enforcement of what each agent type can do. Requiring X approvers means you need X+1 different agent types involved in every PR. Testing agents and review agents pull out of their own queues, in parallel.
 
@@ -135,25 +133,7 @@ I would be really hesitant to use projects without the protections you get from 
 
 ## Where Each Wins
 
-It's still not as good as my fully custom setup. The self-hosted fleet is limited by my hardware. The projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
-
-## Audio: AI Checking AI
-
-The newest part of LFN is the clearest example of the watchers idea.
-
-Did you know that if you give even a high-end, extremely expensive text-to-speech model the task of saying the alphabet, it will almost always get it wrong? Or acronyms? Initialisms? Two voices, both listed as native, will wildly mispronounce "ATM" differently in the same language, let alone across a dozen.
-
-As a two-person shop on a free app, we cannot voice thousands of lessons, or the story reading we want, with words linked into our dictionary, without AI TTS. We are also not going to beat the commercial models out there right now.
-
-AI TTS is mostly okay when there is a lot of context on what the words are, because you don't hear the mispronunciation. But if you are teaching a heteronym, you hear it. We have something like 30,000 lines of code to detect and correct the wrong sound for two words spelled the same way.
-
-So we have been using our small GPU fleet to train models, not for text to speech, but for validation and force conforming. Over the past few weeks, while doing the release, we built those systems so that the audio we present is *accurate*: something a learner can practise, and what a native speaker expects to hear. We are doing it without stepping on any licensing minefields, which means building a lot of it in-house.
-
-> **TODO(John):** On "for validation and force conforming": one-line plain explanation of force conforming for non-specialists
-
-> **IMAGE REQUEST:** John's existing screenshot of Polish and Russian letter takes from audio validation. | alt: Audio validation view comparing several recorded takes of Polish and Russian letter sounds, as used to validate letter audio.
-
-Same pattern as the review agents: one model produces, different models with different instructions check.
+The self-hosted fleet is limited by my hardware. The projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
 
 ## What the Fleet Did Well
 
@@ -188,9 +168,3 @@ The dictionary did not go missing because the agent was incapable. It went missi
 - Erik Schluntz and Barry Zhang, ["Building Effective Agents"](https://www.anthropic.com/engineering/building-effective-agents), Anthropic, 2024. A clear account of when to use workflows versus autonomous agents, and why simpler structures usually win.
 - GitHub Docs, ["About Rulesets"](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets). The mechanics behind required checks, up-to-date branches, and review requirements, including which plans support them.
 - James T. Quinlivan, ["Coup-Proofing: Its Practice and Consequences in the Middle East"](https://doi.org/10.1162/016228899560202), *International Security*, 1999. The classic paper on splitting forces so no one unit can act alone, and on what that costs.
-
-> **EDITOR:** Collected from John's interview answers (docs/lfn-blog-series.md) on 2026-12-14, not yet placed.
-
-Like a lot of other things with my personal projects I had been testing out how Claude Design was evolving. [Equivalent's founder] always pushes us to see how design tools function and compare to each other, the whole C-Suite. So we can know how our tooling fits in and look for new opportunities.
-
-This is why I say it leans toward an enterprise workflow and so it takes those enterprise-style enforcements on repo policy.
