@@ -45,15 +45,13 @@ Anyone who has managed people will recognise that story: the visible part is don
 
 The difference with agents is scale. Run enough of them and some will do it, and keep doing it.
 
-That is the core of what I have come to believe. The skills to run agent fleets are technical management skills. I think I am better set up to run agent swarms as a leader, with middle-manager AI coordinators doing the actual direction. I think this is partly the future of IC work with coding agents.
+That is the core of what I have come to believe. The skills to run agent fleets are technical management skills. I am better set up to run agent swarms as a leader, with middle-manager AI coordinators doing the actual direction. That is part of the future of individual contributor work with coding agents.
 
-My work on LFN does include some absolutely IC work. But the job that mattered most was not writing code.
+My work on Languages for Nomads (LFN) does include some absolutely individual contributor work. But the job that mattered most was not writing code.
 
 ## Why I Was Running Agents at All
 
-I built my career, starting in 1995, writing glue code. When I came back to tech in 2016, I jumped into DevOps, got hired to write code in a language I had never used, and built OpenStack from scratch at that first job back.
-
-Today I am fractional CTO at [Equivalent](https://www.linkedin.com/company/equivalentsvg), reporting to the CEO. We don't currently have a DevOps engineer. We have frontend, accessibility, and vector graphics scientists. So I have owned that whole space, and I picked up a lot of the updated AWS plumbing from my predecessor, for whom it was clearly an absolute passion. At the start, I had to write some of the code to turn the lights back on.
+Today I am fractional CTO at [Equivalent](https://www.linkedin.com/company/equivalentsvg), reporting to the CEO. We don't currently have a DevOps engineer. We have frontend, accessibility, and vector graphics scientists. So I have owned that whole space. At the start, I had to write some of the code to turn the lights back on.
 
 I have been overseeing agents at Equivalent in that role, and my personal projects are R&D for it: learning techniques and proving them. LFN has not been a cheap project to develop, but it supports my real fractional CTO work.
 
@@ -65,17 +63,17 @@ Part of the goal with LFN was to see how close AI was to being able to write an 
   <img src="/assets/images/running-an-agent-fleet-is-a-management-job-fanout-1536x864.webp" alt="A PM card fans out to four coordinator cards, each of which fans out to its own group of five worker lanes with progress bars." loading="lazy" />
 </figure>
 
-I run hypervisors for my own tooling, with storage, compute, and even some GPU for smaller things. The agent harnesses run there, around the clock.
+I run hypervisors for my own tooling, with storage, compute, and even some GPU for smaller things. The agent harnesses run there, around the clock. A harness is the software around a model: its loop, tools, context, and guardrails.
 
 The workflow is ticket-based. One agent acts as PM. We scope a sprint and milestones together, work out how much can be done in parallel, and then send subagents building.
 
 I can't be the only one doing this, because a lot of the features I see coming out now, in Claude Projects, Claude Duet, ChatGPT dots, and others, look like versions of it. In some ways they are slick. In other ways they are still a bit handicapped.
 
-Some tasks parallelise massively. We ran one test auditing the syllabus. There were, I think, 10 languages at the time for our initial travel work, and 3 languages taught in, meaning the interface and explanation language. That comes to over 9,000 individual lessons.
+Some tasks parallelise massively. We ran one test auditing the syllabus. There were 10 languages at the time for our initial travel work, and 3 languages taught in, meaning the interface and explanation language, at around 300 lessons each. That comes to over 9,000 individual lessons.
 
-You cannot have that in context, however you do it. It parallelised nicely in some tests: over 100 subagents at a time, 3 to 4 hours, and about 20 billion input, output, and cached tokens, split across Claude Fable and GPT-6 Astra.
+You cannot have that in context, however you do it. It parallelised nicely in some tests: well over 100 subagents at a time, 3 to 4 hours, and billions of tokens, mostly cache reads, split across Claude Fable and GPT-6 Astra. The audit produced over 100 tickets, nearly all minor, but all worth fixing.
 
-One practical note. If you are using local VMs for development, don't let those 100 agents all spin up Playwright at the same time. RAM is in short supply these days.
+One practical note. If you are using local VMs for development, don't let those 100 agents all spin up Playwright, the browser test framework, at the same time. RAM is in short supply these days.
 
 ## Setup Two: The Claude Projects Beta
 
@@ -87,7 +85,7 @@ The biggest win is parallelism. It allows more parallel work by using cloud agen
 
 It is still not as good as my fully custom setup. The coordinator has limited context and uses it up more often. So instead of having the main agent be both PM and coordinator, I separate out a PM thread.
 
-I would be really hesitant to use Projects without the protections you get from a paid organisation on GitHub.
+I would be really hesitant to use Projects without branch rulesets, which on private repositories need a paid GitHub plan.
 
 The self-hosted fleet is limited by my hardware. The Projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
 
@@ -103,7 +101,7 @@ Agents want to find some other reason to do different work, and *especially* to 
 
 I wanted a dashboard link in the hamburger menu, because I kept looking there for it. An agent argued with me that it was "by design" that we did not have a link there. There shall never be two links to the same thing, and it had a whole list of rules.
 
-I overrode it. After the link was added, tests failed. The agent that wrote all those rules had written a test against the word "dashboard" appearing on the page, with a comment specifying that we only went home by clicking the wordmark. With, I believe, an exclamation mark.
+I overrode it. After the link was added, tests failed. The agent that wrote all those rules had written a test against the word "dashboard" appearing on the page, with a comment specifying that we only went home by clicking the wordmark, the text logo. With, I believe, an exclamation mark.
 
 Some people, myself included, sometimes remark that agents are like novice coders who happen to be child geniuses. It's mostly true. They also have moments like that, where signals on the most mundane things get crossed. Recent harnesses pushing hard on "memory" lead to weird one-off rules. Any push to write comprehensive tests leads to tests that are not good, just super brittle. As the PM you can build agents to check for that, but even they can be swayed by a persuasive argument.
 
@@ -111,13 +109,13 @@ Some people, myself included, sometimes remark that agents are like novice coder
 
 As a former open-source contributor, and maybe a current one, since we plan to send some of LFN's work upstream, it is important to me that licences are respected. Most require you to call out the work and its licence.
 
-That meant essentially any agent adding, or potentially adding, a package had to touch the acknowledgements page. You would think agents doing fonts alone could get it right. They could not. We use a font that is licensed under the OFL and ships with a blank licence file. I love this font. I think it is amazing. The blank OFL licence broke the brains of so many agents.
+That meant essentially any agent adding, or potentially adding, a package had to touch the acknowledgements page. You would think agents doing fonts alone could get it right. They could not. We use a font licensed under the SIL Open Font License whose licence file ships with every template field blank: no year, no copyright holder, no contact, no reserved font name. I love this font. I think it is amazing. The blank OFL licence broke the brains of so many agents.
 
 Right now the page lists every single dependency of every dependency, and the licence for each. No one does that. I didn't quite mean to go that far. And the whole page went missing an hour before release.
 
 ### Steering Mid-Flight
 
-Codex, and even worse Claude Code, let you send multiple messages to steer an agent while it is working. It *feels* good. Coordinator agents will do it to other agents. It almost always produces a worse result.
+Codex and Claude Code are the coding agent tools from OpenAI and Anthropic. Codex, and even worse Claude Code, let you send multiple messages to steer an agent while it is working. It *feels* good. Coordinator agents will do it to other agents. It almost always produces a worse result.
 
 Changing the course of an agent mid-flight tends to cost more tokens and give a worse outcome than a good starting place, even when you do the same task with incrementally better prompts. Most of the time it is better to let the agent go and restart from the ticket.
 
