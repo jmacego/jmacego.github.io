@@ -57,6 +57,8 @@ Single source of truth for agent and Copilot instructions in this repo.
 - Inline images, in order of preference: Markdown; `<img>` when width or layout control is
   needed; `<figure class="inline-photo inline-photo-right">` (or `inline-photo-left`) with
   `<figcaption>` for captioned floats.
+- Larger floats: add `post-image-medium` (min(350px, 47%)) or `post-image-large` (min(420px, 50%))
+  to a `<figure class="post-image post-image-inline post-image-right">` (or `-left`). Phones stay full width.
 
 ## Editing
 - Do not commit large or unoptimized binaries.

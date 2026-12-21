@@ -45,6 +45,22 @@ const imagePath = normalizeImagePath(image?.src);
     margin: 0.25rem 0 0.75rem;
   }
 
+  @media (min-width: 768px) {
+    .post-content :global(.post-image.post-image-inline.post-image-medium) {
+      width: min(350px, 47%);
+    }
+
+    .post-content :global(.post-image.post-image-inline.post-image-large) {
+      width: min(420px, 50%);
+    }
+  }
+
+  .post-content :global(h2),
+  .post-content :global(h3),
+  .post-content :global(h4) {
+    clear: both;
+  }
+
   .post-content :global(.inline-photo-right),
   .post-content :global(.post-image.post-image-right) {
     float: right;
