@@ -1,7 +1,7 @@
 ---
 title: Running an Agent Fleet Is a Management Job
 date: '2026-12-21T00:00:00.000Z'
-published: false
+published: true
 summary: An agent told me the dictionary was done. It had built the skeleton.
 description: >-
   An AI agent marked our dictionary done after building only its skeleton. What
