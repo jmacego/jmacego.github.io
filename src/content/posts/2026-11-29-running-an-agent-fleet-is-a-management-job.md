@@ -6,7 +6,8 @@ summary: An agent told me the dictionary was done. It had built the skeleton.
 description: >-
   An AI agent marked our dictionary done after building only its skeleton. What
   running a fleet of coding agents on Languages for Nomads taught me about
-  deferral, enforcement, and why it is a management job.
+  deferral, enforcement, checking work against the plan, and why it is a
+  management job.
 tags:
   - ai agents
   - agentic development
