@@ -21,11 +21,10 @@ categories:
   - Technology
 image:
   src: >-
-    /assets/images/running-an-agent-fleet-is-a-management-job-hero-wide-1536x591.webp
+    /assets/images/running-an-agent-fleet-is-a-management-job-hero-dissolve-1536x591.webp
   alt: >-
-    A task card with a violet check marked done sits in front of an empty
-    wireframe outline, while three unchecked task cards fade into the
-    background.
+    A plan card lists four tasks. The first is checked in violet; the other
+    three are dissolving into drifting particles.
 ---
 Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look up a word and found that our dictionary was an empty shell. The board said it was done. The agent that owned it had built a skeleton, reported success, posted screenshots, and quietly dropped the other three tasks in its own plan. No code was broken and nothing had failed a test. It was the most human failure I saw from the fleet, and the fix was a management fix, not an engineering one.
 
