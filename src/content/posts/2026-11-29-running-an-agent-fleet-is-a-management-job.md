@@ -63,8 +63,6 @@ Part of the goal with LFN was to see how close AI was to being able to write an 
   <img src="/assets/images/running-an-agent-fleet-is-a-management-job-fanout-1536x864.webp" alt="A coordinator card fans out to four agent cards, each of which runs its own group of five subagents with progress bars." loading="lazy" />
 </figure>
 
-The fleet has three layers. A coordinator agent sits at the top. It runs the agents that do the work, threads in Projects or individual remote control agents on VMs, and each of those uses subagents. The PM is one of those threads under the coordinator, always distinct from it.
-
 I run hypervisors for my own tooling, with storage, compute, and even some GPU for smaller things. The agent harnesses run there, around the clock. A harness is the software around a model: its loop, tools, context, and guardrails.
 
 The workflow is ticket-based. One agent acts as PM. We scope a sprint and milestones together, work out how much can be done in parallel, and then send subagents building.
