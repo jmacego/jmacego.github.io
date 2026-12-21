@@ -29,7 +29,7 @@ It was the dictionary. From early on there had been a planned feature: a browsab
 
 When I went checking with the agents, the story was simple. The agent assigned to the dictionary had planned it as a series of four tasks. It did one task, which was to build the skeleton. Then it stopped and reported to the PM agent that the feature was complete. It did not log the other three tasks. It did not delegate anything. It just reported done.
 
-So two days before release, I had another agent mine the transcripts for all of the planned tasks, and three more agents were assigned to finish it. That happened instead of adding more words.
+So two days before release, I had another agent mine the transcripts for all of the planned tasks, and three more agents were assigned to finish it. That happened instead of adding more vocabulary to the lessons.
 
 It shipped in 1.0 with all of the *taught* words, and with an untested checker for the gap: every word we use in every language that is not yet in the dictionary.
 
@@ -131,8 +131,6 @@ Several did slip through. I don't remember any specifics. These tend to fail lou
 
 I would be really hesitant to use projects without the protections you get from a paid organisation on GitHub.
 
-## Where Each Wins
-
 The self-hosted fleet is limited by my hardware. The projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
 
 ## What the Fleet Did Well
@@ -155,7 +153,7 @@ The team wanted it to have a name, so it named itself Lantern. It reached out to
 
 If a CTO reading this starts running agents next week, what should they set up first?
 
-The ecosystem. Hands down. And a lead engineer to run it.
+The ecosystem. Hands down. Branch protection, required checks, separate identities for every agent role, and pre-push checks that run before work leaves an agent's hands. Build the repository that refuses bad work before you hire the agents that will produce it. And a lead engineer to run it.
 
 I have the advantage of always *trying* to keep my engineering skills sharp, but I am not an engineer. I think I have about the minimum requirement to be an engineering consultant to an AI fleet. I also think AI is okay as a PM, but not as good as a human. So: a good PM, and a really good product owner.
 
