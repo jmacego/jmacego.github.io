@@ -46,13 +46,13 @@ The difference with agents is scale. Run enough of them and some will do it, and
 
 That is the core of what I have come to believe: the skills to run an agent fleet are technical management skills. I am better set up to run one as a leader, with middle-manager AI coordinators doing the actual direction. On Languages for Nomads (LFN), the job that mattered most was not writing code.
 
-## Why I Was Running Agents at All
+## Where This Comes From
 
 I spent a year as CTO at [Equivalent](https://www.linkedin.com/company/equivalentsvg) and am now an advisor there. I oversaw agents in that role, and my personal projects are R&D for that kind of work: learning techniques and proving them. LFN has not been a cheap project to develop, but it supports my real work.
 
 Part of the goal with LFN was to see how close AI was to being able to write an app, so I relied on it heavily from the start. I don't know the languages I wanted to learn, so I needed AI to write that. There are no native speakers of Old English or Homeric Greek to consult on accuracy, so that unreleased portion has no human oversight. My role was mostly PM, middle manager, and product owner.
 
-## Setup One: My Own Fleet
+### Setup One: My Own Fleet
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/running-an-agent-fleet-is-a-management-job-fanout-1536x864.webp" alt="A coordinator card fans out to four agent cards, each of which runs its own group of five subagents with progress bars." loading="lazy" />
@@ -70,7 +70,7 @@ You cannot have that in context, however you do it. It parallelised nicely in so
 
 One practical note. If you are using local VMs for development, don't let those 100 agents all spin up Playwright, the browser test framework, at the same time. RAM is in short supply these days.
 
-## Setup Two: The Claude Projects Beta
+### Setup Two: The Claude Projects Beta
 
 For my own work I always lean towards the cutting edge and the newest features. LFN is a personal project, so I moved it over to the Claude Projects beta because I needed to test it.
 
@@ -83,6 +83,14 @@ It is still not as good as my fully custom setup. The coordinator has limited co
 I would be really hesitant to use Projects without branch rulesets, which on private repositories need a paid GitHub plan.
 
 The self-hosted fleet is limited by my hardware. The Projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
+
+## What the Fleet Did Well
+
+Everything larger in scale, and everything that is effectively a solved problem, the fleet did faster and in many cases more accurately. For some technical problem solving, it is consistently better than any one engineer, or even a small team.
+
+To build some of what is in this app with people, I would have needed a team of engineers going back and forth with language and memory scientists. That includes ingesting, and writing specs against, hundreds of research papers on language acquisition.
+
+The fleet compresses the work. It does not compress the oversight.
 
 ## What Doesn't Work
 
@@ -126,9 +134,11 @@ The Projects beta also parallelises too well, in some areas, and the output suff
 
 Several did slip through. These tend to fail loud, pretty quickly. One agent, then another, then another starts sending messages about how they cannot work. Then it is stop everything, figure out what happened, and decide whether to salvage or roll back. Mostly we roll back, let all of the affected agents go, and start them over from their tickets.
 
-## What Works: Managing the Work
+## What Works
 
 Enforcement is the part that is easy to show. It is not most of the job.
+
+### Managing the Work
 
 Scoping comes first. The PM agent and I scope a sprint and milestones together. It suggests how much can run in parallel, and I review that before anything is dispatched. Getting that wrong is how the Projects beta ends up with competing agents in the same code.
 
@@ -136,7 +146,7 @@ Tickets come in two styles. The first is an explicit problem statement and nothi
 
 Product owner is the role I can least hand off. Agents will argue for rules they invented. Someone has to overrule them, as I did with the dashboard link. I also have to say no to myself. You can always find one more feature that changes the game, and it really doesn't need to make it in this version.
 
-## What Works: Enforcement
+### Enforcement
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/running-an-agent-fleet-is-a-management-job-merge-gate-1536x864.webp" alt="Four identity badges, each with its own key, sit above a locked merge gate. Three badges are checked and one is still pending." loading="lazy" />
@@ -152,7 +162,7 @@ Every agent is a genius-level newbie with no previous real experience. It needs 
 
 Think "who watches the watchers" at every level. Read up on how long-lasting dictators split up their military forces, and then implement that. The political science term is coup-proofing: parallel forces and overlapping security services, so that no single unit can act alone. It is an uncomfortable model for an organisation of people. For a fleet of agents, it fits. It has a cost. Coup-proofed forces are slower and less effective than a unified army. The fleet pays the same way, in duplicate reviews, blocked merges, and tokens. I pay it.
 
-## Noticing Work That Was Never Logged
+### Noticing Work That Was Never Logged
 
 All of that checks what an agent submits. The dictionary skeleton was submitted, and it was fine. The other three tasks were never submitted, never ticketed, and never handed to anyone. No check fails on work that does not exist.
 
@@ -161,14 +171,6 @@ A feature marked done that is not done happens with some regularity. Not super c
 Plans become tickets. That is not new. What matters is checkpoints where the work done is audited against the frozen plan, not just against the tickets. Every time something gets scoped there is potential drift, because it is being interpreted. That is not unique to agents. Client to sales engineer to PM to engineers does the same thing.
 
 I check in with the PM agent at least twice a day, more when a project has to stay absolutely on task and running continuously. Mostly I ask for status: what has landed, what is in flight, and what still needs to be done. What issues came up, and whether they are blocking or were handled by an agent. If an agent handled one, what it decided, so I can retroactively approve or revert it.
-
-## What the Fleet Did Well
-
-Everything larger in scale, and everything that is effectively a solved problem, the fleet did faster and in many cases more accurately. For some technical problem solving, it is consistently better than any one engineer, or even a small team.
-
-To build some of what is in this app with people, I would have needed a team of engineers going back and forth with language and memory scientists. That includes ingesting, and writing specs against, hundreds of research papers on language acquisition.
-
-The fleet compresses the work. It does not compress the oversight.
 
 ## Back at Equivalent
 
