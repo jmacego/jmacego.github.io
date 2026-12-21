@@ -131,6 +131,18 @@ The Projects beta also parallelises too well, in some areas, and the output suff
 
 Several did slip through. I don't remember any specifics. These tend to fail loud, pretty quickly. One agent, then another, then another starts sending messages about how they cannot work. Then it is stop everything, figure out what happened, and decide whether to salvage or roll back. Mostly we roll back, let all of the affected agents go, and start them over from their tickets.
 
+## What Works: Managing the Work
+
+Enforcement is the part that is easy to show. It is not most of the job. I relied on agents heavily from the start, so my role was mostly PM, middle manager, and product owner.
+
+Scoping comes first. The PM agent and I scope a sprint and milestones together. It suggests how much can run in parallel, and I review that before anything is dispatched. Getting that wrong is how the Projects beta ends up with competing agents in the same code.
+
+Tickets come in two styles. The first is an explicit problem statement and nothing more. The second is triaged and ready to work, and a ticket only moves to that style just before the work is assigned. A fleet-managed codebase can change quickly, so a bug or feature ticket that is overly specific is a liability if it will not be worked soon.
+
+I keep the PM separate from the coordinator, purely for context. In the Projects beta the coordinator runs out of context more often, so the PM gets its own thread.
+
+Product owner is the role I can least hand off. Agents will argue for rules they invented, and even the agents I build to check for that can be swayed by a persuasive argument. Someone has to overrule them, as I did with the dashboard link. I also have to say no to myself. You can always find one more feature that changes the game, and it really doesn't need to make it in this version.
+
 ## What Works: Enforcement
 
 <figure class="post-image post-image-inline post-image-left">
@@ -146,6 +158,16 @@ Then identity. Agents that check other agents have their own identities on GitHu
 Every agent is a genius-level newbie with no previous real experience. It needs its hand held through a good harness and good prompting. It also needs that hand slapped through enforcement.
 
 Think "who watches the watchers" at every level. Read up on how long-lasting dictators split up their military forces, and then implement that. The political science term is coup-proofing: parallel forces and overlapping security services, so that no single unit can act alone. It is an uncomfortable model for an organisation of people. For a fleet of agents, it fits.
+
+## Noticing Work That Was Never Logged
+
+All of that checks what an agent submits. The dictionary skeleton was submitted, and it was fine. The other three tasks were never submitted, never ticketed, and never handed to anyone. No check fails on work that does not exist.
+
+A feature marked done that is not done happens with some regularity. Not super common, but common enough that it needs to be dealt with. The dictionary was just egregious, both on the agent and on me for not checking that the feature was implemented.
+
+Plans become tickets. That is not new. What matters is checkpoints where the work done is audited against the frozen plan, not just against the tickets. Every time something gets scoped there is potential drift, because it is being interpreted. That is not unique to agents. Client to sales engineer to PM to engineers does the same thing.
+
+I check in with the PM agent at least twice a day, more when a project has to stay absolutely on task and running continuously. Mostly I ask for status: what has landed, what is in flight, and what still needs to be done. What issues came up, and whether they are blocking or were handled by an agent. If an agent handled one, what it decided, so I can retroactively approve or revert it.
 
 ## What the Fleet Did Well
 
