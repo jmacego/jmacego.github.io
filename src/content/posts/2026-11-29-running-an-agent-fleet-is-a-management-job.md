@@ -69,13 +69,27 @@ I run hypervisors for my own tooling, with storage, compute, and even some GPU f
 
 The workflow is ticket-based. One agent acts as PM. We scope a sprint and milestones together, work out how much can be done in parallel, and then send subagents building.
 
-I can't be the only one doing this, because a lot of the features I see coming out now, in Claude Projects, Claude Duet, ChatGPT DOT, and others, look like versions of it. In some ways they are slick. In other ways they are still a bit handicapped.
+I can't be the only one doing this, because a lot of the features I see coming out now, in Claude Projects, Claude Duet, ChatGPT dots, and others, look like versions of it. In some ways they are slick. In other ways they are still a bit handicapped.
 
 Some tasks parallelise massively. We ran one test auditing the syllabus. There were, I think, 10 languages at the time for our initial travel work, and 3 languages taught in, meaning the interface and explanation language. That comes to over 9,000 individual lessons.
 
-You cannot have that in context, however you do it. It parallelised nicely in some tests: over 100 subagents at a time, 3 to 4 hours, and about 20 billion input, output, and cached tokens, split across Fable and Astra.
+You cannot have that in context, however you do it. It parallelised nicely in some tests: over 100 subagents at a time, 3 to 4 hours, and about 20 billion input, output, and cached tokens, split across Claude Fable and GPT-6 Astra.
 
 One practical note. If you are using local VMs for development, don't let those 100 agents all spin up Playwright at the same time. RAM is in short supply these days.
+
+## Setup Two: The Claude Projects Beta
+
+For my own work I always lean towards the cutting edge and the newest features. LFN is a personal project, so I moved it over to the Claude Projects beta because I needed to test it.
+
+It is much better than it was at the start. At the start, hooo boy, was that in beta.
+
+The biggest win is parallelism. It allows more parallel work by using cloud agents instead of contending for RAM and CPU on my own hardware. One way I ensure agents are building what I want is strictly enforcing pre-push checks, tests, and entire browser suites, and that is costly on RAM. Moving it to the cloud removes that ceiling.
+
+It is still not as good as my fully custom setup. The coordinator has limited context and uses it up more often. So instead of having the main agent be both PM and coordinator, I separate out a PM thread.
+
+I would be really hesitant to use Projects without the protections you get from a paid organisation on GitHub.
+
+The self-hosted fleet is limited by my hardware. The Projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
 
 ## What Doesn't Work
 
@@ -109,6 +123,16 @@ Changing the course of an agent mid-flight tends to cost more tokens and give a 
 
 Any manager who has redirected a team mid-sprint will know the feeling.
 
+### Parallelism Past Coherence
+
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-collision-1536x864.webp" alt="Two worker cards both edit the same line in one code window, and their changes collide in the middle." loading="lazy" />
+</figure>
+
+The Projects beta also parallelises too well, in some areas, and the output suffers. The coordinator thread will spin up competing agents doing subtly different things in the same area of code. If git catches that, for instance through a check that branches are up to date before merge, it is okay. You have just lost tokens. If not, it can be bad.
+
+Several did slip through. I don't remember any specifics. These tend to fail loud, pretty quickly. One agent, then another, then another starts sending messages about how they cannot work. Then it is stop everything, figure out what happened, and decide whether to salvage or roll back. Mostly we roll back, let all of the affected agents go, and start them over from their tickets.
+
 ## What Works: Enforcement
 
 <figure class="post-image post-image-inline post-image-left">
@@ -124,28 +148,6 @@ Then identity. Agents that check other agents have their own identities on GitHu
 Every agent is a genius-level newbie with no previous real experience. It needs its hand held through a good harness and good prompting. It also needs that hand slapped through enforcement.
 
 Think "who watches the watchers" at every level. Read up on how long-lasting dictators split up their military forces, and then implement that. The political science term is coup-proofing: parallel forces and overlapping security services, so that no single unit can act alone. It is an uncomfortable model for an organisation of people. For a fleet of agents, it fits.
-
-## Setup Two: The Claude Projects Beta
-
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/running-an-agent-fleet-is-a-management-job-collision-1536x864.webp" alt="Two worker cards both edit the same line in one code window, and their changes collide in the middle." loading="lazy" />
-</figure>
-
-For my own work I always lean towards the cutting edge and the newest features. LFN is a personal project, so I moved it over to the Claude projects beta because I needed to test it.
-
-It is much better than it was at the start. At the start, hooo boy, was that in beta.
-
-The biggest win is parallelism. It allows more parallel work by using cloud agents instead of contending for RAM and CPU on my own hardware. One way I ensure agents are building what I want is strictly enforcing pre-push checks, tests, and entire browser suites, and that is costly on RAM. Moving it to the cloud removes that ceiling.
-
-It is still not as good as my fully custom setup. The coordinator has limited context and uses it up more often. So instead of having the main agent be both PM and coordinator, I separate out a PM thread.
-
-It also parallelises too well, in some areas, and the output suffers. The coordinator thread will spin up competing agents doing subtly different things in the same area of code. If git catches that, for instance through a check that branches are up to date before merge, it is okay. You have just lost tokens. If not, it can be bad.
-
-Several did slip through. I don't remember any specifics. These tend to fail loud, pretty quickly. One agent, then another, then another starts sending messages about how they cannot work. Then it is stop everything, figure out what happened, and decide whether to salvage or roll back. Mostly we roll back, let all of the affected agents go, and start them over from their tickets.
-
-I would be really hesitant to use projects without the protections you get from a paid organisation on GitHub.
-
-The self-hosted fleet is limited by my hardware. The projects beta wins on parallelism, and is limited by coordinator context and a tendency to parallelise past coherence. Both need the same thing underneath: a repository that refuses bad work on its own, whether or not anyone is watching.
 
 ## What the Fleet Did Well
 
