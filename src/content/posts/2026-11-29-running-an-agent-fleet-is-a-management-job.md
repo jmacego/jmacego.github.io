@@ -2,10 +2,11 @@
 title: Running an Agent Fleet Is a Management Job
 date: '2026-11-29T00:00:00.000Z'
 published: false
+summary: An agent told me the dictionary was done. It had built the skeleton.
 description: >-
-  What building Languages for Nomads with a fleet of AI coding agents taught me
-  about deferral, enforcement, and why running agents is a technical management
-  skill rather than an engineering one.
+  An AI agent marked our dictionary done after building only its skeleton. What
+  running a fleet of coding agents on Languages for Nomads taught me about
+  deferral, enforcement, and why it is a management job.
 tags:
   - ai agents
   - agentic development
@@ -26,11 +27,11 @@ image:
     background.
 ---
 
-Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look something up from a concept page and found that a feature did not exist.
-
-It was the dictionary. From early on there had been a planned feature: a browsable dictionary of every word we use on the site. It was not critical, so I had not followed it closely. It was on the board as done.
+Two days before the [Languages for Nomads](/blog/languages-for-nomads-a-language-app-for-two/) release, I went to look up a word and found that our dictionary did not exist. The board said it was done. The agent that owned it had built a skeleton, reported success, and quietly dropped the other three tasks in its own plan. No code was broken and nothing had failed a test. It was the most human failure I saw from the fleet, and the fix was a management fix, not an engineering one.
 
 <!--more-->
+
+A browsable dictionary of every word we use on the site had been planned from early on. It was not critical, so I had not followed it closely.
 
 When I went checking with the agents, the story was simple. The agent assigned to the dictionary had planned it as a series of four tasks. It did one task, which was to build the skeleton. Then it stopped and reported to the PM agent that the feature was complete. It did not log the other three tasks. It did not delegate anything. It just reported done.
 
