@@ -1,13 +1,25 @@
 ---
-title: "The Month Pneumonia Rewrote My Retirement"
-date: 2026-02-12
-description: "I decided to retire and travel the world. Two days later, I got sick. This is what happened next."
-categories: [Life, Travel, Health]
-tags: [retirement, world travel, pneumonia, recovery, planning]
+title: The Month Pneumonia Rewrote My Retirement
+date: '2026-02-12T00:00:00.000Z'
+published: true
+description: >-
+  I decided to retire and travel the world. Two days later, I got sick. This is
+  what happened next.
+tags:
+  - retirement
+  - world travel
+  - pneumonia
+  - recovery
+  - planning
+categories:
+  - Life
+  - Travel
+  - Health
 image:
   src: /assets/images/posts/pneumonia-iv-walk-1152x1536.jpg
-  alt: "Walking with an IV pole between hospital imaging areas during pneumonia treatment."
-published: true
+  alt: >-
+    Walking with an IV pole between hospital imaging areas during pneumonia
+    treatment.
 ---
 
 For years, retirement lived in my head as a clean transition. Finish strong, downshift, start traveling with a clear plan and an open calendar. What I did not plan for was pneumonia taking five weeks of the timeline I did not have to spare.
@@ -59,12 +71,12 @@ Two more antibiotics. That made eight or nine total, depending on how you count.
 
 This time, it worked. Four or five days into the new regimen, I started to feel meaningfully better.
 
+## What It Took
+
 <figure class="post-image post-image-inline post-image-left">
   <img src="/assets/images/posts/pneumonia-admission-bracelet-1152x1536.jpg" alt="Hospital admission wristband worn during treatment, showing patient and visit identifiers." />
   <figcaption>Admission bracelet from the week things were at their worst.</figcaption>
 </figure>
-
-## What It Took
 
 Looking back, the arc of it is clearer than it felt at the time. In the moment, it was a repeating pattern of improvement followed by degradation — you'd feel a little better, then worse again, then a little better, then worse again. It felt like the illness was renegotiating terms every few days, and you were never sure which version of you would show up the next morning.
 
