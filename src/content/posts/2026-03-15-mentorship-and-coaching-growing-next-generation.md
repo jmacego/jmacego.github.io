@@ -1,13 +1,25 @@
 ---
-title: "Mentorship and Coaching: Growing the Next Generation of Tech Leaders"
-date: 2026-03-15
-description: "What effective mentorship in technology actually looks like — and what I've learned from doing it badly and eventually better over 30 years."
-categories: [Leadership, Career]
-tags: [mentorship, coaching, leadership development, people management, tech leadership]
+title: 'Mentorship and Coaching: Growing the Next Generation of Tech Leaders'
+date: '2026-03-15T00:00:00.000Z'
+published: true
+description: >-
+  What effective mentorship in technology actually looks like — and what I've
+  learned from doing it badly and eventually better over 30 years.
+tags:
+  - mentorship
+  - coaching
+  - leadership development
+  - people management
+  - tech leadership
+categories:
+  - Leadership
+  - Career
 image:
   src: /assets/images/posts/mentorship-conversation.png
-  alt: An older professional speaks across a table to a younger professional who is taking notes in a bright office setting, suggesting a one-to-one mentorship conversation.
-published: true
+  alt: >-
+    An older professional speaks across a table to a younger professional who is
+    taking notes in a bright office setting, suggesting a one-to-one mentorship
+    conversation.
 ---
 
 I've mentored engineers who became executives. I've also mentored engineers who would have been better served by a different approach from me — giving advice when they needed space, or autonomy when they needed direction.
@@ -42,6 +54,11 @@ It's not a transaction. Mentorship is a relationship, and relationships take tim
 
 ## What I've Learned From Mentoring
 
+<figure class="post-image post-image-inline post-image-right">
+  <img src="/assets/images/posts/mentorship-network.png" alt="A four-part collage shows mentoring in an office, at an electronics workbench, on a construction site, and during a child's drawing activity, with glowing lines visually linking the scenes." />
+  <figcaption>Mentorship creates a network of learning, connecting experience and guidance across generations and settings.</figcaption>
+</figure>
+
 The common wisdom is that mentorship benefits the mentee. What's underappreciated is how much the mentor gets from it.
 
 Being asked to explain why you do something — really explain it — forces a clarity about your own reasoning that you don't get from just doing it. I've changed my own practices more than once because a mentee's question revealed that I couldn't actually articulate a good reason for what I was doing.
@@ -49,11 +66,6 @@ Being asked to explain why you do something — really explain it — forces a c
 Junior engineers see things that senior engineers have stopped seeing. The organizational dynamics that experienced leaders have normalized, the friction points that veterans work around automatically, the things that seem strange from outside the culture — mentees surface all of this.
 
 After years of mentorship, you realize you're watching someone develop their own leadership identity — not a copy of yours, but something that emerged partly from the conversation and partly from everything else they are. That is genuinely rewarding.
-
-<figure class="post-image post-image-inline post-image-right">
-  <img src="/assets/images/posts/mentorship-network.png" alt="A four-part collage shows mentoring in an office, at an electronics workbench, on a construction site, and during a child's drawing activity, with glowing lines visually linking the scenes." />
-  <figcaption>Mentorship creates a network of learning, connecting experience and guidance across generations and settings.</figcaption>
-</figure>
 
 ## The Legacy That Outlasts the Work
 
