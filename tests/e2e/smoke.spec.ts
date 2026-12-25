@@ -155,8 +155,8 @@ test("home feature card titles span the full card above the split content row", 
 
       return {
         titleToInnerWidthDelta: Math.abs(titleRect.width - innerWidth),
-        titleToCopyRatio: titleRect.width / copyRect.width,
         titleAboveBody: titleRect.bottom <= Math.min(copyRect.top, mediaTop),
+        mediaAboveCopy: hasMedia ? media.getBoundingClientRect().bottom <= copyRect.top : true,
       };
     }),
   );
@@ -164,8 +164,8 @@ test("home feature card titles span the full card above the split content row", 
   expect(metrics).toHaveLength(2);
   for (const metric of metrics) {
     expect(metric.titleToInnerWidthDelta).toBeLessThanOrEqual(2);
-    expect(metric.titleToCopyRatio).toBeGreaterThanOrEqual(1.5);
     expect(metric.titleAboveBody).toBe(true);
+    expect(metric.mediaAboveCopy).toBe(true);
   }
 });
 
