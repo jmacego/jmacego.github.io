@@ -11,8 +11,17 @@ tags:
   - goldberg polyhedra
 categories:
   - Technology
+image:
+  src: >-
+    /assets/images/a-review-of-ai-coding-over-two-years-hero-four-eras-1536x591.webp
+  alt: >-
+    Four globes side by side. A 2025 attempt made of misconnected coloured
+    slivers; a 2025 attempt of loose labelled polygons with gaps between them; a
+    correct truncated icosahedron of pentagons and hexagons from 2026; and the
+    same geometry at 2,995,682 tiles, rendered as an earthlike planet in a
+    colony game.
 ---
-> **EDITOR:** Opening paragraph is yours. Candidate material: your 3 December prompt to the agent, verbatim: "When LLMs, right before agentic, were a thing, I gave many this task and never got a working result. I wanted to build a space game". The audit README credits you (4 December) with "bizarre modern art of misconnected pieces"; your exact words are pending the audit transcript from chardev.
+> **EDITOR:** Opening paragraph is yours. Candidate material: your 3 December prompt to the agent, verbatim: "When LLMs, right before agentic, were a thing, I gave many this task and never got a working result. I wanted to build a space game". The audit README credits you (4 December) with "bizarre modern art of misconnected pieces"; you are rewriting this quote yourself.
 
 <!--more-->
 
@@ -23,6 +32,10 @@ categories:
 ## July 2025: Copilot Agent Mode
 
 > **EDITOR:** Source: dossier era 1. VS Code Insiders, Copilot agent mode, gpt-4.1, 20 July 2025 (PDT). 14 prompts, 67 minutes.
+
+<figure class="post-image post-image-inline post-image-right post-image-large">
+  <img src="/assets/images/a-review-of-ai-coding-over-two-years-era1-copilot-gp3-misconnected-slivers-840x840.webp" alt="A 2025 Copilot render of a Goldberg polyhedron: a rough pastel sphere of overlapping, misconnected slivers with no pentagons." loading="lazy" />
+</figure>
 
 ### The Spec Was Right
 
@@ -58,7 +71,7 @@ categories:
 
 ## December 2026: Claude Code
 
-> **EDITOR:** Source: dossier era 3 plus the build transcript (chardev session, 3 December 2026, 19:28 KL, Claude Opus 5.5). Your first prompt, verbatim: "I'd like an interesting project, please. And I want you to be able to iterate on this. I want to be able to build, graphically, a globe goldberg polyhedron. Of arbitrary size (but within reason). Edges need to legitimately connect, both from a pathing standpoint as well as a visual one. To get the algorithms down you may use typescript on an astro site to get started. Use playwright to validate." The agent asked 10 planning questions; your answers chose full GP(m,n) ("2) c"), exact integer keys over float merging ("3) exact"), and invariant tests plus Playwright gap checks ("8) yes"). The first commit, about 13 minutes later: "feat: exact Goldberg GP(m,n) topology and tile A*".
+> **EDITOR:** Source: dossier era 3 plus the build transcript (dev-vm session, 3 December 2026, 19:28 KL, Claude Opus 5.5). Your first prompt, verbatim: "I'd like an interesting project, please. And I want you to be able to iterate on this. I want to be able to build, graphically, a globe goldberg polyhedron. Of arbitrary size (but within reason). Edges need to legitimately connect, both from a pathing standpoint as well as a visual one. To get the algorithms down you may use typescript on an astro site to get started. Use playwright to validate." The agent asked 10 planning questions; your answers chose full GP(m,n) ("2) c"), exact integer keys over float merging ("3) exact"), and invariant tests plus Playwright gap checks ("8) yes"). The first commit, about 13 minutes later: "feat: exact Goldberg GP(m,n) topology and tile A*".
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era3-claude-gp53-closed-globe-840x840.webp" alt="A 2026 Claude Code globe at GP(5,3): 492 terrain-coloured tiles fitting edge to edge with no gaps." loading="lazy" />
@@ -72,9 +85,17 @@ categories:
 
 > **EDITOR:** 112 tests at commit 01, 363 at HEAD; 74/74 e2e at HEAD (e2e replayed by the audit only at commit 02 and HEAD). The invariant checker is mutation-tested against five corruptions. Gap scan up to GP(173,0). Gates green at 16 of 16 commits when replayed. A separate audit script checked 230 sizes plus 18 named sizes up to GP(100,100), 300,002 tiles, zero failures; GP(2,1) is the exact mirror of GP(1,2); GP(100,100) builds in under 2 seconds. Commit 01's page was a bare heading; the first globe rendered at commit 02. By the next morning it was a colony sim (one line; hold the rest).
 
+<figure class="post-image post-image-inline post-image-left post-image-large">
+  <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-tile-panel-hex-grid-840x840.webp" alt="The colony game zoomed in on one land tile: a grid of hexagons coloured by biome beside a panel listing the tile's biome, elevation, seasonal temperatures, gravity and air." loading="lazy" />
+</figure>
+
 ## What Actually Changed
 
 > **EDITOR:** Lead with what cannot be separated: model, harness, your instructions, and your own understanding all changed at once. Facts: Spark in 2025 also ran on a Claude model. The agent proposed exactness and invariant tests in its planning questions; you approved them. The code carries a 7-day release soak in pnpm config, a hint-failing type gate, and terse comments, consistent with your user-level rules. "Exact" means topology: tiles are spherical, edge lengths vary up to a 1.57 ratio. The repo has no CI, linter, or README. Session lengths (67 minutes, about 2.5 hours, about 14.5 hours including game work) are not comparable. Outside evidence that agents still overclaim in 2026 is in Further Reading (Yang et al.); the difference here was checks that can fail, not a more honest model. Disclose in one sentence that a Claude agent ran the December audit.
+
+<figure class="post-image post-image-inline post-image-right post-image-large">
+  <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-colony-site-arrival-840x840.webp" alt="A colony site in the game on arrival: pixel-art trees, ponds and scattered ship wreckage on a hex map, with the colonists in the middle." loading="lazy" />
+</figure>
 
 ## Further Reading
 
