@@ -187,7 +187,11 @@ The game is called Colony for now. The landing site in the picture is one tile o
 
 Honestly this is mostly a combination of "Look at this cool thing!" and yet another post on how far AI coding tools have come in such a short period. I think it stands on it's own for that.\
 \
-But it's also an example on how prompting, tuning, harnesses, etc. are all so important. And
+But it's also an example on how prompting, tuning, harnesses, etc. are all so important. And that those of us running agent fleets, whether on real problems or to make pretty pictures to look at, need to ensure that we are always keeping up. Always trying new techniques and saving the best of breed over and over.\
+\
+I'm probably not going to release this as a game, but who knows? I did drop another billion tokens into it and legitimately have had fun playing it. I love the colony sim genre and I think it let me express some interesting ideas that I've never seen in it before, or have never seen together at least.\
+\
+And yes, in the end, it's also cautionary on how fast things really are moving. And that we don't have any idea what is next. Obviously I'm an executive first and an engineer second, but without a doubt for the actual writing code portion a year ago I was better than any of the agents on the market and today I know for an absolute fact that I am not. I'm also writing this before an agent is going to go paragraph by paragraph on this blog and tell me what I wrote wrong. And it's getting better at that too. So far it's not better at *writing* than I am, but some day maybe it will be. On technical writing I can see that gap closing too. On creative writing... well, it's still that polyhedron from 2025, so give it another two years.
 
 ## Further Reading
 
