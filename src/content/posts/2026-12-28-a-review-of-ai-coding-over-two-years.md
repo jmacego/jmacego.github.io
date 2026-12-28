@@ -21,6 +21,12 @@ image:
     same geometry at 2,995,682 tiles, rendered as an earthlike planet in a
     colony game.
 ---
+We started with chatbots. And sure, they were great for checking if a script, or part of software was fine... but they couldn't really write code. It was still exceptionally useful and little helper scripts being done were awesome. How long ago was this? A decade? No, it was less than two years.\
+\
+I'd recently watched [The mathematically impossible ball that shouldn’t exist.](https://www.youtube.com/watch?v=_cAl3FlQZ9Q) I also play Rimworld sometimes. Both have goldberg polyhedra, that is a sphere almost entirely hexagons, the bestagons, but with a few pentagons thrown in to make it work. It thought it would be fun to just have an engine that could build them, colour them, map stuff on them. Not to do anything with, just because I wanted to.\
+\
+Agentic agents had just hit the scene and I was a beta user on several and had used them for other small things. Surely, SURELY! 
+
 > **EDITOR:** Opening paragraph is yours. Candidate material: your 3 December prompt to the agent, verbatim: "When LLMs, right before agentic, were a thing, I gave many this task and never got a working result. I wanted to build a space game". The audit README credits you (4 December) with "bizarre modern art of misconnected pieces"; you are rewriting this quote yourself.
 
 <!--more-->
@@ -148,7 +154,7 @@ The counting rules from the top of this post are tests. There were 112 of them i
 That last part is the opposite of what Spark did. Spark's check couldn't fail. These get handed a globe with an edge missing, or a tile listed backwards, and the test only passes if the checker complains about the right thing.
 
 <figure class="post-image post-image-inline post-image-left post-image-large">
-  <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-tile-panel-hex-grid-840x840.webp" alt="The colony game zoomed in on one land tile: a grid of hexagons coloured by biome beside a panel listing the tile's biome, elevation, seasonal temperatures, gravity and air." loading="lazy" />
+  <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-tile-panel-hex-grid-840x840.webp" alt="The colony game zoomed in on one land tile: a grid of hexagons coloured by biome beside a panel listing the tile&#39;s biome, elevation, seasonal temperatures, gravity and air." loading="lazy" />
 </figure>
 
 The agents ran their own separate check on 248 sizes, up to 300,002 tiles. Every one was right, with twelve pentagons, and the biggest took under two seconds to build. By the next morning it was turning into a game.
