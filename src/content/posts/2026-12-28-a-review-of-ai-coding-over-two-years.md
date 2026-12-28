@@ -135,7 +135,7 @@ In both cases the information was there. The linter would have pointed at one of
 
 In December I gave the problem to Claude Code. I asked for "a globe goldberg polyhedron. Of arbitrary size (but within reason)", and said that "Edges need to legitimately connect, both from a pathing standpoint as well as a visual one." I also told it to use Playwright to validate, so it had a browser and was expected to look.
 
-Every single tool that I've written about so far was available and many others that I am still working on. A fine-tuned dev VM with abundant tooling, specifically pined docker container versions, global instruction files, a file for just web-based astro projects in the directory it was in, forced loading of specific skills.
+Every single tool that I've written about so far was available and many others that I am still working on. A fine-tuned dev VM with abundant tooling, specifically pinned docker container versions, global instruction files, a file for just web-based astro projects in the directory it was in, forced loading of specific skills.
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era3-claude-gp53-closed-globe-840x840.webp" alt="A 2026 Claude Code globe at GP(5,3): 492 terrain-coloured tiles fitting edge to edge with no gaps." loading="lazy" />
@@ -145,7 +145,7 @@ It asked me ten questions before it wrote anything. One was whether to use exact
 
 The order it worked in was different too. The first thing it committed was the geometry, a way to find a path across the tiles, and the tests for both. The web page was only a heading. The globe showed up in the next commit, once there was something correct to draw. In 2025 both tools started with a picture and tried to work back to the geometry.
 
-It also did the whole family, including the twisted ones. Because it had just worked I asked it to build every varient of Goldberg Polyhedra there are and demonstrations of how a path between points is skewed around the globe based on the pentagon positions! Not because it was useful but because it *simply just worked*. And it looked cool, looking cool is important.
+It also did the whole family, including the twisted ones. Because it had just worked I asked it to build every variant of Goldberg Polyhedra there are and demonstrations of how a path between points is skewed around the globe based on the pentagon positions! Not because it was useful but because it *simply just worked*. And it looked cool, looking cool is important.
 
 ### Adjacency First, Floats Last
 
@@ -185,7 +185,7 @@ The game is called Colony for now. The landing site in the picture is one tile o
 
 ## How does this example inform us moving forward?
 
-Honestly this is mostly a combination of "Look at this cool thing!" and yet another post on how far AI coding tools have come in such a short period. I think it stands on it's own for that.
+Honestly this is mostly a combination of "Look at this cool thing!" and yet another post on how far AI coding tools have come in such a short period. I think it stands on its own for that.
 
 But it's also an example of how prompting, tuning, harnesses, etc. are all so important. And that those of us running agent fleets, whether on real problems or to make pretty pictures to look at, need to ensure that we are always keeping up. Always trying new techniques and saving the best of breed over and over.
 
