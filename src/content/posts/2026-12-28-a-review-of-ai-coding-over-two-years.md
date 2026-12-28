@@ -27,123 +27,151 @@ image:
 
 ## What a Goldberg Polyhedron Has to Get Right
 
-> **EDITOR:** Purpose: a pass/fail bar a reader can count. Facts (audit dossier era 2, section 3): every GP(m,n) has exactly 12 pentagons and 10(T-1) hexagons, T = m² + mn + n²; F = 10T + 2, E = 30T, V = 20T; every edge shared by exactly two faces; every vertex joins three faces; V - E + F = 2. GP(1,0) is the dodecahedron; GP(1,1) is the truncated icosahedron, the soccer ball.
+A Goldberg polyhedron is a ball tiled with hexagons and exactly twelve pentagons. The soccer ball is the one everybody knows. You can make them as big as you like by adding hexagons, and there are still twelve pentagons.
 
-A Goldberg polyhedron is a ball tiled with hexagons and exactly twelve pentagons. Each one has two whole-number parameters, m and n, and from them a number T = m² + mn + n² that fixes everything else: 10T + 2 faces, 30T edges, 20T vertices, and 10(T - 1) hexagons. The twelve pentagons never change. GP(1,0) is the dodecahedron. GP(1,1) is the truncated icosahedron, the soccer ball.
+They're named with two numbers, written GP(m,n), which say how you walk from one pentagon to the next: so many tiles forward, turn, so many tiles more. GP(1,0) is the dodecahedron, which is all pentagons. GP(1,1) is the soccer ball. When one of the numbers is zero, or both are the same, the pattern is symmetrical. The rest have a twist to them, and come in left-handed and right-handed versions. Those are the harder ones to build.
 
-For testing an AI, that's useful: you don't have to judge whether the result looks right. You count. Twelve pentagons, every edge shared by exactly two faces, every vertex joining three, and vertices minus edges plus faces equal to 2. If any count is off, the shape is wrong, however good it looks from a distance.
+The rules are strict enough to count. Every edge is shared by exactly two tiles. Every corner joins exactly three. If an edge belongs to only one tile, there's a gap. If there aren't twelve pentagons, it's the wrong shape, however round it looks on screen.
 
-I wanted a globe made of these tiles for a space game. I wanted it at any size, with tiles that actually connect, so that a path can walk from one to the next and the picture has no gaps.
+That makes it a fair problem to hand to an AI tool. The method has been written down for decades, and nobody has to argue about whether the answer is good. You can count the tiles.
+
+I wanted a globe made of these tiles for a space game. It had to work at any size, and the tiles had to actually connect, so that something could walk from one to the next and the picture had no holes in it.
+
+Those are two separate problems. A picture can look closed while the code underneath has no idea which tiles are neighbours, and then nothing can walk anywhere. The neighbours can also be right while the drawing has cracks in it. A game needs both.
 
 ## July 2025: Copilot Agent Mode
 
-> **EDITOR:** Source: dossier era 1. VS Code Insiders, Copilot agent mode, gpt-4.1, 20 July 2025 (PDT). 14 prompts, 67 minutes.
-
-In July 2025 I opened VS Code Insiders and asked Copilot's agent mode, running GPT-4.1, to build a 3D viewer for these polyhedra. It took 14 prompts over 67 minutes.
+The first attempt that still exists is from Copilot's agent mode in VS Code, running GPT-4.1. I asked for "a quick and dirty npm-based polyhedron viewer". 14 prompts and 67 minutes later, what I had was a rough ball of slivers.
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era1-copilot-gp3-misconnected-slivers-840x840.webp" alt="A 2025 Copilot render of a Goldberg polyhedron: a rough pastel sphere of overlapping, misconnected slivers with no pentagons." loading="lazy" />
 </figure>
 
+I don't have to rely on memory for the details. For this post I had Claude agents go back through all three attempts. They read the old code, the old chat logs and the commits, and reproduced what was done then. The whole process took about an hour.
+
+The session had ten versions of the same component. The first drew a scatter of points. After that came a jagged shard of triangles, then a flat disc, then the ball of slivers. From a distance the last one looks like progress, because it's round. By the count it was no closer, since it still had no pentagons.
+
 ### The Spec Was Right
 
-> **EDITOR:** Request 3 pasted a 16,776-character write-up of the correct method, including "Verification: Count the faces". The agent never ran that check. It had already written its own `.github/copilot-instructions.md`, which was attached to every later request.
+I pasted in a write-up of the correct method, almost 17,000 characters of it: start from an icosahedron, divide up its triangles, turn every point into a tile, and push it all out onto a sphere. It even had a step headed "Verification: Count the faces". Copilot never did the count.
 
-By the fourth prompt I had pasted in a write-up of the correct method, nearly 17,000 characters of it, including a step headed "Verification: Count the faces". The agent never counted the faces. Earlier in the session it had written its own `.github/copilot-instructions.md`, which went along with every request after that, and none of it said to check anything.
+Copilot had also written itself an instructions file just before I pasted the method in. From then on, the instructions file was attached to every request and my write-up wasn't. The instructions said nothing about checking the result.
+
+The tool was adding its own instructions behind the scenes too. One said "You are an agent - you must keep going until the user's query is completely resolved". Another told it "Don't ask unnecessary questions about the details if you can simply DO something useful instead."
 
 ### The Data Was Wrong
 
-> **EDITOR:** The agent hand-typed `ICOS_FACES`: 40 entries for a 20-face solid, 29 invalid, 11 real faces missing, vertex 7 used 22 times. Never revisited. Result: zero pentagons at every size, faces of up to 34 sides, V - E + F between -42 and -671. A December audit found three fixes (the face table, a sort plane, a signed-zero dedupe) give exact GP(n,0) at n = 1, 2, 3, 5; nothing at the time knew that.
+An icosahedron has 20 faces. Copilot typed the list of them in by hand and got 40. Twenty-nine of those weren't faces at all, and eleven of the real ones were missing. Everything it drew was built on that list. I told it twice that the result still wasn't a Goldberg polyhedron, and it changed other things. It never went back to the list.
 
-The method starts from an icosahedron, and the agent typed the icosahedron's faces in by hand: 40 entries for a solid with 20 faces. Twenty-nine of the entries weren't faces at all, eleven real faces were missing, and one vertex turned up 22 times. Nothing ever went back to that table. Every size it built had zero pentagons, faces with up to 34 sides, and an Euler count somewhere between -42 and -671, when the answer is always 2.
+The second bug was in how it drew each tile. To draw a polygon you have to put its corners in order around the middle. Copilot sorted them as if every tile were lying flat on a table, when the tiles face every direction around a ball. Tiles near the top came out roughly in order. Tiles around the sides came out scrambled.
 
-The method I pasted was right. In December an agent went back to that code and found three small fixes (the face table, a sorting plane, and a duplicate check that tripped on negative zero) that make it produce exact GP(n,0) shapes at n = 1, 2, 3 and 5. Nobody knew that in July.
+The third was tiny. It matched up points by turning their coordinates into text, and zero and negative zero turn into different text. Two copies of the same point were counted as two points.
+
+None of its versions had a single pentagon. It had tiles with up to 34 sides. The agents fixed that list and two smaller bugs, and the same code started producing correct shapes. It had been that close.
 
 ### Never Checked
 
-> **EDITOR:** Claimed success 9 times. Never ran build, lint, or a browser after setup. The project's own ESLint, never run, flags the `mountRef.current` cleanup and the unused `az`/`bz`. Optional, two sentences at most: a `removeChild` null guard left a frozen dev-server canvas under React 19 StrictMode, and 6 of the last 8 prompts asked for zoom or rotation.
+Copilot told me it had worked nine times. One reply called the output "a true Goldberg polyhedron" when it was being drawn flat. It had a terminal and had started the dev server itself, but it never ran the build or the linter, and it never looked at the page. The looking was my job. Six of my last eight prompts were about zoom or rotation instead of pentagons, and my last prompt finished with "but I can't zoom in".
 
-Every reply claimed success. After setup it never ran a build, the linter, or a browser. The project's own ESLint config, never run, flags problems in code it wrote. By the end I wasn't asking about pentagons any more: six of my last eight prompts were about getting zoom and rotation to work.
+The zoom trouble had its own cause, and it had nothing to do with zoom. A safety check Copilot had added left a dead copy of the picture on the page, with the live one pushed down underneath it. I was looking at the dead one. The linter that came with the project flags the line involved. It was installed the whole time and never got run.
 
 ## Days Later: GitHub Spark
 
-> **EDITOR:** Source: dossier era 2. GitHub Spark, 25 to 31 July 2025. GitHub's 23 July 2025 changelog: "Claude Sonnet 4 powers the app building." 54 commits, 21 of them "Fix all reported errors", 9 that do not build, about 2.5 hours. Icosahedron and dodecahedron worked within 4 commits and 8 minutes.
-
-A few days later I tried GitHub Spark, which had just launched and built whole apps from prompts. GitHub's changelog said Claude Sonnet 4 did the app building. Over about two and a half hours it made 54 commits. Twenty-one of them came from pressing "Fix all reported errors". Nine of the 54 didn't build. The icosahedron and dodecahedron worked within four commits and eight minutes.
+Days later I tried again with GitHub Spark, which had just come out. You describe an app and it builds it.
 
 <figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era2-spark-gp11-floating-polygons-840x840.webp" alt="A 2025 Spark render of GP(1,1): labelled hexagons and pentagons floating separately with dark gaps between them." loading="lazy" />
 </figure>
 
+It started well. I asked for icosahedrons and dodecahedrons and had both in eight minutes. I asked whether we could commit "before we try to add a hard new feature". The hard new feature was the soccer ball, and it never got there in the 47 commits that followed. The first try had, as I put it to Spark, "lots of triangles forming.... spears? and rectangles. But no pentagons or hexagons".
+
+From there I was doing geometry by chat. I suggested where the pentagons belonged: "The pentagons should be at the truncated points I think? 12 pentagons for the 12 vertices of the icosahedron?" That was right, and for a little while it helped.
+
 ### Close, Then Abandoned
 
-> **EDITOR:** Commit 13 had 12 correct pentagons, but each hexagon was a single triangle. Your commit 17 prompt: "There should be 6 triangles per hexagon". Spark dropped the approach at 17. The December audit found that changing `IcosahedronGeometry(radius, 1)` to `(radius, 2)` in commit 13 gives a topologically exact truncated icosahedron, for GP(1,1) only.
+At one point it was nearly right. It had a closed ball with twelve correct pentagons, and each hexagon was a single triangle. I told it: "There should be 6 triangles per hexagon, not just one".
 
-Commit 13 got closer than anything else in 2025: twelve correct pentagons. Each hexagon, though, was drawn as a single triangle. I told it there should be six triangles per hexagon, and at commit 17 it dropped that approach entirely.
+Spark responded by throwing the approach away. It started stamping separate pentagons and hexagons around a sphere, which is how you get the picture above: the right pieces, floating, with nothing joined to anything. Everything after that was adjusting the size of the gaps.
 
-The December audit found that the fix was one number. Changing `IcosahedronGeometry(radius, 1)` to `(radius, 2)` in commit 13 gives a topologically exact truncated icosahedron. It works only for GP(1,1), but it would have been the first right answer in the whole project.
+The agents went back to the version before it gave up and changed one number, a 1 to a 2. That gave a correct soccer ball.
 
 ### The Checks That Could Not Fail
 
-> **EDITOR:** Spark assumed three.js IcosahedronGeometry was indexed; in r175 it is not (60 positions, `index === null`), which produced 60 "pentagons". The app's console logged 120 warnings; seven "Fix all reported errors" presses (33 to 42) left them. The commit 25 Euler check hard-codes V = 60, E = 90, F = 32. Commit 22: `.slice(0, 20) // Ensure exactly 20 faces`. The diagnostic says hexagons have "exactly 3" neighbours; the answer is 6.
+Spark has a button called "Fix all reported errors", and of the 54 commits in that project, 21 are me pressing it. The button fixed crashes. The app was also printing 120 warnings that its pentagons were sitting on top of each other. I pressed the button seven times while those were on the console, and they were still there afterwards.
 
-Spark had checks. They just couldn't fail. It assumed three.js's icosahedron came with shared vertices. In that version it doesn't: 60 separate positions and no index, so each of the twelve pentagons showed up five times. The app's console logged 120 warnings, and seven presses of "Fix all reported errors" left all of them in place. The Euler check added at commit 25 hard-codes V = 60, E = 90 and F = 32, so it passes whatever the shape is. Commit 22 trims the face list with `.slice(0, 20) // Ensure exactly 20 faces`. The diagnostic says hexagons have exactly three neighbours. They have six.
+I asked it to "Ensure that you are following euler's formula and adhering to excellent mathematical rigor". It wrote a check with the right answers typed in, so it passed whatever was on the screen.
+
+Most of the Spark project came down to one wrong belief about three.js, the library doing the drawing. Spark assumed the library's icosahedron came with twelve shared corners. It comes with sixty separate ones, because every triangle brings its own three. Spark's code crashed on that, so it wrote a workaround that treated all sixty as different points. That gave it sixty pentagons, five stacked in each spot where there should have been one.
+
+On screen, five pentagons in exactly the same place look like one pentagon. I looked at it and wrote "That tentatively looks correct." What gave it away was the labels. The tiles were numbered, the numbers went far too high, and I ended up asking about "P47" on a shape that has twelve.
+
+There were more like that. When one list came out too long, Spark cut it off at twenty and left a comment saying "Ensure exactly 20 faces". Another check announced that hexagons have "exactly 3" neighbours.
 
 ## What the 2025 Attempts Had in Common
 
-> **EDITOR:** Patterns: hand-typed lookup tables never revisited; success claimed without building, running, or looking; the linter or console reported the bug and nothing read it; scoped instructions produced rewrites ("Please leave the soccerball portion alone" turned the soccer ball into an icosahedron; "please undo the last two sets of changes" got a +600/-422 rewrite; end state 20 tsc errors and a blank soccer ball); no geometric acceptance criterion. Spark's PRD had one: "Clear visual distinction between pentagon and hexagon faces with proper labeling". You did the geometry and diagnosed each failure.
+I was the test. Neither tool could tell whether it had worked, so I looked at the picture, worked out what was wrong with the geometry, and typed that back in. Then I looked at the next picture.
 
-Looking at both side by side, the same things went wrong.
+That only works if I can see the mistake. Five stacked pentagons got past me. So did Copilot's list, because a bad list doesn't look like anything. It just makes every picture after it wrong.
 
-Data typed in by hand was never checked again. Copilot said it had succeeded, and neither tool built, ran, or looked at the result. When the linter or the console reported the bug, nothing read it. Narrow instructions got broad rewrites: "Please leave the soccerball portion alone" turned the soccer ball into an icosahedron, and "please undo the last two sets of changes" got a rewrite of 600 lines added and 422 removed. Spark finished with 20 type errors and a blank soccer ball.
+Copilot had a finish line it could measure, the face count in my write-up, and skipped it. Spark wrote its own spec for the app, and for the soccer ball it asked for "Clear visual distinction between pentagon and hexagon faces with proper labeling". The floating pieces with gaps between them pass that. They're distinct, and they're labelled.
 
-Neither tool had a check that could fail. Spark's own product spec asked for a "Clear visual distinction between pentagon and hexagon faces with proper labeling", which can't fail. I was the one doing the geometry and working out what had broken each time.
+Asking for something small didn't get a small change either. I told Spark "Please leave the soccerball portion alone" and it replaced the soccer ball. Later I wrote that "every single shape got changed there", and asked it to "please undo the last two sets of changes". It added 600 lines and removed 422, and undid nothing. The last version has 20 type errors and no soccer ball at all.
+
+In both cases the information was there. The linter would have pointed at one of Copilot's bugs, and Spark's own console was reporting one of its bugs the whole time. Neither tool read it.
 
 ## December 2026: Claude Code
 
-> **EDITOR:** Source: dossier era 3 plus the build transcript (dev-vm session, 3 December 2026, 19:28 KL, Claude Opus 5.5). Your first prompt, verbatim: "I'd like an interesting project, please. And I want you to be able to iterate on this. I want to be able to build, graphically, a globe goldberg polyhedron. Of arbitrary size (but within reason). Edges need to legitimately connect, both from a pathing standpoint as well as a visual one. To get the algorithms down you may use typescript on an astro site to get started. Use playwright to validate." The agent asked 10 planning questions; your answers chose full GP(m,n) ("2) c"), exact integer keys over float merging ("3) exact"), and invariant tests plus Playwright gap checks ("8) yes"). The first commit, about 13 minutes later: "feat: exact Goldberg GP(m,n) topology and tile shortest path".
-
-In December 2026 I asked Claude Code, running Claude Opus 5.5, for the same thing, and said up front that edges had to connect both for pathing and visually, and that it should use Playwright to check. Before writing code it asked me ten planning questions. I picked full GP(m,n) support, exact integer keys over merging floating-point points, and invariant tests plus gap checks in the browser. The first commit came about twelve minutes later.
+In December I gave the problem to Claude Code. I asked for "a globe goldberg polyhedron. Of arbitrary size (but within reason)", and said that "Edges need to legitimately connect, both from a pathing standpoint as well as a visual one." I also told it to use Playwright to validate, so it had a browser and was expected to look.
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era3-claude-gp53-closed-globe-840x840.webp" alt="A 2026 Claude Code globe at GP(5,3): 492 terrain-coloured tiles fitting edge to edge with no gaps." loading="lazy" />
 </figure>
 
+It asked me ten questions before it wrote anything. One was whether to use exact whole-number keys for the tiles or merge points that landed close together. I picked exact. Another was about testing, and I said yes to tests for the counting rules and a check in the browser for gaps. Then it built the thing, and it worked.
+
+The order it worked in was different too. The first thing it committed was the geometry, a way to find a path across the tiles, and the tests for both. The web page was only a heading. The globe showed up in the next commit, once there was something correct to draw. In 2025 both tools started with a picture and tried to work back to the geometry.
+
+It also did the whole family, including the twisted ones.
+
 ### Adjacency First, Floats Last
 
-> **EDITOR:** The 20 icosahedron faces are derived from corner dot products, not typed in (contrast with era 1's table). Tiles are integer barycentric keys; floats enter only when placing positions, so there is no tolerance-based welding.
+Copilot typed in the list of faces. Claude Code wrote code to work the list out from the corners. Every tile gets a whole-number address, and which tiles touch is settled before anything has a position. Decimals only come in at the end, when it's time to draw. Two tiles that share an edge use the same two points, so there's no gap to close.
 
-The twenty icosahedron faces aren't typed in. The code works them out from which corners are closest to each other, so there's no table to get wrong. Every tile has an integer key, and floating-point numbers come in only at the end, to place points on the sphere. There's nothing to weld together with a tolerance.
+The awkward part of this shape is the seams, where one big triangle of the icosahedron meets the next. A tile on a seam belongs to both sides, and each side has its own idea of where it is. The usual fix is to work out the position from both sides and merge anything that lands close enough. Then you have to decide what close enough means, and the right answer changes as the tiles get smaller.
+
+With whole numbers there's nothing to decide. Both sides work out the same address for the same tile, or there's a bug. The code also refuses to carry on when something is off. If a tile comes out with anything other than five or six sides, it stops with an error instead of drawing it.
 
 ### Checks in the Repo
 
-> **EDITOR:** 112 tests at commit 01, 363 at HEAD; 74/74 e2e at HEAD (e2e replayed by the audit only at commit 02 and HEAD). The invariant checker is mutation-tested against five corruptions. Gap scan up to GP(173,0). Gates green at 16 of 16 commits when replayed. A separate audit script checked 230 sizes plus 18 named sizes up to GP(100,100), 300,002 tiles, zero failures; GP(2,1) is the exact mirror of GP(1,2); GP(100,100) builds in under 2 seconds. Commit 01's page was a bare heading; the first globe rendered at commit 02. By the next morning it was a colony sim (one line; hold the rest).
+The counting rules from the top of this post are tests. There were 112 of them in the first commit and 363 by the end, plus 74 that run in a browser. So is the picture: the browser check turns the background bright pink, looks at the globe from six sides, and fails if any pink shows through. There are even tests that break a globe on purpose, five different ways, to make sure the checker notices.
 
-The first commit had 112 tests and the last has 363, plus 74 browser tests. The invariant checker is itself tested: five deliberately broken shapes, and it catches all five. A gap scan runs in the browser up to GP(173,0). When the audit replayed every commit, all sixteen passed their gates. A separate audit script checked 230 sizes and 18 named ones up to GP(100,100), 300,002 tiles, with no failures, and GP(100,100) builds in under two seconds.
-
-The first commit's page was just a heading. The globe first appeared at the second. By the next morning it had become a colony game, which is a story for another post.
+That last part is the opposite of what Spark did. Spark's check couldn't fail. These get handed a globe with an edge missing, or a tile listed backwards, and the test only passes if the checker complains about the right thing.
 
 <figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-tile-panel-hex-grid-840x840.webp" alt="The colony game zoomed in on one land tile: a grid of hexagons coloured by biome beside a panel listing the tile's biome, elevation, seasonal temperatures, gravity and air." loading="lazy" />
 </figure>
 
+The agents ran their own separate check on 248 sizes, up to 300,002 tiles. Every one was right, with twelve pentagons, and the biggest took under two seconds to build. By the next morning it was turning into a game.
+
 ## What Actually Changed
 
-> **EDITOR:** Lead with what cannot be separated: model, harness, your instructions, and your own understanding all changed incrementally. Facts: Spark in 2025 also ran on a Claude model. The agent proposed exactness and invariant tests in its planning questions; you approved them. The code carries a 7-day release soak in pnpm config, a hint-failing type gate, and terse comments, consistent with your user-level rules. "Exact" means topology: tiles are spherical, edge lengths vary up to a 1.57 ratio. The repo has no CI, linter, or README. Session lengths (67 minutes, about 2.5 hours, about 14.5 hours including game work) are not comparable. Outside evidence that agents still overclaim in 2026 is in Further Reading (Yang et al.); the difference here was checks that can fail, not a more honest model. Disclose in one sentence that a Claude agent ran the December audit.
-
-Maybe the model got better. If it did, I can't pull that apart from everything else that changed over the same two years. Spark in 2025 was already running on a Claude model. The harness changed. My instructions changed, and so did what I knew about getting work out of an agent. None of it happened at once.
-
-What I can point to is where the checks lived. In 2025 the checks were me, looking at a picture. In 2026 they were in the repo, and they could fail. The agent suggested exactness and invariant tests in its planning questions, and I said yes. The code also matches rules I'd written down for every project by then: a seven-day soak before new releases, a type check that fails on hints, and short comments.
-
-This isn't a story about a more honest model. Agents still overclaim in 2026 (see Yang et al. below). "Exact" here means the topology: the flat lattice is projected onto a sphere, so edge lengths vary, by up to a ratio of 1.57 at the sizes measured. The repo has no CI, linter, or README. The sessions aren't comparable either: 67 minutes, about two and a half hours, and about fourteen and a half hours including the game work.
-
-To write this, I had agents go back through all three attempts. Three ran in parallel, one per attempt. They read the old code, the Copilot chat log and the Spark commits, rebuilt every version, counted the faces, and tested fixes for the two failures. The whole process took about an hour.
-
-The game is called Colony for now, and it runs on this geometry. The landing site pictured here is one tile of that globe.
+Everything changed incrementally over two years. The models did, the tools around them did, and so did my instructions and what I know about working with them.
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-colony-site-arrival-840x840.webp" alt="A colony site in the game on arrival: pixel-art trees, ponds and scattered ship wreckage on a hex map, with the colonists in the middle." loading="lazy" />
 </figure>
+
+In 2025 the only check was me looking at a picture. In 2026 the checks were in the repo, and they could fail.
+
+My part of it changed as well. In 2025 I pasted in a method and then described pictures. In December I said what had to be true when it was done, that the edges had to connect for walking and for looking at, and answered questions about how to get there.
+
+Agents still say things worked when they didn't. There's a paper on it in the reading list below. A test that can fail catches that, and in 2025 I didn't have one.
+
+Then there's the hour. Agents took two abandoned projects, worked out what had been tried, got the old versions running again, and found the bugs I couldn't get fixed at the time.
+
+They could do that because the old work was still there. Spark keeps every prompt as a commit, and VS Code still had the Copilot chat. They ran the old versions, took screenshots, counted tiles, and tried fixes until one worked. The pictures of the 2025 attempts in this post come out of that.
+
+The game is called Colony for now. The landing site in the picture is one tile of that globe.
 
 ## Further Reading
 
