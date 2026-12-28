@@ -29,10 +29,10 @@ I'd recently watched [The mathematically impossible ball that shouldn’t exist.
 
 Agentic agents had just hit the scene and I was a beta user on several and had used them for other small things. Surely, SURELY! they could do this.
 
-Ha. I was wrong. I was very wrong. I was very wrong with every single agentic system. I dove into the maths, hardcore. I developed my own prompts and guidance documents on how the math works. I wrote treatises on connections of non-triangle polygons in 3d systems, I hadn't written graphics code since I was a teenager. I built some of the hexagons out of triangles myself and handed the agents that code to start with. I used the most advanced research agents at the time to write prompts and documentation on how to build the engine.\
-\
-Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents. I had a modern agent go over all the code repos I still had and all the transcripts I had saved and that process, MB of codes and millions of lines of transcripts took less than an hour.\
-\
+Ha. I was wrong. I was very wrong. I was very wrong with every single agentic system. I dove into the maths, hardcore. I developed my own prompts and guidance documents on how the math works. I wrote treatises on connections of non-triangle polygons in 3d systems, I hadn't written graphics code since I was a teenager. I built some of the hexagons out of triangles myself and handed the agents that code to start with. I used the most advanced research agents at the time to write prompts and documentation on how to build the engine.
+
+Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents. I had a modern agent go over all the code repos I still had and all the transcripts I had saved and that process, MB of codes and millions of lines of transcripts took less than an hour.
+
 I investigated papers on encoding data in walking paths on flat surfaces that would wrap into a goldberg polyhedron. I wish I could find the papers on that! Or the code I wrote to do it and handed to the agents in the hope that it would show how everything connected.
 
 ## What a Goldberg Polyhedron Has to Get Right
@@ -51,11 +51,11 @@ Those are two separate problems. A picture can look closed while the code undern
 
 ## July 2025: Copilot Agent Mode
 
-The first attempt that still exists is from Copilot's agent mode in VS Code, running GPT-4.1. I asked for "a quick and dirty npm-based polyhedron viewer". 14 prompts and 67 minutes later, what I had was a rough ball of slivers.
-
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era1-copilot-gp3-misconnected-slivers-840x840.webp" alt="A 2025 Copilot render of a Goldberg polyhedron: a rough pastel sphere of overlapping, misconnected slivers with no pentagons." loading="lazy" />
 </figure>
+
+The first attempt that still exists is from Copilot's agent mode in VS Code, running GPT-4.1. I asked for "a quick and dirty npm-based polyhedron viewer". 14 prompts and 67 minutes later, what I had was a rough ball of slivers.
 
 The session had ten versions of the same component. The first drew a scatter of points. After that came a jagged shard of triangles, then a flat disc, then the ball of slivers. From a distance the last one looks like progress, because it's round. By the count it was no closer, since it still had no pentagons.
 
@@ -85,11 +85,11 @@ The zoom trouble had its own cause, and it had nothing to do with zoom. A safety
 
 ## Days Later: GitHub Spark
 
-Days later I tried again with GitHub Spark, which had just come out. You describe an app and it builds it.
-
 <figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era2-spark-gp11-floating-polygons-840x840.webp" alt="A 2025 Spark render of GP(1,1): labelled hexagons and pentagons floating separately with dark gaps between them." loading="lazy" />
 </figure>
+
+Days later I tried again with GitHub Spark, which had just come out. You describe an app and it builds it.
 
 It started well. I asked for icosahedrons and dodecahedrons and had both in eight minutes. I asked whether we could commit "before we try to add a hard new feature". The hard new feature was the soccer ball, and it never got there in the 47 commits that followed. The first try had, as I put it to Spark, "lots of triangles forming.... spears? and rectangles. But no pentagons or hexagons".
 
@@ -185,12 +185,12 @@ The game is called Colony for now. The landing site in the picture is one tile o
 
 ## How does this example inform us moving forward?
 
-Honestly this is mostly a combination of "Look at this cool thing!" and yet another post on how far AI coding tools have come in such a short period. I think it stands on it's own for that.\
-\
-But it's also an example on how prompting, tuning, harnesses, etc. are all so important. And that those of us running agent fleets, whether on real problems or to make pretty pictures to look at, need to ensure that we are always keeping up. Always trying new techniques and saving the best of breed over and over.\
-\
-I'm probably not going to release this as a game, but who knows? I did drop another billion tokens into it and legitimately have had fun playing it. I love the colony sim genre and I think it let me express some interesting ideas that I've never seen in it before, or have never seen together at least.\
-\
+Honestly this is mostly a combination of "Look at this cool thing!" and yet another post on how far AI coding tools have come in such a short period. I think it stands on it's own for that.
+
+But it's also an example on how prompting, tuning, harnesses, etc. are all so important. And that those of us running agent fleets, whether on real problems or to make pretty pictures to look at, need to ensure that we are always keeping up. Always trying new techniques and saving the best of breed over and over.
+
+I'm probably not going to release this as a game, but who knows? I did drop another billion tokens into it and legitimately have had fun playing it. I love the colony sim genre and I think it let me express some interesting ideas that I've never seen in it before, or have never seen together at least.
+
 And yes, in the end, it's also cautionary on how fast things really are moving. And that we don't have any idea what is next. Obviously I'm an executive first and an engineer second, but without a doubt for the actual writing code portion a year ago I was better than any of the agents on the market and today I know for an absolute fact that I am not. I'm also writing this before an agent is going to go paragraph by paragraph on this blog and tell me what I wrote wrong. And it's getting better at that too. So far it's not better at *writing* than I am, but some day maybe it will be. On technical writing I can see that gap closing too. On creative writing... well, it's still that polyhedron from 2025, so give it another two years.
 
 ## Further Reading
