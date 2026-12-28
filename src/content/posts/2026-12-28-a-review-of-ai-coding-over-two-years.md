@@ -1,7 +1,7 @@
 ---
 title: A Review of AI Coding Over Two Years
 date: '2026-12-28'
-published: false
+published: true
 summary: >-
   Two years ago no AI coding tool could build me a Goldberg polyhedron. This
   month one did it on the first try. Here's what changed.
