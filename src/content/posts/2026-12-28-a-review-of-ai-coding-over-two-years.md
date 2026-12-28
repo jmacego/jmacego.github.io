@@ -2,6 +2,12 @@
 title: A Review of AI Coding Over Two Years
 date: '2026-12-28'
 published: false
+summary: >-
+  Two years ago no AI coding tool could build me a Goldberg polyhedron. This
+  month one did it on the first try. Here's what changed.
+description: >-
+  The same geometry problem given to Copilot, GitHub Spark and Claude Code, what
+  each one got wrong, and what finally worked.
 tags:
   - ai coding
   - agentic development
@@ -129,7 +135,7 @@ In both cases the information was there. The linter would have pointed at one of
 
 In December I gave the problem to Claude Code. I asked for "a globe goldberg polyhedron. Of arbitrary size (but within reason)", and said that "Edges need to legitimately connect, both from a pathing standpoint as well as a visual one." I also told it to use Playwright to validate, so it had a browser and was expected to look.
 
-Every single tool that I've written about so far was available and many others than I am still working on. A fine-tuned dev VM with abundant tooling, specifically pined docker container versions, global instruction files, a file for just web-based astro projects in the directory it was in, forced loading of specific skills.
+Every single tool that I've written about so far was available and many others that I am still working on. A fine-tuned dev VM with abundant tooling, specifically pined docker container versions, global instruction files, a file for just web-based astro projects in the directory it was in, forced loading of specific skills.
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era3-claude-gp53-closed-globe-840x840.webp" alt="A 2026 Claude Code globe at GP(5,3): 492 terrain-coloured tiles fitting edge to edge with no gaps." loading="lazy" />
@@ -181,7 +187,7 @@ The game is called Colony for now. The landing site in the picture is one tile o
 
 Honestly this is mostly a combination of "Look at this cool thing!" and yet another post on how far AI coding tools have come in such a short period. I think it stands on it's own for that.
 
-But it's also an example on how prompting, tuning, harnesses, etc. are all so important. And that those of us running agent fleets, whether on real problems or to make pretty pictures to look at, need to ensure that we are always keeping up. Always trying new techniques and saving the best of breed over and over.
+But it's also an example of how prompting, tuning, harnesses, etc. are all so important. And that those of us running agent fleets, whether on real problems or to make pretty pictures to look at, need to ensure that we are always keeping up. Always trying new techniques and saving the best of breed over and over.
 
 I'm probably not going to release this as a game, but who knows? I did drop another billion tokens into it and legitimately have had fun playing it. I love the colony sim genre and I think it let me express some interesting ideas that I've never seen in it before, or have never seen together at least.
 
