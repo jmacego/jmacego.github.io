@@ -21,15 +21,17 @@ image:
     same geometry at 2,995,682 tiles, rendered as an earthlike planet in a
     colony game.
 ---
-We started with chatbots. And sure, they were great for checking if a script, or part of software was fine... but they couldn't really write code. It was still exceptionally useful and little helper scripts being done were awesome. How long ago was this? A decade? No, it was less than two years.\
-\
-I'd recently watched [The mathematically impossible ball that shouldn’t exist.](https://www.youtube.com/watch?v=_cAl3FlQZ9Q) I also play Rimworld sometimes. Both have goldberg polyhedra, that is a sphere almost entirely hexagons, the bestagons, but with a few pentagons thrown in to make it work. It thought it would be fun to just have an engine that could build them, colour them, map stuff on them. Not to do anything with, just because I wanted to.\
-\
-Agentic agents had just hit the scene and I was a beta user on several and had used them for other small things. Surely, SURELY! 
-
-> **EDITOR:** Opening paragraph is yours. Candidate material: your 3 December prompt to the agent, verbatim: "When LLMs, right before agentic, were a thing, I gave many this task and never got a working result. I wanted to build a space game". The audit README credits you (4 December) with "bizarre modern art of misconnected pieces"; you are rewriting this quote yourself.
+We started with chatbots. And sure, they were great for checking if a script, or part of software was fine... but they couldn't really write code. It was still exceptionally useful and little helper scripts being done were awesome. How long ago was this? A decade? No, it was less than two years.
 
 <!--more-->
+
+I'd recently watched [The mathematically impossible ball that shouldn’t exist.](https://www.youtube.com/watch?v=_cAl3FlQZ9Q) I also play Rimworld sometimes. Both have goldberg polyhedra, that is a sphere almost entirely hexagons, the bestagons, but with a few pentagons thrown in to make it work. It thought it would be fun to just have an engine that could build them, colour them, map stuff on them. Not to do anything with, just because I wanted to.
+
+Agentic agents had just hit the scene and I was a beta user on several and had used them for other small things. Surely, SURELY! they could do this.
+
+Ha. I was wrong. I was very wrong. I was very wrong with every single agentic system. I dove into the maths, hardcore. I developed my own prompts and guidance documents on how the math works. I wrote treatises on connections of non-triangle polygons in 3d systems, I hadn't written graphics code since I was a teenager. I built some of the hexagons out of triangles myself and handed the agents that code to start with. I used the most advanced research agents at the time to write prompts and documentation on how to build the engine.\
+\
+Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents.
 
 ## What a Goldberg Polyhedron Has to Get Right
 
@@ -41,7 +43,7 @@ The rules are strict enough to count. Every edge is shared by exactly two tiles.
 
 That makes it a fair problem to hand to an AI tool. The method has been written down for decades, and nobody has to argue about whether the answer is good. You can count the tiles.
 
-I wanted a globe made of these tiles for a space game. It had to work at any size, and the tiles had to actually connect, so that something could walk from one to the next and the picture had no holes in it.
+I wanted a globe made of these tiles for a game engine to play with. It had to work at any size, and the tiles had to actually connect, so that something could walk from one to the next and the picture had no holes in it.
 
 Those are two separate problems. A picture can look closed while the code underneath has no idea which tiles are neighbours, and then nothing can walk anywhere. The neighbours can also be right while the drawing has cracks in it. A game needs both.
 
