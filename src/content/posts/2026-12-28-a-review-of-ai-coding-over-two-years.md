@@ -31,7 +31,9 @@ Agentic agents had just hit the scene and I was a beta user on several and had u
 
 Ha. I was wrong. I was very wrong. I was very wrong with every single agentic system. I dove into the maths, hardcore. I developed my own prompts and guidance documents on how the math works. I wrote treatises on connections of non-triangle polygons in 3d systems, I hadn't written graphics code since I was a teenager. I built some of the hexagons out of triangles myself and handed the agents that code to start with. I used the most advanced research agents at the time to write prompts and documentation on how to build the engine.\
 \
-Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents.
+Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents. I had a modern agent go over all the code repos I still had and all the transcripts I had saved and that process, MB of codes and millions of lines of transcripts took less than an hour.\
+\
+I investigated 
 
 ## What a Goldberg Polyhedron Has to Get Right
 
@@ -55,17 +57,15 @@ The first attempt that still exists is from Copilot's agent mode in VS Code, run
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-era1-copilot-gp3-misconnected-slivers-840x840.webp" alt="A 2025 Copilot render of a Goldberg polyhedron: a rough pastel sphere of overlapping, misconnected slivers with no pentagons." loading="lazy" />
 </figure>
 
-I don't have to rely on memory for the details. For this post I had Claude agents go back through all three attempts. They read the old code, the old chat logs and the commits, and reproduced what was done then. The whole process took about an hour.
-
 The session had ten versions of the same component. The first drew a scatter of points. After that came a jagged shard of triangles, then a flat disc, then the ball of slivers. From a distance the last one looks like progress, because it's round. By the count it was no closer, since it still had no pentagons.
 
 ### The Spec Was Right
 
 I pasted in a write-up of the correct method, almost 17,000 characters of it: start from an icosahedron, divide up its triangles, turn every point into a tile, and push it all out onto a sphere. It even had a step headed "Verification: Count the faces". Copilot never did the count.
 
-Copilot had also written itself an instructions file just before I pasted the method in. From then on, the instructions file was attached to every request and my write-up wasn't. The instructions said nothing about checking the result.
+Copilot had also written itself an instructions file just before I pasted the method in. From then on, the instructions file was attached to every request and my write-up wasn't. The instructions said nothing about checking the result. Does that sound familiar from previous blog posts here?
 
-The tool was adding its own instructions behind the scenes too. One said "You are an agent - you must keep going until the user's query is completely resolved". Another told it "Don't ask unnecessary questions about the details if you can simply DO something useful instead."
+The tool was adding its own instructions behind the scenes too. One said "You are an agent - you must keep going until the user's query is completely resolved". Another told it "Don't ask unnecessary questions about the details if you can simply DO something useful instead." Harnesses have come so far!
 
 ### The Data Was Wrong
 
@@ -81,7 +81,7 @@ None of its versions had a single pentagon. It had tiles with up to 34 sides. Th
 
 Copilot told me it had worked nine times. One reply called the output "a true Goldberg polyhedron" when it was being drawn flat. It had a terminal and had started the dev server itself, but it never ran the build or the linter, and it never looked at the page. The looking was my job. Six of my last eight prompts were about zoom or rotation instead of pentagons, and my last prompt finished with "but I can't zoom in".
 
-The zoom trouble had its own cause, and it had nothing to do with zoom. A safety check Copilot had added left a dead copy of the picture on the page, with the live one pushed down underneath it. I was looking at the dead one. The linter that came with the project flags the line involved. It was installed the whole time and never got run.
+The zoom trouble had its own cause, and it had nothing to do with zoom. A safety check Copilot had added left a dead copy of the picture on the page, with the live one pushed down underneath it. I was looking at the dead one. It had drawn a fake image, put it on top, and none of the actual code worked. The linter that came with the project flags the line involved. It was installed the whole time and never got run.
 
 ## Days Later: GitHub Spark
 
