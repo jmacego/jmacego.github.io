@@ -33,7 +33,7 @@ Ha. I was wrong. I was very wrong. I was very wrong with every single agentic sy
 \
 Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents. I had a modern agent go over all the code repos I still had and all the transcripts I had saved and that process, MB of codes and millions of lines of transcripts took less than an hour.\
 \
-I investigated 
+I investigated papers on encoding data in walking paths on flat surfaces that would wrap into a goldberg polyhedron. I wish I could find the papers on that! Or the code I wrote to do it and handed to the agents in the hope that it would show how everything connected.
 
 ## What a Goldberg Polyhedron Has to Get Right
 
@@ -109,23 +109,23 @@ Spark has a button called "Fix all reported errors", and of the 54 commits in th
 
 I asked it to "Ensure that you are following euler's formula and adhering to excellent mathematical rigor". It wrote a check with the right answers typed in, so it passed whatever was on the screen.
 
-Most of the Spark project came down to one wrong belief about three.js, the library doing the drawing. Spark assumed the library's icosahedron came with twelve shared corners. It comes with sixty separate ones, because every triangle brings its own three. Spark's code crashed on that, so it wrote a workaround that treated all sixty as different points. That gave it sixty pentagons, five stacked in each spot where there should have been one.
+Most of the Spark project came down to one wrong belief about three.js, the library doing the drawing. Spark assumed the library's icosahedron came with twelve shared corners. It comes with sixty separate ones, because every triangle brings its own three. Spark's code crashed on that, so it wrote a workaround that treated all sixty as different points. That gave it sixty pentagons, five stacked in each spot where there should have been one. They were different colors, the z-layer fighting made a very entertaining disco ball.
 
-On screen, five pentagons in exactly the same place look like one pentagon. I looked at it and wrote "That tentatively looks correct." What gave it away was the labels. The tiles were numbered, the numbers went far too high, and I ended up asking about "P47" on a shape that has twelve.
+But at least on screen, five pentagons in exactly the same place look like one pentagon. I looked at it and wrote "That tentatively looks correct." What really gave it away were the labels. The tiles were numbered, the numbers went far too high, and I ended up asking about "P47" on a shape that has twelve.
 
 There were more like that. When one list came out too long, Spark cut it off at twenty and left a comment saying "Ensure exactly 20 faces". Another check announced that hexagons have "exactly 3" neighbours.
 
 ## What the 2025 Attempts Had in Common
 
-I was the test. Neither tool could tell whether it had worked, so I looked at the picture, worked out what was wrong with the geometry, and typed that back in. Then I looked at the next picture.
+I was the test. Neither tool could tell whether it had worked, so I looked at the picture, worked out what was wrong with the geometry, and typed that back in. Then I looked at the next picture. And the next picture and the next picture.
 
 That only works if I can see the mistake. Five stacked pentagons got past me. So did Copilot's list, because a bad list doesn't look like anything. It just makes every picture after it wrong.
 
 Copilot had a finish line it could measure, the face count in my write-up, and skipped it. Spark wrote its own spec for the app, and for the soccer ball it asked for "Clear visual distinction between pentagon and hexagon faces with proper labeling". The floating pieces with gaps between them pass that. They're distinct, and they're labelled.
 
-Asking for something small didn't get a small change either. I told Spark "Please leave the soccerball portion alone" and it replaced the soccer ball. Later I wrote that "every single shape got changed there", and asked it to "please undo the last two sets of changes". It added 600 lines and removed 422, and undid nothing. The last version has 20 type errors and no soccer ball at all.
+One of the other main failures was a dramatic rewrite, throwing out working code. Asking for something small didn't get a small change. I told Spark "Please leave the soccerball portion alone" and it replaced the soccer ball. Later I wrote that "every single shape got changed there", and asked it to "please undo the last two sets of changes". It added 600 lines and removed 422, and undid nothing. The last version has 20 type errors and no soccer ball at all.
 
-In both cases the information was there. The linter would have pointed at one of Copilot's bugs, and Spark's own console was reporting one of its bugs the whole time. Neither tool read it.
+In both cases the information was there. The linter would have pointed at one of Copilot's bugs, and Spark's own console was reporting one of its bugs the whole time. Neither tool read it. None of the tools worked on the errors from it when I ran it and put the output back in.
 
 ## December 2026: Claude Code
 
@@ -151,13 +151,13 @@ With whole numbers there's nothing to decide. Both sides work out the same addre
 
 ### Checks in the Repo
 
-The counting rules from the top of this post are tests. There were 112 of them in the first commit and 363 by the end, plus 74 that run in a browser. So is the picture: the browser check turns the background bright pink, looks at the globe from six sides, and fails if any pink shows through. There are even tests that break a globe on purpose, five different ways, to make sure the checker notices.
-
-That last part is the opposite of what Spark did. Spark's check couldn't fail. These get handed a globe with an edge missing, or a tile listed backwards, and the test only passes if the checker complains about the right thing.
-
 <figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/a-review-of-ai-coding-over-two-years-game-tile-panel-hex-grid-840x840.webp" alt="The colony game zoomed in on one land tile: a grid of hexagons coloured by biome beside a panel listing the tile&#39;s biome, elevation, seasonal temperatures, gravity and air." loading="lazy" />
 </figure>
+
+The counting rules from the top of this post are tests. There were 112 of them in the first commit and 363 by the end, plus 74 that run in a browser. So is the picture: the browser check turns the background bright pink, looks at the globe from six sides, and fails if any pink shows through. There are even tests that break a globe on purpose, five different ways, to make sure the checker notices.
+
+That last part is the opposite of what Spark did. Spark's check couldn't fail. These get handed a globe with an edge missing, or a tile listed backwards, and the test only passes if the checker complains about the right thing.
 
 The agents ran their own separate check on 248 sizes, up to 300,002 tiles. Every one was right, with twelve pentagons, and the biggest took under two seconds to build. By the next morning it was turning into a game.
 
@@ -180,6 +180,8 @@ Then there's the hour. Agents took two abandoned projects, worked out what had b
 They could do that because the old work was still there. Spark keeps every prompt as a commit, and VS Code still had the Copilot chat. They ran the old versions, took screenshots, counted tiles, and tried fixes until one worked. The pictures of the 2025 attempts in this post come out of that.
 
 The game is called Colony for now. The landing site in the picture is one tile of that globe.
+
+## What Does this say going forward&gt;
 
 ## Further Reading
 
