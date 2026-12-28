@@ -25,13 +25,13 @@ We started with chatbots. And sure, they were great for checking if a script, or
 
 <!--more-->
 
-I'd recently watched [The mathematically impossible ball that shouldn’t exist.](https://www.youtube.com/watch?v=_cAl3FlQZ9Q) I also play RimWorld sometimes. Both have Goldberg polyhedra, that is a sphere almost entirely hexagons, the bestagons, but with a few pentagons thrown in to make it work. It thought it would be fun to just have an engine that could build them, colour them, map stuff on them. Not to do anything with, just because I wanted to.
+I'd recently watched [The mathematically impossible ball that shouldn’t exist.](https://www.youtube.com/watch?v=_cAl3FlQZ9Q) I also play RimWorld sometimes. Both have Goldberg polyhedra, that is a sphere almost entirely hexagons, the bestagons, but with a few pentagons thrown in to make it work. I thought it would be fun to just have an engine that could build them, colour them, map stuff on them. Not to do anything with, just because I wanted to.
 
-Agentic agents had just hit the scene and I was a beta user on several and had used them for other small things. Surely, SURELY! they could do this.
+Coding agents had just hit the scene and I was a beta user on several and had used them for other small things. Surely, SURELY! they could do this.
 
 Ha. I was wrong. I was very wrong. I was very wrong with every single agentic system. I dove into the maths, hardcore. I developed my own prompts and guidance documents on how the math works. I wrote treatises on connections of non-triangle polygons in 3d systems, I hadn't written graphics code since I was a teenager. I built some of the hexagons out of triangles myself and handed the agents that code to start with. I used the most advanced research agents at the time to write prompts and documentation on how to build the engine.
 
-Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a Goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning Typescript in this process to help the agents. I had a modern agent go over all the code repos I still had and all the transcripts I had saved and that process, MB of codes and millions of lines of transcripts took less than an hour.
+Less than two years ago all I got were very interesting messes of modern art. Some extremely pretty, but none were a Goldberg polyhedron. And these agents could build spheres! They could build almost any other shape, some of the engines were really quite good. I started learning TypeScript in this process to help the agents. I had a modern agent go over all the code repos I still had and all the transcripts I had saved and that process, megabytes of code and millions of lines of transcripts took less than an hour.
 
 I investigated papers on encoding data in walking paths on flat surfaces that would wrap into a Goldberg polyhedron. I wish I could find the papers on that! Or the code I wrote to do it and handed to the agents in the hope that it would show how everything connected.
 
