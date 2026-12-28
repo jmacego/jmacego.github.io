@@ -159,7 +159,7 @@ The counting rules from the top of this post are tests. There were 112 of them i
 
 That last part is the opposite of what Spark did. Spark's check couldn't fail. These get handed a globe with an edge missing, or a tile listed backwards, and the test only passes if the checker complains about the right thing.
 
-The agents ran their own separate check on 248 sizes, up to 300,002 tiles. Every one was right, with twelve pentagons, and the biggest took under two seconds to build. By the next morning it was turning into a game.
+I had other agents check 248 sizes, up to 300,002 tiles. Every one was right, with twelve pentagons, and the biggest took under two seconds to build. By the next morning it was turning into a game.
 
 ## What Actually Changed
 
@@ -174,10 +174,6 @@ In 2025 the only check was me looking at a picture. In 2026 the checks were in t
 My part of it changed as well. In 2025 I pasted in a method and then described pictures. In December I said what had to be true when it was done, that the edges had to connect for walking and for looking at, and answered questions about how to get there.
 
 Agents still say things worked when they didn't. There's a paper on it in the reading list below. A test that can fail catches that, and in 2025 I didn't have one.
-
-Then there's the hour. Agents took two abandoned projects, worked out what had been tried, got the old versions running again, and found the bugs I couldn't get fixed at the time.
-
-They could do that because the old work was still there. Spark keeps every prompt as a commit, and VS Code still had the Copilot chat. They ran the old versions, took screenshots, counted tiles, and tried fixes until one worked. The pictures of the 2025 attempts in this post come out of that.
 
 The game is called Colony for now. The landing site in the picture is one tile of that globe.
 
