@@ -75,7 +75,7 @@ The second bug was in how it drew each tile. To draw a polygon you have to put i
 
 The third was tiny. It matched up points by turning their coordinates into text, and zero and negative zero turn into different text. Two copies of the same point were counted as two points.
 
-None of its versions had a single pentagon. It had tiles with up to 34 sides. The agents fixed that list and two smaller bugs, and the same code started producing correct shapes. It had been that close.
+None of its versions had a single pentagon. It had tiles with up to 34 sides.
 
 ### Never Checked
 
@@ -100,8 +100,6 @@ From there I was doing geometry by chat. I suggested where the pentagons belonge
 At one point it was nearly right. It had a closed ball with twelve correct pentagons, and each hexagon was a single triangle. I told it: "There should be 6 triangles per hexagon, not just one".
 
 Spark responded by throwing the approach away. It started stamping separate pentagons and hexagons around a sphere, which is how you get the picture above: the right pieces, floating, with nothing joined to anything. Everything after that was adjusting the size of the gaps.
-
-The agents went back to the version before it gave up and changed one number, a 1 to a 2. That gave a correct soccer ball.
 
 ### The Checks That Could Not Fail
 
