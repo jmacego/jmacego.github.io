@@ -81,7 +81,7 @@ None of its versions had a single pentagon. It had tiles with up to 34 sides.
 
 Copilot told me it had worked nine times. One reply called the output "a true Goldberg polyhedron" when it was being drawn flat. It had a terminal and had started the dev server itself, but it never ran the build or the linter, and it never looked at the page. The looking was my job. Six of my last eight prompts were about zoom or rotation instead of pentagons, and my last prompt finished with "but I can't zoom in".
 
-The zoom trouble had its own cause, and it had nothing to do with zoom. A safety check Copilot had added left a dead copy of the picture on the page, with the live one pushed down underneath it. I was looking at the dead one. It had drawn a fake image, put it on top, and none of the actual code worked. The linter that came with the project flags the line involved. It was installed the whole time and never got run.
+The zoom trouble had its own cause, and it had nothing to do with zoom. A safety check Copilot had added left a dead copy of the picture on the page, with the live one pushed down underneath it. I was looking at the dead one. It had drawn a fake image, put it on top, and none of the actual code worked. The linter that came with the project flags the line involved. It was installed the whole time and never was run.
 
 ## Days Later: GitHub Spark
 
@@ -109,7 +109,7 @@ I asked it to "Ensure that you are following euler's formula and adhering to exc
 
 Most of the Spark project came down to one wrong belief about three.js, the library doing the drawing. Spark assumed the library's icosahedron came with twelve shared corners. It comes with sixty separate ones, because every triangle brings its own three. Spark's code crashed on that, so it wrote a workaround that treated all sixty as different points. That gave it sixty pentagons, five stacked in each spot where there should have been one. They were different colors, the z-layer fighting made a very entertaining disco ball.
 
-But at least on screen, five pentagons in exactly the same place look like one pentagon. I looked at it and wrote "That tentatively looks correct." What really gave it away were the labels. The tiles were numbered, the numbers went far too high, and I ended up asking about "P47" on a shape that has twelve.
+But even through the flicker, five pentagons in exactly the same place look like one pentagon. I looked at it and wrote "That tentatively looks correct." What really gave it away were the labels. The tiles were numbered, the numbers went far too high, and I ended up asking about "P47" on a shape that has twelve.
 
 There were more like that. When one list came out too long, Spark cut it off at twenty and left a comment saying "Ensure exactly 20 faces". Another check announced that hexagons have "exactly 3" neighbours.
 
