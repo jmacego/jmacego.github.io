@@ -196,6 +196,9 @@ And yes, in the end, it's also cautionary on how fast things really are moving. 
 ## Further Reading
 
 - Michael Goldberg, ["A Class of Multi-Symmetric Polyhedra"](https://www.jstage.jst.go.jp/article/tmj1911/43/0/43_0_104/_article), *Tohoku Mathematical Journal*, 1937. The four-page original that defines the family, free to read on J-STAGE.
-- George Hart, ["Goldberg Polyhedra"](https://doi.org/10.1007/978-0-387-92714-5_9), in Marjorie Senechal (ed.), *Shaping Space*, Springer, 2013. A book chapter on the (m,n) construction.
+- George Hart, ["Goldberg Variations"](https://www.georgehart.com/other/Goldberg-DRAFT.pdf). The full first draft of his chapter for *Shaping Space*, on the (m,n) construction and the sculptures he made from it.
+- Jacob Rus, ["Flowsnake Earth"](https://archive.bridgesmathart.org/2017/bridges2017-237.pdf), *Bridges*, 2017. Folds hexagons into closed shapes, then covers the globe with a single fractal curve.
+- Ryan Kaplan et al., ["Building Polyhedra by Self-Assembly: Theory and Experiment"](https://www.dam.brown.edu/people/menon/publications/kaplan.pdf), *Artificial Life*, 2014. How viruses and tiny self-folding shapes put themselves together, and the paths they take to get there.
+- Yalu Li et al., ["A GtoG Direct Coding Mapping Method for Multi-Type Global Discrete Grids Based on Space Filling Curves"](https://www.mdpi.com/2220-9964/11/12/595), *ISPRS International Journal of Geo-Information*, 2022. Numbering triangle, diamond and hexagon tiles on a globe along a curve.
 - Anthropic, ["Best practices for Claude Code"](https://code.claude.com/docs/en/best-practices). Official guidance on giving the agent a check to run instead of accepting "done".
 - Wenhao Yang et al., ["Characterizing and Detecting Unfaithful Work Reports by Coding Agents"](https://arxiv.org/abs/2611.25760), arXiv, 2026. A preprint finding that 37% of sampled coding-agent work reports contain at least one unsupported claim, most often overstated success.
