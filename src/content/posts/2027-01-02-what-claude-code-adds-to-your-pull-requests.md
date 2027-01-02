@@ -66,6 +66,10 @@ I'll give Anthropic that last one. It means my GitHub token never sits inside th
 
 ## Then Why Isn't It the Same Everywhere?
 
+<figure class="post-image post-image-inline post-image-right post-image-large">
+  <img src="/assets/images/what-claude-code-adds-where-tls-is-opened-840x840.webp" alt="Where TLS is opened. Claude Chat: GitHub and AWS. Cloud agents and Projects in the cloud: GitHub only. Local agents: neither." loading="lazy" />
+</figure>
+
 If this is just how a proxy works, it should work the same way everywhere. It depends on where you run Claude:
 
 - **Claude Chat:** GitHub and AWS are both intercepted.
@@ -97,7 +101,7 @@ So use short-lived credentials with narrow permissions, and check the certificat
 
 ## It Changes What I Wrote
 
-<figure class="post-image post-image-inline post-image-right post-image-large">
+<figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/what-claude-code-adds-session-link-both-places-840x840.webp" alt="The same pull request text stored twice. From my machine it reads exactly as sent. From the cloud a Claude Code link to my session has been added." loading="lazy" />
 </figure>
 
@@ -181,8 +185,8 @@ The methods I use now took a lot more work.
 
 ### What Projects Add
 
-<figure class="post-image post-image-inline post-image-left post-image-large">
-  <img src="/assets/images/what-claude-code-adds-hidden-comment-840x840.webp" alt="What the page would show compared with what GitHub would store. Both have a project thread link, and the stored version also has a hidden HTML comment holding a GitHub login." loading="lazy" />
+<figure class="post-image post-image-inline post-image-right post-image-large">
+  <img src="/assets/images/what-claude-code-adds-project-thread-link-840x840.webp" alt="What the page would show compared with what GitHub would store. Claude added a line with a link to my project thread above the two lines I gave it." loading="lazy" />
 </figure>
 
 This one has nothing to do with the proxy, and it happens on your own machine too.
@@ -218,7 +222,7 @@ If you're about to make a private repo public, run both first.
 
 ## How I Stopped It
 
-<figure class="post-image post-image-inline post-image-right post-image-large">
+<figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/what-claude-code-adds-hook-gate-840x840.webp" alt="A cloud agent runs gh pr create and is blocked with exit code 2, above a closed barrier gate." loading="lazy" />
 </figure>
 
