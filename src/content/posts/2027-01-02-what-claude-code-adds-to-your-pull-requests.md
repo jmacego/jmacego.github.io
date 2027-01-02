@@ -1,15 +1,15 @@
 ---
-title: What Claude Code Adds to Your Pull Requests
+title: Claude Changes Your Text Inside TLS
 date: '2027-01-02'
 published: false
 summary: >-
-  Claude Code's cloud put a link to my session in every pull request I opened
-  from it in a private repo. Here's where the links come from and how I stopped
-  them.
+  Anthropic's proxy decrypts my cloud sessions' GitHub traffic and adds a link
+  to my Claude session to my pull requests. The setting that's supposed to stop
+  it doesn't work.
 description: >-
-  Claude Code sessions can leave links to themselves in your pull requests and
-  commits. Where each one comes from, how to find them, and the hooks that block
-  them.
+  Anthropic's proxy decrypts GitHub traffic from Claude Code's cloud and adds
+  session links to pull requests. The tests that show it, and the hooks that
+  stop it.
 tags:
   - claude code
   - ai agents
@@ -41,33 +41,41 @@ A session is the whole conversation: what I asked for, what Claude tried, the fi
 
 Simple enough, there's documentation on how to turn off the different attribution. Except that it does not work.
 
-I really like cloud projects and I do use them for some things, and Claude Code is an excellent harness. I'm not telling you to delete it. But you should know where your session links are going, and the setting that's supposed to stop it doesn't catch all of them.
+I really like cloud projects and I do use them for some things, and Claude Code is an excellent harness. But you should know where your session links are going.
 
-## What's Being Intercepted
+## "That's Just How a Proxy Works"
 
 <figure class="post-image post-image-inline post-image-left post-image-large">
   <img src="/assets/images/what-claude-code-adds-session-link-path-840x840.webp" alt="Two routes to GitHub. My machine connects directly and the text is stored as sent. A cloud session goes through Anthropic&#39;s proxy and a session link is added." loading="lazy" />
 </figure>
 
-Every HTTPS site presents a certificate saying who you're connected to. This is who answers for GitHub inside a Claude Code cloud session:
+This is the best argument on the other side, and I've made it myself. An inspection proxy has to decrypt the traffic, or it can't inspect anything. Fine. It looks at what you sent, encrypts it again and passes it on. What it doesn't get to do is write in your name.
+
+So start with who's on the other end. Every HTTPS site presents a certificate saying who you're connected to. This is who answers for GitHub inside a Claude Code cloud session:
 
 ```text
 $ curl -sv https://api.github.com/ 2>&1 | grep issuer
 *  issuer: CN=CCR agent-proxy interception CA (production) 2026-08; O=Anthropic
 ```
 
-From my own machine, the same request shows a normal public certificate.
+The word "interception" is Anthropic's. From my own machine, the same request shows a normal public certificate.
 
-So I checked a lot of other hosts, and it depends on which product you're in:
+And this proxy does a lot more than look. Ask GitHub's GraphQL API for something and you get a refusal GitHub never wrote: "GitHub GraphQL is not available from Claude Code sessions". A plain `curl` to GitHub with no token comes back signed in as me.
+
+I'll give Anthropic that last one. It means my GitHub token never sits inside the sandbox where an agent could leak it, and they [document the proxy](https://code.claude.com/docs/en/cloud-environments) and explain that part. But a proxy that answers for GitHub and signs in as me is not a firewall having a look.
+
+## Then Why Isn't It the Same Everywhere?
+
+If this is just how a proxy works, it should work the same way in both products. It doesn't:
 
 - **Claude Code:** the main GitHub hosts are intercepted, but `gist.github.com` and `raw.githubusercontent.com` aren't. npm and PyPI go through a different Anthropic gateway that ends the connection too. AWS isn't touched: I tried 766 addresses, 730 presented a certificate, and every one was Amazon's own.
 - **Claude Chat's code sandbox:** GitHub is intercepted here too, and so is AWS. All eight `amazonaws.com` API hosts I tried came back with Anthropic's certificate, including S3, KMS, IAM and Secrets Manager. [Shai Lahmish](https://x.com/lahmish/status/2138241985475477600) spotted it on AWS sign-in traffic.
 
-The proxy doesn't just pass things along, either. Ask GitHub's GraphQL API for something and you get a refusal GitHub never wrote: "GitHub GraphQL is not available from Claude Code sessions". And a plain `curl` to GitHub with no token comes back signed in as me.
+I ran the AWS checks in both products minutes apart. So if decrypting AWS is needed to keep people safe in Claude Chat, why isn't it needed in Claude Code? And if Claude Code gets by without it, what is it doing in Claude Chat, on the hosts that hand out secrets and encryption keys? I looked for an explanation from Anthropic and couldn't find one.
 
-That last one is there for a good reason. It means my GitHub token never sits inside the sandbox where an agent could leak it. Anthropic [documents the proxy](https://code.claude.com/docs/en/cloud-environments) and explains that part.
+## "Nobody's Reading It"
 
-## What That Exposes
+Anthropic's own docs say cloud traffic goes through a proxy "for logging and abuse prevention". So something is being logged, and I couldn't find what.
 
 If your pipeline already puts a token into Claude's context, this changes very little. You've handed it over. Anthropic [stores cloud transcripts](https://code.claude.com/docs/en/data-usage).
 
@@ -77,15 +85,17 @@ Hospitals have been here already. Medical records are about as protected as data
 
 And that's before you get to an outside actor, such as [the recent theft of Gemini code at Google](https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html). Google says no customer data was touched that time, but it started with an employee credential.
 
-The workflows to look at are the ones you thought were safer. You kept the token out of the prompt, put it in an environment variable and let the CLI use it. Claude never saw it. But if that host is intercepted, the token is still readable at the proxy. Anthropic's docs say cloud traffic goes through a proxy "for logging and abuse prevention". I couldn't find what gets logged.
+The workflows to look at are the ones you thought were safer. You kept the token out of the prompt, put it in an environment variable and let the CLI use it. Claude never saw it. But if that host is intercepted, the token is still readable at the proxy.
 
 So use short-lived credentials with narrow permissions, and check the certificate for the hosts you actually use. It's one `curl` command.
 
-## Where the Session Link Comes From
+## It Changes What I Wrote
 
 <figure class="post-image post-image-inline post-image-right post-image-large">
   <img src="/assets/images/what-claude-code-adds-session-link-both-places-840x840.webp" alt="The same pull request text stored twice. From my machine it reads exactly as sent. From the cloud a Claude Code link to my session has been added." loading="lazy" />
 </figure>
+
+We can argue all day about who reads what. That the text changes on the way, I can prove.
 
 In December I opened pull requests from the cloud with both `gh api` and `curl`, and one from my own machine. Both cloud ones came back with a link to my session. The one from my machine was stored exactly as I sent it.
 
@@ -119,11 +129,14 @@ Clean body. Nothing follows this sentence.
 _Generated by [Claude Code](https://claude.ai/code/session_<id>)_
 ```
 
-It was already there in GitHub's reply to the create call, so nothing came along and edited the pull request later. I also searched the Claude Code and `gh` programs for the added text, and it isn't in either one.
+I sent "Nothing follows this sentence", and something followed it. So who did it?
 
-Then I tried it from a cloud project with `CLAUDE_CODE_SUPPRESS_SESSION_ATTRIBUTION=1` set. Both pull requests still came out with the session link. [The docs](https://code.claude.com/docs/en/settings-reference) say `attribution.sessionUrl` covers pull request descriptions. I tested it and it doesn't.
+- **Claude?** No. I gave it the exact text, and that's what it sent.
+- **GitHub?** No. The same text from my own machine was stored exactly as I sent it, four times out of four.
+- **The tools?** No. I searched the Claude Code and `gh` programs for the added text, and it isn't in either one.
+- **Something that edited it later?** No. It was already there in GitHub's reply to the create call.
 
-The text leaves the session clean and arrives at GitHub with a link in it, and the proxy is what sits between the two. The docs say Claude may be told to put a session link in a pull request, and that you can turn that off. I couldn't find any mention that the proxy adds one itself.
+That leaves the proxy. The text leaves the session clean and arrives at GitHub with a link in it, and the proxy is what sits between the two.
 
 ### Private Repos Don't Always Stay Private
 
@@ -133,9 +146,17 @@ Having the link doesn't mean somebody can open the session. That depends on your
 
 It's also hard to take back. When I edited a pull request from the cloud, the session link came off and a generic footer went back on, and GitHub can keep the original in the edit history. If you squash merge, the description can end up in your commit history too. In December I ended up deleting and recreating three repos, just to get rid of the links.
 
-## Three Ways a Link Gets Out
+## "You Can Turn It Off"
 
-There are three separate things adding links, and they come from different places. That's why you can turn one off and still find links in your repo.
+That's what [the docs](https://code.claude.com/docs/en/settings-reference) say. This is what is supposed to do it, and it mostly works in the CLI:
+
+```json
+{ "attribution": { "sessionUrl": false } }
+```
+
+They say it covers pull request descriptions. I tested it and it doesn't. I also tried it from a cloud project with `CLAUDE_CODE_SUPPRESS_SESSION_ATTRIBUTION=1` set, and both pull requests still came out with the session link. The docs do say Claude may be told to put a session link in a pull request. I couldn't find any mention that the proxy adds one itself.
+
+One setting was never going to fix it, because there are three separate things adding links, and they come from different places:
 
 - `Claude-Session:` **line in commits**
   - Links to: your session
@@ -149,12 +170,6 @@ There are three separate things adding links, and they come from different place
   - Links to: your project thread
   - What adds it: Claude, because the Project tells it to
   - Can you turn it off? Not reliably
-
-This is what is supposed to do it, and it mostly works in the CLI:
-
-```json
-{ "attribution": { "sessionUrl": false } }
-```
 
 The methods I use now took a lot more work.
 
@@ -269,9 +284,9 @@ This is the hook that caught the Project session above, before anything reached 
 
 They aren't a security boundary. They read the command text, so a script that calls the API by itself gets straight past them, and the local one doesn't check `curl` at all. They over-block sometimes as well: the cloud one refused to save my notes for this post, because the notes quoted a pull request command. But they're very good at stopping an agent from doing the wrong thing by accident, and I'm writing more about that kind of guardrail later this month.
 
-## Where This Fits
+## "You Should Just Trust Them"
 
-Trust is a bit thin right now, and Anthropic earned that. In June, a developer reported [hidden code in Claude Code](https://runtimewire.com/article/claude-code-s-hidden-china-signal) that checked for proxies and Chinese time zones. In December, it was a hidden device check in Claude Desktop, called Umber Finch. Anthropic [ended that test](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) and says it's deleting the data, and it admitted the code was "broader than the test required".
+I'd like to. But trust is a bit thin right now, and Anthropic earned that. In June, a developer reported [hidden code in Claude Code](https://runtimewire.com/article/claude-code-s-hidden-china-signal) that checked for proxies and Chinese time zones. In December, it was a hidden device check in Claude Desktop, called Umber Finch. Anthropic [ended that test](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) and says it's deleting the data, and it admitted the code was "broader than the test required".
 
 Then this week, [David Bellamy found](https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers) that Claude Desktop had been sending the titles of private chats to Sift, an outside fraud detection company, along with their account ID, chat URLs and a hardware fingerprint of their Mac. It went through an address on Anthropic's own domain, so it looked like Claude talking to Anthropic.
 
@@ -279,10 +294,19 @@ Anthropic [confirmed the titles](https://support.claude.com/en/articles/19350237
 
 What bothers me is a link to my work going into something I might publish, added after I've sent it, when the setting that's supposed to stop it doesn't.
 
-There's already an `attribution.sessionUrl` setting, and the docs say it covers pull requests as well as commits. Make the cloud proxy respect it, and document what the proxy adds.
+So these are the questions I'd like Anthropic to answer:
+
+1. Why is AWS decrypted in Claude Chat and not in Claude Code?
+2. What does the proxy log, who can read it and how long is it kept?
+3. Why does the proxy ignore `attribution.sessionUrl`, when the docs say it covers pull requests?
+
+Then make the proxy respect the setting, and document everything it adds. If I've got any of this wrong, show me. The tests are all here and anyone can run them.
 
 ## Further Reading
 
+- [Issue 107892](https://github.com/anthropics/claude-code/issues/107892), opened by fdumay in November and still open. This is the one to add your vote to. The testing by mike-albrecht in the comments is excellent.
+- [Issue 111636](https://github.com/anthropics/claude-code/issues/111636), where cahaseler named the network proxy as the cause.
+- [claude-fleet PR 830](https://github.com/martin-janci/claude-fleet/pull/830), where martin-janci ran into the hidden comment in October.
 - [The upstream proxy](https://dev.to/oldeucryptoboi/the-upstream-proxy-how-claude-code-intercepts-subprocess-http-traffic-1eeg), Laurent DeSegur's April look at how cloud containers route their traffic. It lists GitHub as bypassed, which isn't what I see now.
 - [Umber Finch](https://objective-see.org/blog/blog_0x8B.html), Patrick Wardle's calm teardown of the Claude Desktop device check.
 
